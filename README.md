@@ -37,5 +37,6 @@ Para juntar el avance en la reunión del domingo:
 ## Archivos
 
 - `index.html`: la guía.
+- `avatares/`: fotos del equipo que salen en los círculos de cada integrante (192 × 192 px). Las fotos en tamaño original están en `avatares/originales/`.
 - `index-antes.html`: copia de la versión anterior a las mejoras del 6 de diciembre de 2026. Se puede borrar cuando el equipo revise la nueva.
 - `index-antes-ia.html`: copia de antes de rehacer la pantalla «Uso crítico y responsable de la inteligencia artificial». También se puede borrar.
