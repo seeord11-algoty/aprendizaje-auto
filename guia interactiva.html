@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía interactiva de autorregulación académica</title>
+<meta name="description" content="Guía interactiva de autorregulación académica de Yulisa, Jhon y Sebastian: objetivos SMART, planificación del tiempo, lectura crítica, apuntes Cornell, paráfrasis, resumen, monitoreo y autoevaluación.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316233b'/%3E%3Cpath d='M7 20h18' stroke='%23F4AE8C' stroke-width='7' stroke-linecap='round' opacity='.9'/%3E%3Cpath d='M11 6v20' stroke='%23eb6834' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<script>
+/* Aplica tema y tamaño de letra antes de pintar, para evitar parpadeos */
+(function(){try{var t=JSON.parse(localStorage.getItem("guiaAR3_tema")||'"sistema"'),z=JSON.parse(localStorage.getItem("guiaAR3_tamano")||'"normal"');
+if(t==="sistema")t=window.matchMedia("(prefers-color-scheme: dark)").matches?"oscuro":"claro";
+document.documentElement.setAttribute("data-tema",t);document.documentElement.style.fontSize={normal:"100%",grande:"112.5%",muygrande:"125%"}[z]||"100%"}catch(e){}})();
+</script>
+<style>
+/* ================= TOKENS ================= */
+:root{
+  /* Paleta clara de la exposición del Perceptrón Simple («Luz de día»): papel verdoso, tinta azul noche,
+     grabado verde, azul #2a78d6 y naranja #eb6834. Los nombres de las variables de fase se conservan:
+     --amarillo = fase 1 (naranja), --verde = fase 2, --azul = monitoreo, --rosa = fase 3 (coral). */
+  --papel:#eef1ea; --hoja:#f9faf6; --lateral:#e2e8dc; --linea:#c3ccbf; --cuadro:rgba(22,35,59,.05);
+  --tinta:#16233b; --tinta2:#4c5870; --grafito:#4c5870; --margen:#eb6834;
+  --amarillo:#F4AE8C; --verde:#9ED5C4; --azul:#A9C8F0; --rosa:#EFA9A4; --neutro:#CDD6C8; --sobre:#16233b;
+  --amarillo-t:#A8441A; --verde-t:#0c6a57; --azul-t:#1d5fb0; --rosa-t:#b3261e; --neutro-t:#4c5870;
+  --amarillo-s:#FBE3D6; --verde-s:#D6EDE5; --azul-s:#DCE8F8; --rosa-s:#F6DEDB; --neutro-s:#E2E8DC;
+  --ok:#0c6a57; --ok-s:#D6EDE5; --alerta:#7A5600; --alerta-s:#F6EBCB; --alerta-p:#C99317; --mal:#b3261e; --mal-s:#F6DEDB;
+  --yulisa:#eb6834; --jhon:#2470CC; --sebas:#0c6a57;
+  --foco:#0c6a57; --sombra:0 14px 36px -14px rgba(22,35,59,.38);
+  --btn-bg:#16233b; --btn-tx:#FFFFFF;
+  --lat:19rem; --texto:44rem; --ancho:60rem;
+  color-scheme:light;
+}
+[data-tema="oscuro"]{
+  --papel:#0e1126; --hoja:#171b36; --lateral:#0a0c1d; --linea:#313866; --cuadro:rgba(255,255,255,.035);
+  --tinta:#eceeff; --tinta2:#aab1d6; --grafito:#aab1d6; --margen:#d95926;
+  --amarillo-t:#F28A5C; --verde-t:#5fd9c4; --azul-t:#7FB0F0; --rosa-t:#ff8a80; --neutro-t:#aab1d6;
+  --amarillo-s:#3A2218; --verde-s:#12342F; --azul-s:#172B4F; --rosa-s:#3D1C22; --neutro-s:#1C2142;
+  --ok:#5fd9c4; --ok-s:#12342F; --alerta:#E8C25A; --alerta-s:#352B12; --alerta-p:#E8C25A; --mal:#ff8a80; --mal-s:#3D1C22;
+  --foco:#5fd9c4; --sombra:0 14px 36px -12px rgba(0,0,0,.65);
+  --btn-bg:#eceeff; --btn-tx:#0e1126;
+  color-scheme:dark;
+}
+[data-c="amarillo"]{--c:var(--amarillo);--c-t:var(--amarillo-t);--c-s:var(--amarillo-s)}
+[data-c="verde"]{--c:var(--verde);--c-t:var(--verde-t);--c-s:var(--verde-s)}
+[data-c="azul"]{--c:var(--azul);--c-t:var(--azul-t);--c-s:var(--azul-s)}
+[data-c="rosa"]{--c:var(--rosa);--c-t:var(--rosa-t);--c-s:var(--rosa-s)}
+[data-c="neutro"]{--c:var(--neutro);--c-t:var(--neutro-t);--c-s:var(--neutro-s)}
+
+/* ================= BASE ================= */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:1.0625rem;line-height:1.6;color:var(--tinta);background:var(--papel);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{line-height:1.15;margin:0 0 .5em;font-stretch:82%;letter-spacing:-.01em;font-weight:800}
+h1{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:900;font-stretch:75%;line-height:1.02}
+h2{font-size:clamp(1.8rem,3.4vw,2.4rem)}
+h3{font-size:1.35rem;margin-top:2rem}
+h4{font-size:1.08rem;margin-bottom:.3em}
+p{margin:0 0 .9em}
+ul,ol{margin:0 0 1em;padding-left:1.25em}
+li{margin-bottom:.35em}
+a{color:var(--azul-t);text-underline-offset:3px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px;border-radius:6px}
+h1 [tabindex="-1"]:focus,h2[tabindex="-1"]:focus,.q-enun:focus{outline:none}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.pequeno{font-size:.9rem}
+.suave{color:var(--grafito)}
+.cita{font-size:.88rem;color:var(--grafito);font-style:italic}
+svg.i{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.saltar{position:absolute;left:1rem;top:-4rem;z-index:100;background:var(--btn-bg);color:var(--btn-tx);padding:.7rem 1rem;border-radius:10px;font-weight:700;text-decoration:none}
+.saltar:focus{top:1rem}
+
+/* ================= ESTRUCTURA ================= */
+.app{display:grid;grid-template-columns:var(--lat) 1fr;min-height:100vh}
+.lateral{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--lateral);border-right:2px solid var(--margen);display:flex;flex-direction:column;padding:1.25rem 1rem 1rem;z-index:30}
+main{min-width:0;background-color:var(--papel);background-image:linear-gradient(var(--cuadro) 1px,transparent 1px),linear-gradient(90deg,var(--cuadro) 1px,transparent 1px);background-size:24px 24px;padding:2rem clamp(1.25rem,4vw,3.5rem) 3rem}
+main:focus{outline:none}
+.marca{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--tinta);margin-bottom:1rem;padding:0 .4rem}
+.marca b{font-weight:900;font-stretch:75%;font-size:1.2rem;line-height:1.05}
+.marca small{display:block;font-weight:500;font-size:.8rem;color:var(--grafito);font-stretch:100%}
+.logo{width:2.4rem;height:2.4rem;border-radius:9px;background:var(--btn-bg);position:relative;flex:none;overflow:hidden}
+.logo::before{content:"";position:absolute;left:.35rem;right:.35rem;top:1.25rem;height:.7rem;border-radius:4px;background:var(--amarillo);opacity:.95}
+.logo::after{content:"";position:absolute;left:.8rem;top:0;bottom:0;width:2px;background:var(--margen)}
+
+.buscar{position:relative;margin:0 0 .9rem}
+.buscar input[type="text"]{width:100%;min-height:2.75rem;border:2px solid var(--linea);border-radius:10px;background:var(--hoja);padding:.5rem 2.4rem .5rem 2.3rem}
+.buscar input[type="text"]:focus{outline:none;border-color:var(--foco)}
+.buscar svg{position:absolute;left:.7rem;top:50%;transform:translateY(-50%);color:var(--grafito)}
+.buscar kbd{position:absolute;right:.6rem;top:50%;transform:translateY(-50%)}
+kbd{font:inherit;font-size:.78rem;font-weight:700;border:1.5px solid var(--linea);border-bottom-width:3px;border-radius:6px;padding:.05rem .4rem;background:var(--hoja);color:var(--grafito)}
+.sin-res{font-size:.9rem;color:var(--grafito);padding:.4rem .5rem}
+
+.indice{flex:1}
+.grupo{margin-bottom:.9rem}
+.grupo-t{display:flex;align-items:center;gap:.5rem;font-size:.85rem;font-weight:800;margin:0 0 .25rem;padding:0 .4rem;color:var(--tinta2)}
+.grupo-t .muestra{width:1.4rem;height:.55rem;border-radius:3px;background:var(--c);flex:none}
+.grupo-t .frac{white-space:nowrap;margin-left:auto;font-weight:600;color:var(--grafito);font-size:.8rem}
+.indice ol{list-style:none;margin:0;padding:0}
+.indice li{margin:0}
+.indice a{display:flex;align-items:center;gap:.6rem;min-height:2.6rem;padding:.35rem .5rem;border-radius:8px;color:var(--tinta);text-decoration:none;font-size:.95rem;line-height:1.25}
+.indice a:hover{background:var(--hoja)}
+.indice a .punto{width:.7rem;height:.7rem;border-radius:50%;border:2px solid var(--grafito);flex:none}
+.indice a.vista .punto{background:var(--c);border-color:var(--c-t)}
+.indice a[aria-current="page"]{background:var(--c);color:var(--sobre);font-weight:700}
+.indice a[aria-current="page"] .punto{border-color:var(--sobre);background:var(--sobre)}
+.indice a .act{margin-left:auto;font-size:.72rem;font-weight:700;color:var(--grafito)}
+.indice a[aria-current="page"] .act{color:var(--sobre)}
+
+.pie-lat{border-top:1px solid var(--linea);padding-top:.9rem;margin-top:.5rem}
+.medidor{margin-bottom:.7rem}
+.medidor p{display:flex;justify-content:space-between;font-size:.85rem;margin:0 0 .3rem;color:var(--tinta2)}
+.medidor p b{color:var(--tinta)}
+.barra{height:.5rem;border-radius:99px;background:var(--linea);overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--verde-t);border-radius:99px;transition:width .35s}
+.botones-lat{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.8rem}
+
+/* barra superior móvil */
+.tope{display:none}
+.velo{display:none}
+
+/* ================= BOTONES ================= */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border-radius:10px;border:2px solid var(--btn-bg);background:var(--btn-bg);color:var(--btn-tx);font-weight:700;font-size:.95rem;text-decoration:none;line-height:1.2;transition:transform .12s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.sec{background:transparent;color:var(--tinta);border-color:var(--tinta)}
+.btn.sut{background:transparent;color:var(--tinta);border-color:var(--linea)}
+.btn.sut:hover{border-color:var(--tinta2)}
+.btn.peligro{background:transparent;color:var(--mal);border-color:var(--mal)}
+.btn.resalta{background:var(--amarillo);border-color:var(--amarillo);color:var(--sobre)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-icono{width:2.75rem;height:2.75rem;display:inline-grid;place-items:center;border-radius:10px;border:2px solid var(--linea);background:var(--hoja);color:var(--tinta)}
+.fila{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+
+/* ================= PANTALLAS ================= */
+.pantalla{max-width:var(--ancho)}
+.pantalla[hidden]{display:none}
+.cab{margin-bottom:1.75rem;max-width:var(--texto)}
+.migas{display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;font-size:.88rem;color:var(--grafito);margin-bottom:.9rem}
+.migas .sep{color:var(--linea)}
+.migas .tiempo{margin-left:auto;display:inline-flex;align-items:center;gap:.35rem}
+.marcador{display:inline;color:var(--sobre);background-image:linear-gradient(100deg,transparent .2em,var(--c) .2em,var(--c) calc(100% - .15em),transparent calc(100% - .15em));background-repeat:no-repeat;background-position:0 70%;background-size:100% 72%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .18em;margin-left:-.18em}
+[data-tema="oscuro"] .marcador{background-size:100% 100%;border-radius:4px}
+.cab h2{margin:0}
+.anim .cab .marcador{animation:trazo .55s cubic-bezier(.3,.7,.2,1) both}
+@keyframes trazo{from{background-size:0% 72%}}
+[data-tema="oscuro"] .anim .cab .marcador{animation-name:trazo-o}
+@keyframes trazo-o{from{background-size:0% 100%}}
+.pregunta-p{display:flex;gap:.6rem;align-items:flex-start;margin:1rem 0 0;font-size:1.12rem;color:var(--tinta2);font-weight:500}
+.pregunta-p svg{color:var(--c-t);margin-top:.2rem}
+.texto{max-width:var(--texto)}
+.resumen-p{max-width:var(--texto);margin-top:2.5rem;padding:1rem 1.2rem;border-top:3px solid var(--tinta);background:var(--hoja);border-radius:0 0 10px 10px}
+.resumen-p b{display:block;font-size:.88rem;color:var(--c-t);margin-bottom:.2rem}
+.resumen-p p{margin:0;font-weight:600}
+
+/* paginador */
+.paginador{display:flex;gap:1rem;justify-content:space-between;max-width:var(--ancho);margin-top:1.75rem}
+.paginador a{flex:1;max-width:22rem;display:flex;align-items:center;gap:.7rem;min-height:3.75rem;padding:.6rem 1rem;border:2px solid var(--linea);border-radius:12px;background:var(--hoja);color:var(--tinta);text-decoration:none}
+.paginador a:hover{border-color:var(--tinta)}
+.paginador a span{display:flex;flex-direction:column;line-height:1.25}
+.paginador a small{color:var(--grafito);font-size:.82rem}
+.paginador a b{font-size:.98rem}
+.paginador .sig{margin-left:auto;justify-content:flex-end;text-align:right}
+.paginador .pos{display:none}
+.paginador .corto{display:none}
+.paginador a[aria-disabled="true"]{visibility:hidden}
+
+/* ================= COMPONENTES ================= */
+.hoja{background:var(--hoja);border:1px solid var(--linea);border-radius:10px;padding:1.2rem 1.3rem}
+.herr{background:var(--hoja);border:1px solid var(--linea);border-left:6px solid var(--c);border-radius:10px;padding:1.2rem 1.3rem 1.3rem;margin:1.5rem 0}
+.herr-cab{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem;margin-bottom:.6rem}
+.herr-cab h3,.herr-cab h4{margin:0;font-size:1.12rem}
+.estado-act{margin-left:auto;display:inline-flex;align-items:center;gap:.3rem;font-size:.8rem;font-weight:700;padding:.2rem .6rem;border-radius:99px;background:var(--neutro-s);color:var(--grafito)}
+.estado-act.hecha{background:var(--ok-s);color:var(--ok)}
+.nota{max-width:var(--texto);margin:1.25rem 0;padding:.9rem 1.1rem;border-radius:10px;background:var(--c-s);border:1px solid color-mix(in srgb,var(--c-t) 25%,transparent)}
+.nota h4{color:var(--c-t)}
+.nota p:last-child{margin:0}
+.etiqueta{display:inline-flex;align-items:center;gap:.35rem;font-size:.82rem;font-weight:700;padding:.2rem .65rem;border-radius:99px;background:var(--neutro-s);color:var(--tinta2);margin:0 .3rem .4rem 0}
+.etiqueta.c{background:var(--c);color:var(--sobre)}
+.rejilla{display:grid;gap:1rem}
+.r2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.r3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.r4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.avatar{--mt:#fff;width:2rem;height:2rem;border-radius:50%;display:inline-grid;place-items:center;background:var(--m);color:var(--mt);font-weight:800;font-size:.78rem;flex:none}
+.persona{display:inline-flex;align-items:center;gap:.5rem;padding:.25rem .8rem .25rem .25rem;border-radius:99px;background:var(--hoja);border:1px solid var(--linea);font-size:.92rem;margin:0 .4rem .5rem 0}
+
+/* término de glosario */
+.term{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline dotted 2px;text-decoration-color:var(--azul-t);text-underline-offset:4px;cursor:help}
+.term:hover{color:var(--azul-t)}
+.pop{position:absolute;z-index:80;max-width:20rem;background:var(--hoja);color:var(--tinta);border:1px solid var(--linea);border-top:4px solid var(--azul);border-radius:10px;box-shadow:var(--sombra);padding:.8rem 1rem;font-size:.93rem}
+.pop[hidden]{display:none}
+.pop b{display:block;margin-bottom:.2rem}
+.pop .cerrar-pop{position:absolute;right:.3rem;top:.3rem;width:2.2rem;height:2.2rem;border:0;background:none;border-radius:8px;color:var(--grafito)}
+
+/* pestañas */
+.tablist{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.tab{min-height:2.75rem;display:inline-flex;align-items:center;gap:.5rem;padding:.35rem 1rem;border-radius:99px;border:2px solid var(--linea);background:var(--hoja);font-weight:700;font-size:.93rem}
+.tab:hover{border-color:var(--tinta2)}
+.tab[aria-selected="true"]{background:var(--btn-bg);color:var(--btn-tx);border-color:var(--btn-bg)}
+.tab .avatar{width:1.7rem;height:1.7rem;font-size:.7rem}
+[role="tabpanel"][hidden]{display:none}
+
+/* detalles */
+details.plegable{border:1px solid var(--linea);border-radius:10px;background:var(--hoja);margin:.7rem 0}
+details.plegable summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.6rem;min-height:3rem;padding:.6rem 1rem;font-weight:700}
+details.plegable summary::-webkit-details-marker{display:none}
+details.plegable summary::after{content:"";width:.6rem;height:.6rem;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);margin-left:auto;transition:transform .2s}
+details.plegable[open] summary::after{transform:rotate(-135deg)}
+details.plegable .cont{padding:0 1rem 1rem}
+
+/* listas de verificación */
+.checks{list-style:none;padding:0;margin:.6rem 0}
+.checks li{margin-bottom:.4rem}
+.checks label{display:flex;gap:.75rem;align-items:flex-start;min-height:2.75rem;padding:.55rem .75rem;border-radius:10px;background:var(--papel);cursor:pointer;border:1px solid transparent}
+.checks label:hover{border-color:var(--linea)}
+.checks input{width:1.3rem;height:1.3rem;margin:.1rem 0 0;accent-color:var(--verde-t);flex:none}
+.checks small{display:block;color:var(--grafito);font-size:.86rem}
+.respuesta{margin-top:.8rem;padding:.75rem 1rem;border-radius:10px;background:var(--neutro-s);font-weight:600;display:flex;gap:.6rem;align-items:flex-start}
+.respuesta[hidden]{display:none}
+.respuesta.bien{background:var(--ok-s);color:var(--ok)}
+.respuesta.medio{background:var(--alerta-s);color:var(--alerta)}
+.respuesta.mal{background:var(--mal-s);color:var(--mal)}
+.respuesta svg{margin-top:.15rem}
+.progreso{height:.6rem;border-radius:99px;background:var(--linea);overflow:hidden;margin:.6rem 0}
+.progreso i{display:block;height:100%;width:0;background:var(--verde-t);transition:width .3s}
+
+textarea,input[type="text"]{width:100%;border:2px solid var(--linea);border-radius:10px;background:var(--papel);padding:.65rem .8rem;resize:vertical}
+textarea:focus,input[type="text"]:focus{outline:none;border-color:var(--foco)}
+label.campo{display:block;font-weight:700;font-size:.95rem}
+label.campo textarea{margin-top:.35rem;font-weight:400}
+.ayuda-campo{font-size:.84rem;color:var(--grafito);margin-top:.25rem;font-weight:400}
+
+/* opciones tipo radio */
+.opciones{display:flex;flex-wrap:wrap;gap:.5rem}
+.opcion{position:relative}
+.opcion input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opcion>span{display:flex;align-items:center;gap:.45rem;min-height:2.75rem;padding:.45rem 1rem;border:2px solid var(--linea);border-radius:10px;background:var(--hoja);font-weight:600;font-size:.93rem}
+.opcion input:hover+span{border-color:var(--tinta2)}
+.opcion input:checked+span{background:var(--btn-bg);color:var(--btn-tx);border-color:var(--btn-bg)}
+.opcion input:focus-visible+span{outline:3px solid var(--foco);outline-offset:2px}
+.btn-op{min-height:2.75rem;padding:.45rem 1rem;border:2px solid var(--linea);border-radius:10px;background:var(--hoja);font-weight:600;font-size:.93rem;text-align:left}
+.btn-op:hover:not(:disabled){border-color:var(--tinta2)}
+.btn-op:disabled{cursor:default}
+
+/* ================= INICIO ================= */
+.portada{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:2.5rem;align-items:center;max-width:var(--ancho)}
+.portada h1 .marcador{--c:var(--amarillo)}
+.portada .bajada{font-size:1.15rem;color:var(--tinta2);max-width:38rem;margin-top:1.2rem}
+.pregunta-o{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--hoja);border:1px solid var(--linea);border-left:6px solid var(--tinta);border-radius:0 10px 10px 0;max-width:38rem}
+.pregunta-o b{display:block;font-size:.88rem;margin-bottom:.2rem;color:var(--grafito)}
+.pregunta-o p{margin:0;font-weight:600;font-size:1.05rem}
+.ciclo svg{width:100%;max-width:22rem;display:block;margin:0 auto}
+.ciclo .fondo-arco{opacity:.38}
+[data-tema="oscuro"] .ciclo .fondo-arco{opacity:.3}
+.ciclo .arco{transition:stroke-dashoffset .6s}
+.seg-ciclo{cursor:pointer}
+.seg-ciclo:hover .fondo-arco{opacity:.45}
+.leyenda{list-style:none;padding:0;margin:1rem 0 0;display:grid;grid-template-columns:1fr 1fr;gap:.4rem .8rem}
+.leyenda a{display:flex;align-items:center;gap:.55rem;min-height:2.75rem;color:var(--tinta);text-decoration:none;font-weight:600;font-size:.93rem;padding:.2rem .4rem;border-radius:8px}
+.leyenda a:hover{background:var(--hoja)}
+.leyenda i{width:1.8rem;height:1.8rem;border-radius:50%;background:var(--c);color:var(--sobre);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:.85rem;flex:none}
+.leyenda small{display:block;color:var(--grafito);font-weight:500;font-size:.8rem}
+.bienvenida{max-width:var(--ancho);margin-top:2rem;display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:start;padding:1.1rem 1.2rem;border-radius:10px;background:var(--azul-s);border:1px solid color-mix(in srgb,var(--azul-t) 25%,transparent)}
+.bienvenida[hidden]{display:none}
+.bienvenida h3{margin:0 0 .4rem;font-size:1.1rem}
+.bienvenida ol{margin:0;padding-left:1.2em}
+.bienvenida svg.grande{width:2rem;height:2rem;color:var(--azul-t)}
+.recorrido{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem .9rem}
+.recorrido a{display:flex;gap:.6rem;align-items:center;min-height:2.75rem;color:var(--tinta);text-decoration:none;padding:.3rem .5rem;border-radius:8px;font-size:.95rem}
+.recorrido a:hover{background:var(--papel)}
+.recorrido .caja{width:1.4rem;height:1.4rem;border-radius:6px;border:2px solid var(--grafito);display:grid;place-items:center;flex:none;color:transparent}
+.recorrido .hecha .caja{background:var(--verde-t);border-color:var(--verde-t);color:var(--hoja)}
+.recorrido .hecha span:last-child{color:var(--grafito);text-decoration:line-through;text-decoration-color:var(--grafito)}
+
+/* ================= PANTALLAS ESPECÍFICAS ================= */
+.puente{width:100%;border-collapse:collapse;background:var(--hoja);border-radius:10px;overflow:hidden;border:1px solid var(--linea)}
+.puente th,.puente td{text-align:left;vertical-align:top;padding:.85rem 1rem;border-bottom:1px solid var(--linea)}
+.puente thead th{font-size:.88rem;color:var(--grafito);font-weight:700;background:var(--papel)}
+.puente tbody th{width:22%}
+.puente tbody tr:last-child>*{border-bottom:0}
+.herramientas-equipo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.5rem}
+.herramientas-equipo>div{padding:1rem 1.1rem;border-top:3px solid var(--tinta);background:var(--hoja)}
+.mini-luz{display:flex;gap:.35rem;margin-top:.4rem}
+.mini-luz i{width:1rem;height:1rem;border-radius:50%}
+
+.perfil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.perfil h4{display:flex;align-items:center;gap:.45rem}
+.perfil ul{padding-left:1.1em;margin:0}
+.dificultades{counter-reset:d;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.dificultades li{counter-increment:d;padding:1rem 1.1rem;background:var(--hoja);border:1px solid var(--linea);border-radius:10px;margin:0}
+.dificultades li::before{content:counter(d);display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--amarillo);color:var(--sobre);font-weight:800;margin-bottom:.5rem}
+
+.objetivo{background:var(--hoja);border:1px solid var(--linea);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}
+.objetivo .enun{padding:1rem 1.1rem;background:var(--amarillo-s);font-weight:700;line-height:1.45;border-bottom:1px solid var(--linea)}
+.objetivo .enun small{display:block;font-weight:700;color:var(--amarillo-t);margin-bottom:.3rem;font-size:.85rem}
+.smart{list-style:none;margin:0;padding:.9rem 1.1rem}
+.smart li{display:grid;grid-template-columns:1.9rem 1fr;gap:.6rem;font-size:.93rem;margin-bottom:.55rem}
+.smart abbr{width:1.9rem;height:1.9rem;border-radius:7px;background:var(--tinta);color:var(--papel);display:grid;place-items:center;font-weight:800;text-decoration:none;font-size:.9rem}
+.objetivo .resp{margin-top:auto;padding:.75rem 1.1rem;border-top:1px dashed var(--linea);font-size:.88rem;color:var(--tinta2)}
+.pistas{list-style:none;padding:0;margin:.6rem 0 0;font-size:.9rem}
+.pistas li{display:flex;gap:.45rem;align-items:flex-start;color:var(--tinta2)}
+.pistas svg{color:var(--azul-t);margin-top:.15rem}
+
+.matriz{display:grid;grid-template-columns:auto 1fr 1fr;gap:.6rem}
+.matriz .eje{font-size:.85rem;font-weight:700;color:var(--grafito);display:grid;place-items:center;text-align:center}
+.matriz .eje.v{writing-mode:vertical-rl;transform:rotate(180deg)}
+.cuad{border-radius:10px;padding:.9rem 1rem;background:var(--q);color:var(--tinta);min-height:9rem;border:1px solid var(--linea)}
+.cuad h4{font-size:1rem}
+.cuad ul{font-size:.92rem;margin:0;padding-left:1.1em}
+.cuad .accion{display:inline-block;font-size:.8rem;font-weight:700;padding:.1rem .55rem;border-radius:99px;background:var(--hoja);margin-bottom:.4rem}
+.tarjeta-juego{font-weight:700;font-size:1.1rem;padding:1rem 1.1rem;border-radius:10px;border:2px dashed var(--linea);background:var(--papel);margin:.5rem 0 .9rem}
+
+.pomo{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center}
+.reloj{width:13rem;height:13rem;position:relative}
+.reloj svg{width:100%;height:100%;transform:rotate(-90deg)}
+.reloj .t{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.reloj b{display:block;font-size:3rem;font-weight:900;font-stretch:75%;font-variant-numeric:tabular-nums;line-height:1}
+.reloj span{font-size:.9rem;font-weight:700;color:var(--grafito)}
+
+.editor-h{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:.4rem;align-items:stretch}
+.editor-h .cab-col{font-size:.85rem;font-weight:700;color:var(--grafito);text-align:center;padding:.2rem}
+.editor-h .dia{font-weight:700;font-size:.92rem;display:flex;align-items:center;padding-right:.4rem}
+.celda{min-height:3rem;border:2px solid var(--linea);border-radius:10px;background:var(--hoja);display:flex;flex-wrap:wrap;gap:.25rem;align-items:center;justify-content:center;padding:.3rem}
+.celda:hover{border-color:var(--tinta2)}
+.celda[aria-pressed="true"]{border-color:var(--m)}
+.celda .ini{--mt:#fff;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--m);color:var(--mt);font-size:.72rem;font-weight:800;display:grid;place-items:center}
+.avatar[style*="--yulisa"],.celda .ini[style*="--yulisa"]{--mt:#16233b}
+.celda.fija{background:var(--btn-bg);color:var(--btn-tx);border-color:var(--btn-bg);font-size:.78rem;font-weight:700;line-height:1.15;text-align:center;cursor:default}
+.conteo{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+.conteo span{display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;font-weight:700;padding:.3rem .75rem;border-radius:99px}
+.conteo .ok{background:var(--ok-s);color:var(--ok)}
+.conteo .no{background:var(--mal-s);color:var(--mal)}
+
+.linea-tiempo{list-style:none;padding:0;margin:1rem 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+.linea-tiempo>li{counter-increment:s;padding:0 1rem 0 0;margin:0;position:relative}
+.linea-tiempo>li::before{content:counter(s);display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--c);color:var(--sobre);font-weight:800;position:relative;z-index:1}
+.linea-tiempo>li::after{content:"";position:absolute;left:2.2rem;right:0;top:1.05rem;height:3px;background:var(--linea)}
+.linea-tiempo>li:last-child::after{display:none}
+.linea-tiempo h4{margin:.6rem 0 .2rem;font-size:1rem}
+.linea-tiempo ul{font-size:.9rem;padding-left:1.05em;margin:0}
+
+.ficha{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+.ref-texto{background:var(--btn-bg);color:var(--btn-tx);border-radius:10px;padding:1.2rem 1.3rem}
+.ref-texto p{font-size:.98rem}
+.ref-texto .btn{background:var(--amarillo);border-color:var(--amarillo);color:var(--sobre)}
+.datos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.dato{background:var(--hoja);border:1px solid var(--linea);border-radius:10px;padding:.75rem .9rem}
+.dato b{display:block;font-size:1.6rem;font-weight:900;font-stretch:75%;line-height:1.1}
+.dato span{font-size:.86rem;color:var(--grafito)}
+.ruta{list-style:none;padding:0;margin:1.2rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem;counter-reset:r}
+.ruta li{margin:0;counter-increment:r}
+.ruta a{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.35rem .9rem .35rem .4rem;border-radius:99px;background:var(--hoja);border:1px solid var(--linea);color:var(--tinta);text-decoration:none;font-weight:600;font-size:.93rem}
+.ruta a::before{content:counter(r);width:1.8rem;height:1.8rem;border-radius:50%;background:var(--c);color:var(--sobre);display:grid;place-items:center;font-weight:800;font-size:.82rem}
+.ruta a:hover{border-color:var(--tinta)}
+
+.qa dt{font-weight:800;margin-top:.9rem}
+.qa dd{margin:.2rem 0 0;color:var(--tinta2)}
+
+.cornell{border:2px solid var(--tinta);border-radius:10px;overflow:hidden;background:var(--hoja)}
+.cornell-cab{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;align-items:center;padding:.7rem 1rem;background:var(--btn-bg);color:var(--btn-tx)}
+.cornell-cab b{font-size:1rem}
+.c-fila{display:grid;grid-template-columns:34% 66%;border-top:1px solid var(--linea)}
+.c-fila:first-of-type{border-top:0}
+.c-q{padding:.8rem 1rem;font-weight:700;background:var(--lateral);border-right:2px solid var(--margen);font-size:.95rem}
+.c-n{padding:.8rem 1rem;font-size:.95rem}
+.c-n .tapa,.c-n .autocal{display:none}
+.repaso .c-n .txt{display:none}
+.repaso .c-n.ver .txt{display:block}
+.repaso .c-n .tapa{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;color:var(--grafito);font-size:.9rem}
+.repaso .c-n.ver .tapa{display:none}
+.repaso .c-n.ver .autocal{display:flex;gap:.4rem;margin-top:.6rem;flex-wrap:wrap}
+.autocal button{min-height:2.4rem;padding:.2rem .8rem;border-radius:99px;border:2px solid var(--linea);background:var(--hoja);font-weight:700;font-size:.85rem}
+.autocal button[aria-pressed="true"].si{background:var(--ok-s);border-color:var(--ok);color:var(--ok)}
+.autocal button[aria-pressed="true"].no{background:var(--mal-s);border-color:var(--mal);color:var(--mal)}
+.c-res{padding:.9rem 1rem;border-top:2px solid var(--tinta);background:var(--verde-s)}
+.c-res b{display:block;font-size:.88rem;color:var(--verde-t)}
+
+.pasos{list-style:none;padding:0;margin:1rem 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem;counter-reset:p}
+.pasos li{counter-increment:p;margin:0;padding:.8rem .9rem;background:var(--hoja);border:1px solid var(--linea);border-radius:10px;font-size:.92rem}
+.pasos li::before{content:counter(p);display:grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--verde);color:var(--sobre);font-weight:800;margin-bottom:.4rem;font-size:.85rem}
+.para{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.para>div{background:var(--hoja);border:1px solid var(--linea);border-top:5px solid var(--b);border-radius:10px;padding:1rem 1.1rem}
+.para h4{font-size:.95rem;color:var(--grafito)}
+.para blockquote{margin:0 0 .5rem;font-size:1.05rem;font-weight:600}
+
+.transf{display:grid;gap:.5rem}
+.transf>div{display:grid;grid-template-columns:1fr 2rem 1fr;gap:.5rem;align-items:center;font-size:.93rem}
+.transf .de{background:var(--papel);border-radius:8px;padding:.6rem .8rem}
+.transf .a{background:var(--verde-s);border-radius:8px;padding:.6rem .8rem;font-weight:600}
+.transf del{color:var(--grafito)}
+.transf .fl{text-align:center;color:var(--grafito)}
+.resumen-final{background:var(--hoja);border:1px solid var(--linea);border-left:6px solid var(--verde);border-radius:10px;padding:1.1rem 1.2rem;font-size:1.02rem;max-width:var(--texto)}
+
+.flujo{list-style:none;padding:0;margin:1rem 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.6rem}
+.flujo li{margin:0;padding:.9rem;background:var(--hoja);border:1px solid var(--linea);border-top:5px solid var(--verde);border-radius:10px;position:relative}
+.flujo li:last-child{background:var(--btn-bg);color:var(--btn-tx);border-color:var(--btn-bg)}
+.flujo li:not(:last-child)::after{content:"";position:absolute;right:-1.2rem;top:50%;width:.75rem;height:.75rem;border-top:3px solid var(--tinta);border-right:3px solid var(--tinta);transform:translateY(-50%) rotate(45deg)}
+.flujo h4{font-size:1rem}
+.flujo p{font-size:.88rem;margin:0}
+.flujo .entrega{display:block;margin-top:.5rem;font-size:.84rem;font-weight:700;color:var(--grafito)}
+.flujo li:last-child .entrega{color:var(--amarillo)}
+.vuelta{display:flex;gap:.6rem;align-items:center;font-weight:600;color:var(--tinta2);border:2px dashed var(--linea);border-radius:10px;padding:.7rem 1rem;max-width:var(--ancho)}
+
+/* quiz */
+.q-prog{display:flex;gap:.35rem;margin:.2rem 0 .9rem}
+.q-prog i{width:2.2rem;height:.45rem;border-radius:99px;background:var(--linea)}
+.q-prog i.actual{background:var(--tinta)}
+.q-prog i.bien{background:var(--ok)}
+.q-prog i.mal{background:var(--mal)}
+.q-enun{font-weight:700;font-size:1.08rem;margin-bottom:.7rem}
+.q-alts{display:grid;gap:.5rem}
+.q-alts .btn-op{display:flex;gap:.6rem;align-items:flex-start;width:100%}
+.q-alts .btn-op .letra{width:1.6rem;height:1.6rem;border-radius:6px;border:2px solid var(--linea);display:grid;place-items:center;font-size:.8rem;font-weight:800;flex:none}
+.q-alts .correcta{border-color:var(--ok);background:var(--ok-s)}
+.q-alts .incorrecta{border-color:var(--mal);background:var(--mal-s)}
+.q-alts .correcta .letra{background:var(--ok);border-color:var(--ok);color:var(--hoja)}
+.q-alts .incorrecta .letra{background:var(--mal);border-color:var(--mal);color:var(--hoja)}
+.q-final{font-size:1.1rem}
+.q-final .nota-q{font-size:2.6rem;font-weight:900;font-stretch:75%;line-height:1}
+
+/* seguimiento */
+.semanas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;margin-bottom:1rem}
+.semana-b{min-height:3.4rem;border:2px solid var(--linea);border-radius:10px;background:var(--hoja);padding:.35rem .5rem;text-align:left;display:flex;flex-direction:column;justify-content:center;line-height:1.2}
+.semana-b b{font-size:.92rem;display:flex;align-items:center;gap:.35rem}
+.semana-b small{font-size:.78rem;color:var(--grafito)}
+.semana-b[aria-checked="true"]{border-color:var(--btn-bg);background:var(--btn-bg);color:var(--btn-tx)}
+.semana-b[aria-checked="true"] small{color:inherit;opacity:.8}
+.punto-luz{width:.7rem;height:.7rem;border-radius:50%;background:var(--linea);flex:none}
+.punto-luz.curso{background:var(--azul-t)}.punto-luz.verde{background:var(--ok)}.punto-luz.amarillo{background:var(--alerta-p)}.punto-luz.rojo{background:var(--mal)}
+.miembro-fila{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.8rem;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--linea)}
+.miembro-fila:last-of-type{border-bottom:0}
+.quien-fila{display:flex;align-items:center;gap:.6rem;font-weight:700}
+.stepper{display:inline-flex;align-items:center;gap:.4rem}
+.stepper button{width:2.75rem;height:2.75rem;border-radius:10px;border:2px solid var(--linea);background:var(--hoja);font-size:1.3rem;font-weight:800;line-height:1}
+.stepper button:hover:not(:disabled){border-color:var(--tinta2)}
+.stepper output{min-width:3.2rem;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+.stepper output small{font-weight:600;color:var(--grafito)}
+.luz{display:inline-flex;align-items:center;gap:.45rem;font-weight:700;font-size:.92rem;padding:.4rem .8rem;border-radius:99px;background:var(--neutro-s);color:var(--grafito)}
+.luz.verde{background:var(--ok-s);color:var(--ok)}
+.luz.curso{background:var(--azul-s);color:var(--azul-t)}
+.luz.amarillo{background:var(--alerta-s);color:var(--alerta)}
+.luz.rojo{background:var(--mal-s);color:var(--mal)}
+.estado-sem{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem;margin-top:1rem;padding-top:.9rem;border-top:2px solid var(--linea)}
+.interruptor{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3rem;padding:.4rem 0;border-bottom:1px solid var(--linea);cursor:pointer}
+.interruptor input{appearance:none;-webkit-appearance:none;width:3.2rem;height:1.85rem;border-radius:99px;background:var(--linea);position:relative;cursor:pointer;flex:none;transition:background .2s;margin:0}
+.interruptor input::after{content:"";position:absolute;left:.2rem;top:.2rem;width:1.45rem;height:1.45rem;border-radius:50%;background:var(--hoja);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.interruptor input:checked{background:var(--ok)}
+.interruptor input:checked::after{transform:translateX(1.35rem)}
+.reglas-sem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:1rem}
+.reglas-sem>div{padding:.8rem .9rem;border-radius:10px;background:var(--papel);font-size:.9rem}
+.reglas-sem p{margin:.4rem 0 0}
+
+/* fase 3 */
+.efect{display:grid;gap:.7rem}
+.efect article{display:grid;grid-template-columns:11rem repeat(3,minmax(0,1fr));gap:1rem;background:var(--hoja);border:1px solid var(--linea);border-radius:10px;padding:1rem 1.1rem}
+.efect h4{margin:0;font-size:1.02rem}
+.efect .col b{display:block;font-size:.84rem;color:var(--grafito);margin-bottom:.15rem}
+.efect .col p{margin:0;font-size:.93rem}
+.efect .col.ajuste b{color:var(--rosa-t)}
+.ajustes{list-style:none;padding:0;margin:0;counter-reset:a;max-width:var(--ancho)}
+.ajustes li{counter-increment:a;display:grid;grid-template-columns:2.4rem 1fr auto;gap:.9rem;align-items:center;background:var(--hoja);border:1px solid var(--linea);border-radius:10px;padding:.8rem 1rem;margin-bottom:.5rem}
+.ajustes li::before{content:counter(a);width:2.2rem;height:2.2rem;border-radius:9px;background:var(--rosa);color:var(--sobre);display:grid;place-items:center;font-weight:800}
+.ajustes .quien-a{font-size:.85rem;font-weight:700;color:var(--grafito);text-align:right}
+.criterio{border:1px solid var(--linea);border-radius:10px;background:var(--hoja);padding:.9rem 1.1rem;margin:0 0 .7rem}
+.criterio legend{float:left;width:100%;padding:0;margin:0}
+.criterio .opciones{clear:both}
+.criterio .cab-c{display:flex;justify-content:space-between;gap:.6rem;font-weight:800;margin-bottom:.5rem}
+.criterio .cab-c span{color:var(--grafito);font-weight:700;font-size:.88rem}
+.criterio .opcion span{font-size:.85rem;padding:.35rem .75rem;min-height:2.5rem}
+.criterio .desc{font-size:.9rem;color:var(--tinta2);margin:.5rem 0 0;min-height:1.3em}
+.total-rub{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem;background:var(--btn-bg);color:var(--btn-tx);border-radius:10px;padding:1rem 1.3rem;margin-top:1rem}
+.total-rub b{font-size:2.6rem;font-weight:900;font-stretch:75%;line-height:1}
+.guardado{display:inline-flex;align-items:center;gap:.35rem;font-size:.88rem;color:var(--grafito);min-height:1.5rem}
+.guardado.si{color:var(--ok)}
+
+/* integración */
+.integ{width:100%;border-collapse:separate;border-spacing:.4rem;font-size:.93rem;margin-left:-.4rem}
+.integ thead th{background:var(--c);color:var(--sobre);border-radius:8px;padding:.6rem .8rem;font-size:.9rem;text-align:left}
+.integ tbody th{padding:0;width:17%}
+.integ tbody th button{width:100%;min-height:3.2rem;text-align:left;border:2px solid var(--linea);border-radius:8px;background:var(--hoja);font-weight:800;padding:.5rem .7rem}
+.integ tbody th button[aria-pressed="true"]{background:var(--btn-bg);color:var(--btn-tx);border-color:var(--btn-bg)}
+.integ td{background:var(--hoja);border:1px solid var(--linea);border-radius:8px;padding:.6rem .8rem;vertical-align:top;transition:opacity .2s}
+.integ.foco tbody tr:not(.on) td{opacity:.35}
+.respuesta-o{background:var(--btn-bg);color:var(--btn-tx);border-radius:10px;padding:1.4rem 1.5rem;margin-top:1.5rem;max-width:var(--ancho)}
+.respuesta-o h3{margin:0 0 .6rem;font-size:1.15rem}
+.respuesta-o p{font-size:1.04rem}
+.respuesta-o p:last-child{margin:0}
+
+/* IA */
+.ficha-ia{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
+.ficha-ia div{background:var(--hoja);border:1px solid var(--linea);border-radius:10px;padding:.8rem .9rem}
+.ficha-ia span{display:block;font-size:.84rem;color:var(--grafito)}
+.ficha-ia b{font-size:.98rem;line-height:1.3;display:block}
+.prompt{background:var(--btn-bg);color:var(--btn-tx);border-radius:10px;padding:.9rem 1.1rem;margin-bottom:.6rem}
+.prompt small{display:block;font-size:.82rem;opacity:.75;margin-bottom:.2rem}
+.prompt q{font-size:1.02rem;font-weight:600;quotes:"«" "»"}
+.val{width:100%;border-collapse:collapse;background:var(--hoja);border:1px solid var(--linea);border-radius:10px;overflow:hidden;font-size:.92rem}
+.val th{text-align:left;background:var(--papel);color:var(--grafito);font-size:.85rem;padding:.7rem .8rem;border-bottom:1px solid var(--linea)}
+.val td{padding:.75rem .8rem;border-bottom:1px solid var(--linea);vertical-align:top}
+.val tr:last-child td{border-bottom:0}
+.reglas-ia{list-style:none;padding:0;margin:1rem 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;counter-reset:ri}
+.reglas-ia li{counter-increment:ri;margin:0;padding:.9rem 1rem;border-radius:10px;background:var(--rosa-s);font-size:.92rem}
+.reglas-ia li b{display:block}
+.reglas-ia li b::before{content:counter(ri) ". "}
+
+.refs{list-style:none;padding:0;max-width:var(--texto)}
+.refs li{padding-left:2.2em;text-indent:-2.2em;margin-bottom:.8rem;font-size:.97rem;overflow-wrap:anywhere}
+
+/* ================= CAPAS FLOTANTES ================= */
+.toasts{position:fixed;left:1rem;bottom:1rem;z-index:90;display:flex;flex-direction:column;gap:.5rem;align-items:stretch;width:calc(var(--lat) - 2rem);pointer-events:none}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:.8rem;width:100%;background:var(--btn-bg);color:var(--btn-tx);border-radius:12px;padding:.7rem .8rem .7rem 1rem;box-shadow:var(--sombra);font-weight:600;font-size:.95rem;animation:sube .25s ease-out}
+.toast button{margin-left:auto;background:none;border:2px solid currentColor;color:inherit;border-radius:8px;min-height:2.4rem;padding:.2rem .8rem;font-weight:700}
+@keyframes sube{from{transform:translateY(.6rem);opacity:0}}
+.mini-reloj{position:fixed;right:1.25rem;bottom:1.25rem;z-index:70;display:flex;align-items:center;gap:.4rem;background:var(--hoja);border:2px solid var(--verde-t);border-radius:99px;padding:.3rem .35rem .3rem .9rem;box-shadow:var(--sombra)}
+.mini-reloj[hidden]{display:none}
+.mini-reloj a{color:var(--tinta);text-decoration:none;font-weight:800;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:.4rem;min-height:2.5rem}
+.mini-reloj button{width:2.5rem;height:2.5rem;border-radius:50%;border:0;background:var(--btn-bg);color:var(--btn-tx);display:grid;place-items:center}
+
+dialog{border:0;border-radius:14px;padding:0;max-width:min(46rem,calc(100% - 2rem));width:100%;background:var(--hoja);color:var(--tinta);box-shadow:var(--sombra)}
+dialog::backdrop{background:rgba(10,14,32,.55)}
+.dlg-cab{display:flex;align-items:center;gap:.8rem;padding:1rem 1.2rem;border-bottom:1px solid var(--linea);position:sticky;top:0;background:var(--hoja);z-index:1}
+.dlg-cab h2{font-size:1.4rem;margin:0}
+.dlg-cab .btn-icono{margin-left:auto}
+.dlg-cuerpo{padding:1.1rem 1.2rem 1.4rem;max-height:70vh;overflow-y:auto}
+.dlg-cuerpo h3:first-child{margin-top:0}
+.ajuste-grupo{border:0;padding:0;margin:0 0 1.3rem}
+.ajuste-grupo legend{font-weight:800;margin-bottom:.5rem;padding:0}
+.atajos{display:grid;grid-template-columns:auto 1fr;gap:.6rem 1rem;align-items:center}
+.heur{list-style:none;padding:0;margin:0;counter-reset:h}
+.heur li{counter-increment:h;display:grid;grid-template-columns:2rem 1fr;gap:.7rem;padding:.65rem 0;border-bottom:1px solid var(--linea);margin:0}
+.heur li::before{content:counter(h);width:1.8rem;height:1.8rem;border-radius:50%;background:var(--azul);color:var(--sobre);display:grid;place-items:center;font-weight:800;font-size:.82rem}
+.heur b{display:block}
+.heur span{font-size:.93rem;color:var(--tinta2)}
+
+/* ================= MODO TODO / IMPRESIÓN ================= */
+.todo .pantalla[hidden]{display:block}
+.todo .pantalla{padding-bottom:3rem;margin-bottom:3rem;border-bottom:2px dashed var(--linea)}
+.todo .paginador{display:none}
+.todo [role="tabpanel"][hidden]{display:block}
+.todo .tablist{display:none}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:1080px){
+  .app{grid-template-columns:1fr}
+  .lateral{position:fixed;left:0;top:0;bottom:0;width:min(20rem,86vw);height:auto;transform:translateX(-102%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s;box-shadow:var(--sombra)}
+  .lateral.abierto{transform:none;visibility:visible;transition:transform .25s ease}
+  .velo{display:block;position:fixed;inset:0;background:rgba(10,14,32,.5);z-index:25}
+  .velo[hidden]{display:none}
+  .tope{display:flex;align-items:center;gap:.6rem;position:sticky;top:0;z-index:20;background:var(--lateral);border-bottom:2px solid var(--margen);padding:.5rem .8rem}
+  .tope .titulo-tope{flex:1;min-width:0}
+  .tope .titulo-tope b{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tope .titulo-tope small{color:var(--grafito);font-size:.8rem}
+  main{padding-bottom:6.5rem}
+  .paginador{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;max-width:none;background:var(--lateral);border-top:1px solid var(--linea);padding:.5rem .7rem calc(.5rem + env(safe-area-inset-bottom));gap:.5rem;align-items:center}
+  .paginador a{min-height:3rem;padding:.4rem .7rem;max-width:none}
+  .paginador a small{display:none}
+  .paginador a b{font-size:.92rem;font-weight:700}
+  .paginador a .tit{display:none}
+  .paginador .corto{display:inline}
+  .paginador .pos{display:block;font-size:.85rem;font-weight:700;color:var(--grafito);white-space:nowrap}
+  .paginador a[aria-disabled="true"]{visibility:visible;opacity:.4;pointer-events:none}
+  .mini-reloj{bottom:5.2rem}
+  .toasts{bottom:5.4rem;left:50%;transform:translateX(-50%);width:min(30rem,calc(100% - 2rem))}
+  .portada{grid-template-columns:1fr}
+  .ciclo{order:-1}
+  .ciclo svg{max-width:15rem}
+  .r4,.ficha-ia,.reglas-ia{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pasos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .flujo{grid-template-columns:1fr;gap:1.4rem}
+  .flujo li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-1.1rem;transform:translateX(-50%) rotate(135deg)}
+  .efect article{grid-template-columns:1fr 1fr}
+  .efect h4{grid-column:1/-1}
+}
+@media (max-width:680px){
+  body{font-size:1rem}
+  .r2,.r3,.perfil,.dificultades,.herramientas-equipo,.para,.ficha,.datos,.recorrido,.reglas-sem,.linea-tiempo,.efect article{grid-template-columns:1fr}
+  .linea-tiempo{gap:1rem}
+  .linea-tiempo>li::after{display:none}
+  .pasos{grid-template-columns:1fr 1fr}
+  .pomo{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .pomo .fila{justify-content:center}
+  .matriz{grid-template-columns:1fr}
+  .matriz .eje{display:none}
+  .c-fila{grid-template-columns:1fr}
+  .c-q{border-right:0;border-bottom:2px solid var(--margen)}
+  .transf>div{grid-template-columns:1fr}
+  .transf .fl{transform:rotate(90deg)}
+  .bienvenida{grid-template-columns:1fr}
+  .bienvenida svg.grande{display:none}
+  .ajustes li{grid-template-columns:2.4rem 1fr}
+  .ajustes .quien-a{grid-column:2;text-align:left}
+  .puente thead{display:none}
+  .puente,.puente tbody,.puente tr,.puente th,.puente td{display:block;width:auto!important}
+  .puente tr{border-bottom:2px solid var(--linea)}
+  .puente th,.puente td{border:0;padding:.4rem 1rem}
+  .puente tbody th{padding-top:.9rem}
+  .puente td::before{content:attr(data-l);display:block;font-size:.82rem;color:var(--grafito);font-weight:700}
+  .integ,.integ thead,.integ tbody,.integ tr,.integ th,.integ td{display:block;width:auto!important}
+  .integ{margin:0;border-spacing:0}
+  .integ thead{display:none}
+  .integ tr{margin-bottom:1rem}
+  .integ td{margin-top:.4rem}
+  .integ td::before{content:attr(data-l);display:block;font-size:.82rem;font-weight:700;color:var(--grafito)}
+  .val,.val tbody,.val tr,.val td{display:block}
+  .val thead{display:none}
+  .val tr{border-bottom:2px solid var(--linea);padding:.5rem 0}
+  .val td{border:0;padding:.35rem .9rem}
+  .val td::before{content:attr(data-l);display:block;font-size:.82rem;font-weight:700;color:var(--grafito)}
+  .ficha-ia,.reglas-ia,.r4{grid-template-columns:1fr}
+  .editor-h{gap:.3rem}
+  .editor-h .dia{font-size:.85rem}
+  .semanas{grid-template-columns:1fr 1fr}
+  .criterio .opciones{gap:.35rem}
+}
+@media print{
+  .lateral,.tope,.velo,.paginador,.toasts,.mini-reloj,.bienvenida,.saltar,.tablist,.btn,.estado-act{display:none!important}
+  .app{display:block}
+  main{background:none;padding:0}
+  .pantalla[hidden],[role="tabpanel"][hidden]{display:block!important}
+  .pantalla{break-before:page;max-width:none}
+  details.plegable{display:block}
+  details.plegable .cont{display:block}
+  body{background:#fff;color:#000}
+}
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<!-- ================= ÍCONOS ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-izq" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-der" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-ayuda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1.1.8-1.1 1.5v.6"/><path d="M12 16.8v.1"/></symbol>
+  <symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></symbol>
+  <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></symbol>
+  <symbol id="i-deshacer" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="i-descargar" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-pregunta" viewBox="0 0 24 24"><path d="M4.5 5h15v10.5H10l-4.5 4v-4h-1z"/><path d="M10.2 8.6a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.3M12 13.6v.1"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 4 21 19.5H3z"/><path d="M12 10v4M12 16.8v.1"/></symbol>
+  <symbol id="i-mal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+  <symbol id="i-bien" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></symbol>
+  <symbol id="i-externo" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M18 14v5H5V6h5"/></symbol>
+  <symbol id="i-imprimir" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H4.5v-7h15v7H17"/><path d="M7.5 14h9v6h-9z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.1"/></symbol>
+  <symbol id="i-borrar" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/></symbol>
+  <symbol id="i-chispa" viewBox="0 0 24 24"><path d="M12 3.5c.6 4.2 2.3 6 6.5 6.5-4.2.6-5.9 2.3-6.5 6.5-.6-4.2-2.3-5.9-6.5-6.5 4.2-.5 5.9-2.3 6.5-6.5z"/><path d="M18.5 15.5v4M16.5 17.5h4"/></symbol>
+</svg>
+
+<!-- ================= BARRA SUPERIOR (celular) ================= -->
+<header class="tope">
+  <button class="btn-icono" type="button" id="abrir-menu" aria-label="Abrir el índice" aria-controls="lateral" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
+  <div class="titulo-tope"><b id="tope-titulo">Guía de autorregulación</b><small id="tope-pos">Inicio</small></div>
+  <button class="btn-icono" type="button" data-abrir="ayuda" aria-label="Abrir la ayuda"><svg class="i"><use href="#i-ayuda"/></svg></button>
+</header>
+<div class="velo" id="velo" hidden></div>
+
+<div class="app">
+  <!-- ================= ÍNDICE LATERAL ================= -->
+  <aside class="lateral" id="lateral" aria-label="Índice de la guía">
+    <a class="marca" href="#/inicio"><span class="logo" aria-hidden="true"></span><span><b>Guía de autorregulación</b><small>Yulisa, Jhon y Sebastian</small></span></a>
+    <div class="buscar" role="search">
+      <label for="buscar" class="sr">Buscar en la guía</label>
+      <svg class="i" aria-hidden="true"><use href="#i-buscar"/></svg>
+      <input id="buscar" type="text" placeholder="Buscar en la guía" autocomplete="off" aria-describedby="buscar-ayuda">
+      <kbd aria-hidden="true">/</kbd>
+      <span id="buscar-ayuda" class="sr">Escribe para filtrar las pantallas. Enter abre la primera.</span>
+    </div>
+    <nav class="indice" id="indice" aria-label="Pantallas de la guía"></nav>
+    <p class="sin-res" id="sin-res" hidden></p>
+    <div class="pie-lat">
+      <div class="medidor"><p><span>Pantallas vistas</span><b id="m-vistas">0 de 22</b></p><div class="barra"><i id="b-vistas"></i></div></div>
+      <div class="medidor"><p><span>Actividades hechas</span><b id="m-acts">0 de 10</b></p><div class="barra"><i id="b-acts"></i></div></div>
+      <div class="botones-lat">
+        <button class="btn sut" type="button" data-abrir="ajustes"><svg class="i" aria-hidden="true"><use href="#i-ajustes"/></svg>Ajustes</button>
+        <button class="btn sut" type="button" data-abrir="ayuda"><svg class="i" aria-hidden="true"><use href="#i-ayuda"/></svg>Ayuda</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= CONTENIDO ================= -->
+  <main id="contenido" tabindex="-1">
+
+<!-- ===== INICIO ===== -->
+<section class="pantalla" id="inicio" data-grupo="inicio" data-titulo="Inicio" data-c="amarillo" data-k="portada pregunta orientadora equipo ciclo">
+  <div class="portada">
+    <div>
+      <p class="suave" style="font-weight:600;margin-bottom:.8rem">Ingeniería en Inteligencia Artificial y Ciencia de Datos, Universidad del Cauca</p>
+      <h1><span class="marcador" id="titulo-inicio" tabindex="-1">Guía interactiva de autorregulación académica</span></h1>
+      <p class="bajada">Al mapa de autorregulación de la semana pasada le sumamos lectura crítica, toma de apuntes, paráfrasis, resumen, planificación del tiempo y objetivos SMART, y los aplicamos a un artículo que tiene que ver con nuestro proyecto integrador.</p>
+      <div class="pregunta-o"><b>Pregunta orientadora</b><p>¿Cómo podemos integrar las técnicas de estudio y las estrategias de autorregulación académica para fortalecer nuestro aprendizaje autónomo en contextos mediados por tecnologías digitales?</p></div>
+      <div aria-label="Integrantes del equipo" role="group">
+        <span class="persona"><span class="avatar" style="--m:var(--yulisa)" aria-hidden="true">YM</span>Yulisa Muñoz Campo</span>
+        <span class="persona"><span class="avatar" style="--m:var(--jhon)" aria-hidden="true">JO</span>Jhon Freeider Ordoñez Troyano</span>
+        <span class="persona"><span class="avatar" style="--m:var(--sebas)" aria-hidden="true">SO</span>Jhoan Sebastian Ordoñez Campo</span>
+      </div>
+      <div class="fila" style="margin-top:1rem">
+        <a class="btn" href="#/partida" id="btn-empezar">Empezar la guía</a>
+        <a class="btn sec" href="#/inicio" id="btn-continuar" hidden>Continuar donde quedaste</a>
+      </div>
+    </div>
+    <div class="ciclo">
+      <svg viewBox="0 0 320 320" role="img" aria-labelledby="ciclo-t ciclo-d">
+        <title id="ciclo-t">Ciclo de autorregulación</title>
+        <desc id="ciclo-d">Cuatro estaciones: planificar, ejecutar, monitorear y evaluar y ajustar. Cada arco se llena a medida que visitas sus pantallas.</desc>
+        <g fill="none" stroke-width="38" stroke-linecap="butt">
+          <g class="seg-ciclo" data-href="#/f1-diagnostico"><path class="fondo-arco" d="M168.37 40.29 A120 120 0 0 1 279.71 151.63" style="stroke:var(--amarillo)"/><path class="arco" data-estacion="plan" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" d="M168.37 40.29 A120 120 0 0 1 279.71 151.63" style="stroke:var(--amarillo)"/></g>
+          <g class="seg-ciclo" data-href="#/f2-texto"><path class="fondo-arco" d="M279.71 168.37 A120 120 0 0 1 168.37 279.71" style="stroke:var(--verde)"/><path class="arco" data-estacion="ejec" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" d="M279.71 168.37 A120 120 0 0 1 168.37 279.71" style="stroke:var(--verde)"/></g>
+          <g class="seg-ciclo" data-href="#/f2-quiz"><path class="fondo-arco" d="M151.63 279.71 A120 120 0 0 1 40.29 168.37" style="stroke:var(--azul)"/><path class="arco" data-estacion="moni" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" d="M151.63 279.71 A120 120 0 0 1 40.29 168.37" style="stroke:var(--azul)"/></g>
+          <g class="seg-ciclo" data-href="#/f3-efectividad"><path class="fondo-arco" d="M40.29 151.63 A120 120 0 0 1 151.63 40.29" style="stroke:var(--rosa)"/><path class="arco" data-estacion="eval" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" d="M40.29 151.63 A120 120 0 0 1 151.63 40.29" style="stroke:var(--rosa)"/></g>
+        </g>
+        <g font-family="Archivo, sans-serif" font-weight="800" font-size="15" fill="#16233b" text-anchor="middle" aria-hidden="true">
+          <circle cx="244.85" cy="75.15" r="15" style="fill:var(--amarillo)"/><text x="244.85" y="80.5">1</text>
+          <circle cx="244.85" cy="244.85" r="15" style="fill:var(--verde)"/><text x="244.85" y="250.2">2</text>
+          <circle cx="75.15" cy="244.85" r="15" style="fill:var(--azul)"/><text x="75.15" y="250.2">3</text>
+          <circle cx="75.15" cy="75.15" r="15" style="fill:var(--rosa)"/><text x="75.15" y="80.5">4</text>
+        </g>
+        <g font-family="Archivo, sans-serif" text-anchor="middle" style="fill:var(--tinta)" aria-hidden="true">
+          <text x="160" y="152" font-size="16" font-weight="800">Ciclo de</text>
+          <text x="160" y="172" font-size="16" font-weight="800">autorregulación</text>
+          <text x="160" y="194" font-size="12" style="fill:var(--grafito)">Zimmerman (2002)</text>
+        </g>
+      </svg>
+      <ul class="leyenda">
+        <li><a href="#/f1-diagnostico" data-c="amarillo"><i>1</i><span>Planificar<small id="ley-plan">0 %</small></span></a></li>
+        <li><a href="#/f2-texto" data-c="verde"><i>2</i><span>Ejecutar<small id="ley-ejec">0 %</small></span></a></li>
+        <li><a href="#/f2-quiz" data-c="azul"><i>3</i><span>Monitorear<small id="ley-moni">0 %</small></span></a></li>
+        <li><a href="#/f3-efectividad" data-c="rosa"><i>4</i><span>Evaluar y ajustar<small id="ley-eval">0 %</small></span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="bienvenida" id="bienvenida" role="region" aria-labelledby="bien-t">
+    <svg class="i grande" aria-hidden="true"><use href="#i-info"/></svg>
+    <div>
+      <h3 id="bien-t">Cómo moverte por la guía</h3>
+      <ol>
+        <li>Cada pantalla tiene una sola idea. Avanza con los botones de abajo o con las flechas <kbd>←</kbd> <kbd>→</kbd> del teclado.</li>
+        <li>El índice muestra dónde estás y qué ya viste. Cada color es una fase del ciclo.</li>
+        <li>Las actividades guardan tu avance en este navegador. Las palabras con subrayado punteado abren su definición.</li>
+      </ol>
+    </div>
+    <button class="btn sut" type="button" id="cerrar-bienvenida">Entendido</button>
+  </div>
+
+  <div class="hoja" style="margin-top:1.5rem;max-width:var(--ancho)">
+    <div class="herr-cab"><h3>Tu recorrido por las actividades</h3><span class="estado-act" id="recorrido-cuenta">0 de 10</span></div>
+    <ul class="recorrido" id="recorrido"></ul>
+    <p class="pequeno suave" style="margin:.8rem 0 0">¿Te interesa cómo está hecha? <button class="term" type="button" data-abrir="ayuda" data-tab="ayuda-diseno">Mira los criterios de diseño que aplicamos</button>.</p>
+  </div>
+</section>
+
+<!-- ===== PUNTO DE PARTIDA ===== -->
+<section class="pantalla" id="partida" data-grupo="inicio" data-titulo="Punto de partida" data-c="neutro" data-k="semana anterior zimmerman estaciones bitácora semáforo tablero panadero" hidden>
+  <header class="cab"><h2><span class="marcador">Lo que ya teníamos y lo que le sumamos</span></h2><p class="pregunta-p"><svg class="i" aria-hidden="true"><use href="#i-pregunta"/></svg>¿Qué traíamos de la semana pasada y dónde encaja lo nuevo?</p></header>
+  <div class="texto">
+    <p>La semana pasada convertimos las tres fases del ciclo de <button class="term" type="button" data-term="autorregulacion">autorregulación</button> de Zimmerman (2002) en cuatro estaciones: planificar, ejecutar, monitorear y evaluar y ajustar. Panadero (2017) muestra que en un equipo la regulación también se comparte, así que las herramientas de seguimiento siguen siendo del grupo. Esta versión no reemplaza nada: ubica cada técnica nueva en el momento del ciclo en que sirve.</p>
+  </div>
+  <table class="puente">
+    <caption class="sr">Relación entre las fases de Zimmerman, nuestras estaciones y lo que agregamos</caption>
+    <thead><tr><th scope="col">Fase de Zimmerman</th><th scope="col">Nuestra estación</th><th scope="col">Lo que agregamos esta semana</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Previsión<br><span class="pequeno suave" style="font-weight:400">Analizar la tarea y fijar metas</span></th><td data-l="Nuestra estación"><span class="etiqueta c" data-c="amarillo">1 Planificar</span></td><td data-l="Lo que agregamos">Diagnóstico, tres objetivos SMART, matriz de prioridades, bloques de concentración y horario semanal.</td></tr>
+      <tr><th scope="row">Ejecución<br><span class="pequeno suave" style="font-weight:400">Usar estrategias y observarse</span></th><td data-l="Nuestra estación"><span class="etiqueta c" data-c="verde">2 Ejecutar</span><span class="etiqueta c" data-c="azul">3 Monitorear</span></td><td data-l="Lo que agregamos">Lectura crítica, apuntes Cornell, paráfrasis y resumen sobre un artículo real. Autoquiz, lista de comprensión y seguimiento con semáforo.</td></tr>
+      <tr><th scope="row">Autorreflexión<br><span class="pequeno suave" style="font-weight:400">Juzgar y decidir qué cambiar</span></th><td data-l="Nuestra estación"><span class="etiqueta c" data-c="rosa">4 Evaluar y ajustar</span></td><td data-l="Lo que agregamos">Efectividad de cada técnica, logros, dificultades, ajustes con responsable y autoevaluación con la rúbrica.</td></tr>
+    </tbody>
+  </table>
+  <h3>Las herramientas que seguimos usando</h3>
+  <div class="herramientas-equipo">
+    <div><h4>Tablero de tareas</h4><p class="pequeno" style="margin:0">Cada tarea con responsable y fecha.</p></div>
+    <div><h4>Bitácora de los domingos</h4><p class="pequeno" style="margin:0">Qué aprendimos, qué nos costó y qué vamos a cambiar.</p></div>
+    <div><h4>Semáforo del equipo</h4><p class="pequeno" style="margin:0">Verde si vamos al día, amarillo si hay que ajustar, rojo si hay que replantear.</p><div class="mini-luz" aria-hidden="true"><i style="background:var(--ok)"></i><i style="background:var(--alerta-p)"></i><i style="background:var(--mal)"></i></div></div>
+  </div>
+  <footer class="resumen-p"><b>Resumen</b><p>Las técnicas nuevas no reemplazan el mapa de la semana pasada: cada una se ubica en una fase del ciclo.</p></footer>
+</section>
+
+<!-- ===== 1.1 DIAGNÓSTICO ===== -->
+<section class="pantalla" id="f1-diagnostico" data-grupo="1" data-titulo="Fortalezas y dificultades" data-c="amarillo" data-k="diagnóstico fortalezas dificultades yulisa jhon sebastian equipo" hidden>
+  <header class="cab"><h2><span class="marcador">Fortalezas y dificultades</span></h2><p class="pregunta-p"><svg class="i" aria-hidden="true"><use href="#i-pregunta"/></svg>¿Desde dónde arrancamos cada uno?</p></header>
+  <p class="texto">Salen de los diagnósticos individuales de la semana pasada.</p>
+  <div class="tablist" role="tablist" aria-label="Integrantes">
+    <button class="tab" role="tab" id="t-y" aria-controls="p-y" aria-selected="true"><span class="avatar" style="--m:var(--yulisa)" aria-hidden="true">YM</span>Yulisa</button>
+    <button class="tab" role="tab" id="t-j" aria-controls="p-j" aria-selected="false" tabindex="-1"><span class="avatar" style="--m:var(--jhon)" aria-hidden="true">JO</span>Jhon</button>
+    <button class="tab" role="tab" id="t-s" aria-controls="p-s" aria-selected="false" tabindex="-1"><span class="avatar" style="--m:var(--sebas)" aria-hidden="true">SO</span>Sebastian</button>
+    <button class="tab" role="tab" id="t-e" aria-controls="p-e" aria-selected="false" tabindex="-1">El equipo</button>
+  </div>
+  <div class="hoja" role="tabpanel" id="p-y" aria-labelledby="t-y" tabindex="0">
+    <div class="perfil">
+      <div><h4><svg class="i" style="color:var(--ok)" aria-hidden="true"><use href="#i-bien"/></svg>Fortalezas</h4><ul><li>Lectora ávida y curiosa.</li><li>Busca comprender antes de memorizar.</li><li>Planifica: divide actividades y se pone metas medibles.</li></ul></div>
+      <div><h4><svg class="i" style="color:var(--mal)" aria-hidden="true"><use href="#i-alerta"/></svg>Dificultades</h4><ul><li>Poco tiempo por su trabajo como fonoaudióloga especialista en SST.</li><li>Necesita silencio para concentrarse durante periodos largos.</li></ul></div>
+      <div><h4><svg class="i" style="color:var(--azul-t)" aria-hidden="true"><use href="#i-chispa"/></svg>Técnica que más le sirve</h4><p class="pequeno" style="margin:0">Lectura crítica y apuntes Cornell, porque ya trabaja con esquemas y resaltador. El reto: convertir lo resaltado en preguntas, porque resaltar por sí solo ayuda poco (Dunlosky et al., 2013).</p></div>
+    </div>
+  </div>
+  <div class="hoja" role="tabpanel" id="p-j" aria-labelledby="t-j" tabindex="0" hidden>
+    <div class="perfil">
+      <div><h4><svg class="i" style="color:var(--ok)" aria-hidden="true"><use href="#i-bien"/></svg>Fortalezas</h4><ul><li>Entiende más rápido con ejemplos prácticos.</li><li>Busca la información por su cuenta.</li><li>Es persistente.</li></ul></div>
+      <div><h4><svg class="i" style="color:var(--mal)" aria-hidden="true"><use href="#i-alerta"/></svg>Dificultades</h4><ul><li>Se distrae cuando el tema no le interesa.</li><li>Le da pena preguntar frente a otros.</li><li>A veces procrastina; estudia de noche por el trabajo.</li></ul></div>
+      <div><h4><svg class="i" style="color:var(--azul-t)" aria-hidden="true"><use href="#i-chispa"/></svg>Técnica que más le sirve</h4><p class="pequeno" style="margin:0">Bloques cortos para arrancar y paráfrasis con ejemplos propios, que convierte la teoría en algo que puede explicar.</p></div>
+    </div>
+  </div>
+  <div class="hoja" role="tabpanel" id="p-s" aria-labelledby="t-s" tabindex="0" hidden>
+    <div class="perfil">
+      <div><h4><svg class="i" style="color:var(--ok)" aria-hidden="true"><use href="#i-bien"/></svg>Fortalezas</h4><ul><li>Aprende construyendo.</li><li>Programa en Python, JavaScript, HTML, CSS, PHP y SQL.</li><li>Explica a otros para comprobar que entendió.</li></ul></div>
+      <div><h4><svg class="i" style="color:var(--mal)" aria-hidden="true"><use href="#i-alerta"/></svg>Dificultades</h4><ul><li>Poco tiempo por su trabajo como entrenador personal y por cursar dos carreras.</li><li>Abre varios proyectos a la vez.</li><li>Pierde interés con la teoría que no ve aplicada.</li></ul></div>
+      <div><h4><svg class="i" style="color:var(--azul-t)" aria-hidden="true"><use href="#i-chispa"/></svg>Técnica que más le sirve</h4><p class="pequeno" style="margin:0">La matriz de prioridades, para no abrir frentes nuevos, y el resumen conectado al proyecto, que le da a la teoría una aplicación concreta.</p></div>
+    </div>
+  </div>
+  <div class="hoja" role="tabpanel" id="p-e" aria-labelledby="t-e" tabindex="0" hidden>
+    <div class="perfil">
+      <div><h4><svg class="i" style="color:var(--ok)" aria-hidden="true"><use href="#i-bien"/></svg>Lo que nos fortalece</h4><ul><li>Perfiles que se complementan: lectura y documentación, práctica con ejemplos y programación.</li><li>Los tres buscamos entender, no solo memorizar.</li></ul></div>
+      <div><h4><svg class="i" style="color:var(--mal)" aria-hidden="true"><use href="#i-alerta"/></svg>Lo que nos frena</h4><ul><li>El tiempo: los tres trabajamos.</li><li>Ritmos y niveles de programación distintos.</li><li>El riesgo de que la parte técnica termine en una sola persona.</li></ul></div>
+      <div><h4><svg class="i" style="color:var(--azul-t)" aria-hidden="true"><use href="#i-chispa"/></svg>Lo que haremos</h4><p class="pequeno" style="margin:0">Cada dificultad se convierte en un objetivo SMART en la siguiente pantalla.</p></div>
+    </div>
+  </div>
+  <h3>Las tres dificultades que vamos a atacar</h3>
+  <ol class="dificultades">
+    <li><b>Poco tiempo y procrastinación.</b><br><a href="#/f1-objetivos">Objetivo 1: bloques de estudio</a></li>
+    <li><b>Perder el hilo con la teoría y los textos técnicos.</b><br><a href="#/f1-objetivos">Objetivo 2: lectura técnica</a></li>
+    <li><b>Carga técnica concentrada y pena de preguntar.</b><br><a href="#/f1-objetivos">Objetivo 3: aportes de todos</a></li>
+  </ol>
+  <footer class="resumen-p"><b>Resumen</b><p>Lo que más nos frena a los tres es el tiempo; de ahí, y de dos dificultades más, salen los objetivos.</p></footer>
+</section>
+
+<!-- ===== 1.2 OBJETIVOS ===== -->
+<section class="pantalla" id="f1-objetivos" data-grupo="1" data-titulo="Objetivos SMART" data-c="amarillo" data-k="objetivos smart doran metas medible responsable fecha revisor" hidden>
+  <header class="cab"><h2><span class="marcador">Tres objetivos SMART</span></h2><p class="pregunta-p"><svg class="i" aria-hidden="true"><use href="#i-pregunta"/></svg>¿Qué queremos lograr y cómo sabremos si lo logramos?</p></header>
+  <p class="texto">Hoy se suele leer <button class="term" type="button" data-term="smart">SMART</button> como específico, medible, alcanzable, relevante y temporal. En la propuesta original de Doran (1981), la A era <i lang="en">assignable</i> (que tenga responsable) y la R, <i lang="en">realistic</i>. Usamos la versión actual y además le pusimos responsable a cada objetivo.</p>
+  <div class="rejilla r3">
+    <article class="objetivo" aria-labelledby="o1-t">
+      <p class="enun" id="o1-t"><small>Objetivo 1: tiempo</small>Cumplir 4 bloques de estudio de 45 minutos por semana cada integrante (12 entre los tres), registrados en la bitácora, del 7 de diciembre de 2026 al 3 de enero de 2027.</p>
+      <ul class="smart">
+        <li><abbr title="Específico">S</abbr><span>Bloques sin interrupciones para las materias y el proyecto integrador.</span></li>
+        <li><abbr title="Medible">M</abbr><span>4 por persona cada semana, 48 al final, contados en el <a href="#/f2-seguimiento">seguimiento</a>.</span></li>
+        <li><abbr title="Alcanzable">A</abbr><span>3 horas semanales por persona, ubicadas en el <a href="#/f1-horario">horario</a>.</span></li>
+        <li><abbr title="Relevante">R</abbr><span>Ataca el poco tiempo de los tres y la procrastinación de Jhon.</span></li>
+        <li><abbr title="Temporal">T</abbr><span>Cuatro semanas, con revisión cada domingo.</span></li>
+      </ul>
+      <p class="resp"><b>Responsable:</b> cada uno de sus bloques; Jhon lleva el conteo del equipo.</p>
+    </article>
+    <article class="objetivo" aria-labelledby="o2-t">
+      <p class="enun" id="o2-t"><small>Objetivo 2: lectura técnica</small>Procesar con la ruta completa (lectura crítica, apuntes, paráfrasis y resumen) dos artículos sobre análisis de datos de estudiantes, y que cada integrante acierte al menos 4 de 5 preguntas del autoquiz de cada uno, a más tardar el 3 de enero de 2027.</p>
+      <ul class="smart">
+        <li><abbr title="Específico">S</abbr><span>Dos artículos para el proyecto; el primero es <a href="#/f2-texto">Ayala Franco et al. (2021)</a>.</span></li>
+        <li><abbr title="Medible">M</abbr><span>Cuatro productos por artículo y mínimo 4 de 5 en el autoquiz.</span></li>
+        <li><abbr title="Alcanzable">A</abbr><span>Un artículo cada dos semanas, repartiendo secciones.</span></li>
+        <li><abbr title="Relevante">R</abbr><span>Ataca la distracción con la teoría y avanza el estado del arte del proyecto.</span></li>
+        <li><abbr title="Temporal">T</abbr><span>Artículo 1 hasta el 20 de diciembre; artículo 2 hasta el 3 de enero.</span></li>
+      </ul>
+      <p class="resp"><b>Responsable:</b> Yulisa coordina la lectura crítica; los tres leen.</p>
+    </article>
+    <article class="objetivo" aria-labelledby="o3-t">
+      <p class="enun" id="o3-t"><small>Objetivo 3: carga compartida</small>Que cada integrante haga un aporte técnico por semana al proyecto integrador (un cuaderno de Colab, un script o una consulta) y lo explique sin leer, en máximo cinco minutos, en la reunión del domingo, del 7 de diciembre al 3 de enero.</p>
+      <ul class="smart">
+        <li><abbr title="Específico">S</abbr><span>Un aporte técnico propio y su explicación al equipo.</span></li>
+        <li><abbr title="Medible">M</abbr><span>4 aportes y 4 explicaciones por persona.</span></li>
+        <li><abbr title="Alcanzable">A</abbr><span>Aportes pequeños; si alguien se traba, Sebastian lo acompaña sin hacerle la tarea.</span></li>
+        <li><abbr title="Relevante">R</abbr><span>Reparte la parte técnica y le da a Jhon un espacio de confianza para preguntar y explicar.</span></li>
+        <li><abbr title="Temporal">T</abbr><span>Domingos 13, 20 y 27 de diciembre y 3 de enero.</span></li>
+      </ul>
+      <p class="resp"><b>Responsable:</b> cada uno de su aporte; Sebastian revisa que todos suban algo.</p>
+    </article>
+  </div>
+
+  <div class="herr" data-c="amarillo" data-act="smart">
+    <div class="herr-cab"><h3>Revisa un objetivo tuyo</h3><span class="estado-act">Pendiente</span></div>
+    <label class="campo" for="smart-txt">Escribe un objetivo<textarea id="smart-txt" rows="2" placeholder="Por ejemplo: quiero estudiar más para el proyecto"></textarea></label>
+    <ul class="pistas" id="smart-pistas" aria-live="polite"></ul>
+    <p class="pequeno suave" style="margin:.8rem 0 0">Marca solo los criterios que de verdad cumple.</p>
+    <ul class="checks" id="smart-checks">
+      <li><label><input type="checkbox" value="S"><span><b>Específico</b><small>¿Dice exactamente qué voy a hacer, y no solo «estudiar más»?</small></span></label></li>
+      <li><label><input type="checkbox" value="M"><span><b>Medible</b><small>¿Tiene un número o una evidencia para saber si lo cumplí?</small></span></label></li>
+      <li><label><input type="checkbox" value="A"><span><b>Alcanzable y con responsable</b><small>¿Cabe en mi tiempo real y está claro quién lo hace?</small></span></label></li>
+      <li><label><input type="checkbox" value="R"><span><b>Relevante</b><small>¿Responde a una dificultad de mi diagnóstico?</small></span></label></li>
+      <li><label><input type="checkbox" value="T"><span><b>Temporal</b><small>¿Tiene fecha de cierre o de revisión?</small></span></label></li>
+    </ul>
+    <div class="respuesta" id="smart-res" aria-live="polite"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>Marca los criterios para ver qué le falta.</span></div>
+    <div class="fila" style="margin-top:.8rem"><button class="btn sut" type="button" id="smart-ej">Probar con un objetivo mal escrito</button></div>
+  </div>
+  <footer class="resumen-p"><b>Resumen</b><p>Tres objetivos, uno por dificultad, cada uno con número, fecha y responsable.</p></footer>
+</section>
+
+<!-- ===== 1.3a PRIORIDADES ===== -->
+<section class="pantalla" id="f1-prioridades" data-grupo="1" data-titulo="Matriz de prioridades" data-c="amarillo" data-k="matriz prioridades covey urgente importante tiempo juego" hidden>
+  <header class="cab"><h2><span class="marcador">Matriz de prioridades</span></h2><p class="pregunta-p"><svg class="i" aria-hidden="true"><use href="#i-pregunta"/></svg>¿Qué va primero cuando todo parece urgente?</p></header>
+  <p class="texto">Planificar el tiempo pesa: en estudiantes universitarios, las prácticas de manejo del tiempo se relacionaron con mejores notas (Britton y Tesser, 1991). Para decidir qué va primero adaptamos la matriz de administración del tiempo de Covey (1989) con nuestras tareas reales.</p>
+  <div class="matriz" role="group" aria-label="Matriz de prioridades">
+    <span aria-hidden="true"></span><span class="eje" aria-hidden="true">Urgente</span><span class="eje" aria-hidden="true">No urgente</span>
+    <span class="eje v" aria-hidden="true">Importante</span>
+    <div class="cuad" style="--q:var(--rosa-s)"><span class="accion">Hacer ya</span><h4>Urgente e importante</h4><ul><li>Entregar esta guía.</li><li>Tareas y parciales con fecha esta semana.</li></ul></div>
+    <div class="cuad" style="--q:var(--verde-s)"><span class="accion">Agendar en bloques</span><h4>Importante, no urgente</h4><ul><li>Leer los artículos del proyecto integrador.</li><li>Practicar Python y estadística.</li><li>Reunión del domingo y bitácora.</li></ul></div>
+    <span class="eje v" aria-hidden="true">No importante</span>
+    <div class="cuad" style="--q:var(--amarillo-s)"><span class="accion">Limitar o delegar</span><h4>Urgente, no importante</h4><ul><li>Notificaciones que interrumpen un bloque.</li><li>Pedidos de último momento que puede resolver otra persona.</li></ul></div>
+    <div class="cuad" style="--q:var(--neutro-s)"><span class="accion">Dejar para después</span><h4>Ni urgente ni importante</h4><ul><li>Redes sociales en medio de un bloque.</li><li>Abrir otro proyecto paralelo (nota para Sebastian).</li></ul></div>
+  </div>
+  <div class="herr" data-c="amarillo" data-act="juego">
+    <div class="herr-cab"><h3>¿En qué cuadrante va?</h3><span class="estado-act">Pendiente</span></div>
+    <p class="pequeno suave" id="juego-prog" style="margin:0">Tarea 1 de 5</p>
+    <div class="tarjeta-juego" id="juego-tarea" aria-live="polite"></div>
+    <div class="opciones" id="juego-ops" role="group" aria-label="Cuadrantes">
+      <button class="btn-op" type="button" data-q="1">Urgente e importante</button>
+      <button class="btn-op" type="button" data-q="2">Importante, no urgente</button>
+      <button class="btn-op" type="button" data-q="3">Urgente, no importante</button>
+      <button class="btn-op" type="button" data-q="4">Ni urgente ni importante</button>
+    </div>
+    <div class="respuesta" id="juego-res" aria-live="polite" hidden></div>
+  </div>
+  <footer class="resumen-p"><b>Resumen</b><p>Lo importante y no urgente se agenda en bloques antes de que se vuelva urgente.</p></footer>
+</section>
+
+<!-- ===== 1.3b BLOQUES ===== -->
+<section class="pantalla" id="f1-bloques" data-grupo="1" data-titulo="Bloques de concentración" data-c="amarillo" data-k="pomodoro temporizador bloques concentración cirillo 25 45 minutos" hidden>
+  <header class="cab"><h2><span class="marcador">Bloques de concentración</span></h2><p class="pregunta-p"><svg class="i" aria-hidden="true"><use href="#i-pregunta"/></svg>¿Cómo trabajamos sin interrupciones?</p></header>
+  <div class="texto">
+    <p>La técnica <button class="term" type="button" data-term="pomodoro">Pomodoro</button> trabaja en intervalos de 25 minutos sin interrupciones, con pausas cortas entre uno y otro (Cirillo, 2018). La semana pasada acordamos bloques de 45 minutos para programar y leer textos largos, así que usamos las dos opciones: 45 cuando la tarea lo pide y 25 cuando cuesta arrancar.</p>
+    <p>Durante el bloque: celular en modo no molestar, una sola tarea y, al terminar, se anota en la bitácora.</p>
+  </div>
+  <div class="herr" data-c="verde" data-act="bloque">
+    <div class="herr-cab"><h3>Temporizador de bloques</h3><span class="estado-act">Pendiente</span></div>
+    <div class="pomo">
+      <div class="reloj" role="timer" aria-live="off" aria-label="Tiempo restante">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" style="stroke:var(--linea)" stroke-width="14"/><circle id="pomo-arco" cx="100" cy="100" r="88" fill="none" style="stroke:var(--verde)" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg>
+        <div class="t"><div><b id="pomo-t">45:00</b><span id="pomo-fase">Estudio</span></div></div>
+      </div>
+      <div>
+        <fieldset class="ajuste-grupo" style="margin-bottom:1rem">
+          <legend>Duración</legend>
+          <div class="opciones">
+            <label class="opcion"><input type="radio" name="pomo-modo" value="45" checked><span>45 + 10 min</span></label>
+            <label class="opcion"><input type="radio" name="pomo-modo" value="25"><span>25 + 5 min (Pomodoro)</span></label>
+          </div>
+        </fieldset>
+        <div class="fila">
+          <button class="btn" type="button" id="pomo-play"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Iniciar bloque</span></button>
+          <button class="btn sut" type="button" id="pomo-reset"><svg class="i" aria-hidden="true"><use href="#i-deshacer"/></svg>Reiniciar</button>
+          <button class="btn sut" type="button" id="pomo-fin">Terminar bloque ya</button>
+        </div>
+        <p class="pequeno suave" style="margin:.8rem 0 0">Puedes moverte por la guía: el tiempo sigue en una esquina de la pantalla. Bloques terminados hoy: <b id="pomo-n">0</b></p>
+        <div class="respuesta bien" id="pomo-quien" hidden>
+          <svg class="i" aria-hidden="true"><use href="#i-bien"/></svg>
+          <div><b>Bloque terminado. ¿De quién fue?</b> Se suma al objetivo 1 de esta semana.
+            <div class="opciones" style="margin-top:.6rem">
+              <button class="btn-op" type="button" data-m="y">Yulisa</button>
+              <button class="btn-op" type="button" data-m="j">Jhon</button>
+              <button class="btn-op" type="button" data-m="s">Sebastian</button>
+              <button class="btn-op" type="button" data-m="">No sumarlo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="resumen-p"><b>Resumen</b><p>Bloques de 45 minutos para tareas largas y de 25 para arrancar; cada bloque terminado se anota.</p></footer>
+</section>
+
+<!-- ===== 1.3c HORARIO ===== -->
+<section class="pantalla" id="f1-horario" data-grupo="1" data-titulo="Horario y cronograma" data-c="amarillo" data-k="horario semanal cronograma semanas bloques días franjas" hidden>
+  <header class="cab"><h2><span class="marcador">Horario y cronograma</span></h2><p class="pregunta-p"><svg class="i" aria-hidden="true"><use href="#i-pregunta"/></svg>¿Cuándo estudia cada uno?</p></header>
+  <p class="texto">Lo armamos con lo que dijo cada uno en su diagnóstico: Jhon estudia de noche, Yulisa necesita un bloque largo en silencio y Sebastian aprovecha los ratos que le deja el trabajo. El domingo en la noche es fijo: reunión, bitácora y semáforo.</p>
+  <div class="herr" data-c="amarillo">
+    <div class="herr-cab"><h3>Horario semanal de bloques</h3></div>
+    <fieldset class="ajuste-grupo" style="margin-bottom:.9rem">
+      <legend>Estás editando los bloques de</legend>
+      <div class="opciones" id="h-quien">
+        <label class="opcion"><input type="radio" name="h-quien" value="y" checked><span><span class="avatar" style="--m:var(--yulisa);width:1.5rem;height:1.5rem;font-size:.65rem" aria-hidden="true">YM</span>Yulisa</span></label>
+        <label class="opcion"><input type="radio" name="h-quien" value="j"><span><span class="avatar" style="--m:var(--jhon);width:1.5rem;height:1.5rem;font-size:.65rem" aria-hidden="true">JO</span>Jhon</span></label>
+        <label class="opcion"><input type="radio" name="h-quien" value="s"><span><span class="avatar" style="--m:var(--sebas);width:1.5rem;height:1.5rem;font-size:.65rem" aria-hidden="true">SO</span>Sebastian</span></label>
+      </div>
+    </fieldset>
+    <p class="pequeno suave" style="margin:0 0 .6rem">Toca una franja para ponerle o quitarle un bloque a esa persona.</p>
+    <div class="editor-h" id="editor-h" role="group" aria-label="Horario semanal"></div>
+    <div class="conteo" id="h-conteo" aria-live="polite"></div>
+    <div class="fila" style="margin-top:.9rem"><button class="btn sut" type="button" id="h-reset"><svg class="i" aria-hidden="true"><use href="#i-deshacer"/></svg>Volver a la propuesta inicial</button></div>
+  </div>
+  <h3>Cronograma de cuatro semanas</h3>
+  <ol class="linea-tiempo">
+    <li data-c="amarillo"><h4>7 al 13 de diciembre</h4><ul><li>Artículo 1: lectura crítica y apuntes.</li><li>Primer aporte técnico de cada uno.</li><li>Domingo 13: bitácora y semáforo.</li></ul></li>
+    <li data-c="verde"><h4>14 al 20 de diciembre</h4><ul><li>Artículo 1: paráfrasis, resumen y autoquiz.</li><li>Domingo 20: cierre del artículo y revisión de metas.</li></ul></li>
+    <li data-c="azul"><h4>21 al 27 de diciembre</h4><ul><li>Elegir y leer el artículo 2.</li><li>Semana de Navidad: si no salen los 4 bloques, el semáforo lo muestra y movemos carga.</li></ul></li>
+    <li data-c="rosa"><h4>28 de diciembre al 3 de enero</h4><ul><li>Artículo 2: paráfrasis, resumen y autoquiz.</li><li>Domingo 3: <a href="#/f3-rubrica">autoevaluación final</a>.</li></ul></li>
+  </ol>
+  <footer class="resumen-p"><b>Resumen</b><p>Cada uno tiene sus 4 bloques semanales en el horario y el domingo en la noche revisamos juntos.</p></footer>
+</section>
+
+<!-- ===== 2.1 TEXTO ===== -->
+<section class="pantalla" id="f2-texto" data-grupo="2" data-titulo="El texto que escogimos" data-c="verde" data-k="artículo ayala franco riesgo académico minería de datos educativa uady" hidden>
+  <header class="cab"><h2><span class="marcador">El texto que escogimos</span></h2><p class="pregunta-p"><svg class="i" aria-hidden="true"><use href="#i-pregunta"/></svg>¿Qué vamos a leer y por qué ese texto?</p></header>
+  <div class="ficha">
+    <div class="ref-texto">
+      <p>Ayala Franco, E., López Martínez, R. E., y Menéndez Domínguez, V. H. (2021). Modelos predictivos de riesgo académico en carreras de computación con minería de datos educativos. <i>RED. Revista de Educación a Distancia, 21</i>(66), Artículo 1.</p>
+      <p class="pequeno" style="opacity:.9">Hace casi lo mismo que nos pide el proyecto integrador: usa datos académicos de estudiantes para detectar a tiempo quién puede estar en riesgo. Los estudiantes del estudio eran de primer semestre de carreras de computación, como nosotros.</p>
+      <a class="btn" href="https://doi.org/10.6018/red.463561" target="_blank" rel="noopener">Abrir el artículo<svg class="i" aria-hidden="true"><use href="#i-externo"/></svg><span class="sr">(se abre en otra pestaña)</span></a>
+    </div>
+    <div class="datos">
+      <div class="dato"><b>415</b><span>estudiantes de primer semestre</span></div>
+      <div class="dato"><b>2016 a 2019</b><span>cohortes analizadas</span></div>
+      <div class="dato"><b>3 carreras</b><span>de computación en la Universidad Autónoma de Yucatán</span></div>
+      <div class="dato"><b>65 a 9</b><span>variables tras la selección</span></div>
+      <div class="dato"><b>5 algoritmos</b><span>probados en <button class="term" type="button" data-term="weka">WEKA</button></span></div>
+      <div class="dato"><b>75,42 %</b><span><button class="term" type="button" data-term="exactitud">exactitud</button> del mejor modelo (<button class="term" type="button" data-term="lmt">LMT</button>)</span></div>
+    </div>
+  </div>
+  <h3>La ruta que seguimos con el texto</h3>
+  <ol class="ruta" data-c="verde">
+    <li><a href="#/f2-lectura">Lectura crítica</a></li>
+    <li><a href="#/f2-apuntes">Toma de apuntes</a></li>
+    <li><a href="#/f2-parafrasis">Paráfrasis</a></li>
+    <li><a href="#/f2-resumen">Resumen</a></li>
+  </ol>
+  <footer class="resumen-p"><b>Resumen</b><p>Un artículo que hace lo mismo que nuestro proyecto: usar datos académicos para detectar riesgo a tiempo.</p></footer>
+</section>
+
+<!-- ===== 2.2 LECTURA CRÍTICA ===== -->
+<section class="pantalla" id="f2-lectura" data-grupo="2" data-titulo="Lectura crítica" data-c="verde" data-k="lectura crítica cassany líneas entre líneas detrás prelectura predicción ética" hidden>
+  <header class="cab"><h2><span class="marcador">Lectura crítica</span></h2><p class="pregunta-p"><svg class="i" aria-hidden="true"><use href="#i-pregunta"/></svg>¿Qué dice el texto, qué se deduce y qué hay detrás?</p></header>
+  <p class="texto">Usamos los tres planos de lectura de Cassany (2006): lo que el texto dice, lo que se deduce y la postura, los intereses y el contexto que hay detrás. Para Cassany (2003), leer críticamente incluye entender el propósito y el punto de vista del autor y construir una opinión propia con fundamento.</p>
+  <div class="tablist" role="tablist" aria-label="Momentos de la lectura">
+    <button class="tab" role="tab" id="t-antes" aria-controls="p-antes" aria-selected="true">Antes de leer</button>
+    <button class="tab" role="tab" id="t-lineas" aria-controls="p-lineas" aria-selected="false" tabindex="-1">Las líneas</button>
+    <button class="tab" role="tab" id="t-entre" aria-controls="p-entre" aria-selected="false" tabindex="-1">Entre líneas</button>
+    <button class="tab" role="tab" id="t-detras" aria-controls="p-detras" aria-selected="false" tabindex="-1">Detrás de las líneas</button>
+  </div>
+  <div class="hoja" role="tabpanel" id="p-antes" aria-labelledby="t-antes" tabindex="0">
+    <dl class="qa" style="margin-top:0">
+      <dt style="margin-top:0">Propósito</dt><dd>Saber qué datos y qué modelos sirven para detectar riesgo académico, para usarlo en el proyecto integrador.</dd>
+      <dt>Prelectura</dt><dd>Título, resumen, palabras clave, autores (Universidad Autónoma de Yucatán y Universidad Autónoma de Querétaro), revista (RED, de la Universidad de Murcia) y estructura: introducción, fundamentos, metodología, resultados, discusión y conclusiones.</dd>
+      <dt>Vocabulario que conviene conocer antes</dt><dd><button class="term" type="button" data-term="mde">minería de datos educativa</button>, <button class="term" type="button" data-term="kdd">KDD</button>, <button class="term" type="button" data-term="validacion">validación cruzada</button>, <button class="term" type="button" data-term="exactitud">exactitud</button>, <button class="term" type="button" data-term="auc">AUC</button> y <button class="term" type="button" data-term="lmt">LMT</button>.</dd>
+    </dl>
+    <div class="herr" data-c="azul" data-act="prediccion" style="margin-bottom:0">
+      <div class="herr-cab"><h4>Predicción antes de leer</h4><span class="estado-act">Pendiente</span></div>
+      <fieldset class="ajuste-grupo" style="margin:0">
+        <legend class="pequeno" style="font-weight:600">¿Qué dato crees que predice mejor el riesgo académico en primer semestre?</legend>
+        <div class="opciones" id="pred">
+          <label class="opcion"><input type="radio" name="pred" value="0"><span>El promedio del colegio</span></label>
+          <label class="opcion"><input type="radio" name="pred" value="1"><span>Los resultados del examen de admisión</span></label>
+          <label class="opcion"><input type="radio" name="pred" value="2"><span>La edad y el municipio de origen</span></label>
+        </div>
+      </fieldset>
+      <div class="respuesta" id="pred-res" aria-live="polite" hidden></div>
+    </div>
+  </div>
+  <div class="hoja" role="tabpanel" id="p-lineas" aria-labelledby="t-lineas" tabindex="0" hidden>
+    <dl class="qa" style="margin-top:0">
+      <dt style="margin-top:0">¿Qué problema estudian?</dt><dd>La reprobación y el bajo rendimiento en los primeros semestres de tres carreras de computación, y que los tutores no reciben a tiempo información sobre los estudiantes nuevos.</dd>
+      <dt>¿Con qué datos?</dt><dd>De 415 estudiantes que ingresaron entre 2016 y 2019: notas del primer semestre, resultados del examen de admisión <button class="term" type="button" data-term="exani">EXANI-II</button> y datos sociodemográficos.</dd>
+      <dt>¿Cómo lo hicieron?</dt><dd>Siguieron el proceso <button class="term" type="button" data-term="kdd">KDD</button>, redujeron 65 atributos a 9, compararon cinco algoritmos y los validaron con validación cruzada de 10 particiones.</dd>
+      <dt>¿Qué encontraron?</dt><dd>El mejor modelo fue LMT, con 75,42 % de exactitud y un <button class="term" type="button" data-term="auc">AUC</button> de 0,805. Los resultados del examen de admisión fueron los predictores más fuertes.</dd>
+    </dl>
+  </div>
+  <div class="hoja" role="tabpanel" id="p-entre" aria-labelledby="t-entre" tabindex="0" hidden>
+    <ul style="margin:0">
+      <li><b>Usar datos de admisión es una decisión de diseño.</b> Como existen antes del primer día de clase, la universidad puede actuar desde el inicio y no esperar las primeras notas.</li>
+      <li><b>«Riesgo» es una definición de los autores.</b> Lo marcan como promedio menor a 75 o aprobar menos del 80 % de las materias. Con otro umbral cambiarían los estudiantes señalados.</li>
+      <li><b>Precisión contra explicación.</b> El modelo más exacto es más difícil de interpretar que un árbol J48, y a un tutor no le basta saber que alguien está en riesgo: necesita entender por qué.</li>
+    </ul>
+  </div>
+  <div class="hoja" role="tabpanel" id="p-detras" aria-labelledby="t-detras" tabindex="0" hidden>
+    <ul style="margin:0">
+      <li><b>¿Desde dónde habla el texto?</b> Desde la institución y sus tutores. Los estudiantes aparecen como datos, no como participantes que opinan sobre el modelo.</li>
+      <li><b>¿75 % es mucho?</b> Depende de la <button class="term" type="button" data-term="lineabase">línea base</button>: si la mayoría no estaba en riesgo, un modelo que siempre dijera «sin riesgo» ya acertaría bastante. Hay que verificarlo en los resultados antes de citar ese número como bueno.</li>
+      <li><b>¿Sirve para nosotros?</b> Los autores reconocen que sus resultados dependen del contexto. Una universidad presencial en Mérida no es un programa virtual con estudiantes de municipios del Cauca: habría que entrenar y validar con datos propios.</li>
+      <li><b>Ética de los datos.</b> Variables como el municipio, la edad o quién responde económicamente pueden terminar etiquetando a un estudiante por su origen. En nuestro proyecto: datos anonimizados, explicar a los estudiantes cómo se usan y usar la predicción para apoyar, nunca para excluir.</li>
+      <li><b>Nuestra postura.</b> El artículo sirve como modelo de proceso y punto de partida para elegir variables, pero no copiaríamos sus umbrales ni sus variables sociodemográficas sin discutirlas.</li>
+    </ul>
+  </div>
+  <div class="nota" data-c="verde">
+    <h4>Cómo la lectura crítica sostiene la paráfrasis y el resumen</h4>
+    <p>Antes de reescribir hay que separar lo que el texto dice, lo que interpretan los autores y lo que pensamos nosotros. Así no parafraseamos una opinión como si fuera un dato ni metemos nuestra crítica dentro del resumen: la paráfrasis y el resumen trabajan con «las líneas» y «entre líneas»; nuestra postura va aparte.</p>
+  </div>
+  <footer class="resumen-p"><b>Resumen</b><p>Separar lo que dice el texto de lo que opinamos es la base para parafrasear y resumir sin distorsionar.</p></footer>
+</section>
+
+<!-- ===== 2.3 APUNTES ===== -->
+<section class="pantalla" id="f2-apuntes" data-grupo="2" data-titulo="Apuntes Cornell" data-c="verde" data-k="toma de apuntes cornell pauk repaso preguntas notas" hidden>
+  <header class="cab"><h2><span class="marcador">Apuntes con el sistema Cornell</span></h2><p class="pregunta-p"><svg class="i" aria-hidden="true"><use href="#i-pregunta"/></svg>¿Cómo convertimos 36 páginas en algo que podamos repasar?</p></header>
+  <p class="texto">En el sistema <button class="term" type="button" data-term="cornell">Cornell</button> la hoja tiene preguntas a la izquierda, notas a la derecha y un resumen abajo (Pauk y Owens, 2014). Las preguntas sirven para repasar tapando las notas, y responder preguntas de práctica es de las técnicas de estudio con más respaldo (Dunlosky et al., 2013).</p>
+  <div class="herr" data-c="verde" data-act="cornell" style="padding:0;border-left-width:1px;overflow:hidden">
+    <div class="cornell" id="cornell" style="border:0;border-radius:0">
+      <div class="cornell-cab"><b>Apuntes del equipo sobre Ayala Franco et al. (2021)</b><span class="fila"><span id="cornell-score" aria-live="polite" class="pequeno"></span><button class="btn resalta" type="button" id="cornell-modo" aria-pressed="false">Repasar tapando las notas</button></span></div>
+      <div class="c-fila"><div class="c-q">¿Qué es la minería de datos educativa?</div><div class="c-n"><div class="txt">Aplicar técnicas de minería de datos a la información que sale de entornos educativos (notas, admisión, plataformas) para responder preguntas sobre el aprendizaje. Los autores toman la definición de Baker y Yacef (2009).</div></div></div>
+      <div class="c-fila"><div class="c-q">¿Cómo definen el riesgo académico?</div><div class="c-n"><div class="txt">Dos variables objetivo: RIESGO_P, promedio del semestre menor a 75; y RIESGO_A, aprobar menos del 80 % de las materias.</div></div></div>
+      <div class="c-fila"><div class="c-q">¿Qué datos usaron y de dónde salieron?</div><div class="c-n"><div class="txt">415 estudiantes (2016 a 2019) de tres carreras de computación. Tres fuentes: control escolar (notas), examen EXANI-II y datos sociodemográficos. Al inicio, 65 atributos.</div></div></div>
+      <div class="c-fila"><div class="c-q">¿Qué pasos siguieron?</div><div class="c-n"><div class="txt">Proceso KDD: extraer los datos, preprocesarlos (limpiar, unir, anonimizar y crear variables como edad y promedio), seleccionar 9 variables, clasificar e interpretar.</div></div></div>
+      <div class="c-fila"><div class="c-q">¿Qué algoritmos compararon y cómo los validaron?</div><div class="c-n"><div class="txt">J48, RandomForest, LMT, Logistic y MultilayerPerceptron, en WEKA 3.8.3, con validación cruzada de 10 particiones. Midieron exactitud y AUC.</div></div></div>
+      <div class="c-fila"><div class="c-q">¿Cuál funcionó mejor?</div><div class="c-n"><div class="txt">LMT con RIESGO_P: 75,42 % de exactitud y AUC de 0,805. Logistic quedó casi igual (AUC de 0,807). Todos funcionaron mejor con el riesgo definido por promedio.</div></div></div>
+      <div class="c-fila"><div class="c-q">¿Qué variables pesan más?</div><div class="c-n"><div class="txt">Las pruebas del examen de admisión (DIAG e ICNE) y el resultado global del EXANI-II. Después: carrera, colegio de origen, edad y responsable económico.</div></div></div>
+      <div class="c-fila"><div class="c-q">¿Qué límites reconocen?</div><div class="c-n"><div class="txt">Los resultados dependen de la institución, hacen falta más datos para mejorar la exactitud y el sistema de alerta todavía no estaba implementado.</div></div></div>
+      <div class="c-res"><b>Resumen de la hoja</b>Con datos que ya existen antes de empezar clases se puede anticipar, con una confiabilidad aceptable, qué estudiantes de primer semestre de computación están en riesgo. El examen de admisión es la mejor pista.</div>
+    </div>
+  </div>
+  <div class="rejilla r2">
+    <div class="nota" data-c="verde" style="margin:0"><h4>Cómo los apuntes organizan el conocimiento</h4><p>Al escribir las preguntas hay que decidir qué es idea principal y en qué orden va: problema, datos, método, resultados y límites. Ese orden es el del resumen, y las preguntas son la base del autoquiz.</p></div>
+    <div class="nota" data-c="azul" style="margin:0"><h4>¿A mano o en computador?</h4><p>Mueller y Oppenheimer (2014) encontraron ventajas al tomar apuntes a mano, pero una réplica no halló una diferencia clara (Morehead et al., 2019). Lo que cuenta es escribir con palabras propias, así que cada uno usa el medio que le funcione.</p></div>
+  </div>
+  <footer class="resumen-p"><b>Resumen</b><p>Ocho preguntas, sus respuestas con nuestras palabras y un resumen de dos líneas.</p></footer>
+</section>
+
+<!-- ===== 2.4 PARÁFRASIS ===== -->
+<section class="pantalla" id="f2-parafrasis" data-grupo="2" data-titulo="Paráfrasis" data-c="verde" data-k="paráfrasis apa citar copiar sinónimos" hidden>
+  <header class="cab"><h2><span class="marcador">Paráfrasis</span></h2><p class="pregunta-p"><svg class="i" aria-hidden="true"><use href="#i-pregunta"/></svg>¿Cómo decimos lo mismo sin copiar?</p></header>
+  <p class="texto">Parafrasear es expresar la idea de otro autor con nuestras palabras y nuestra propia estructura, sin cambiar el sentido y citando la fuente (American Psychological Association [APA], 2020).</p>
+  <ol class="pasos">
+    <li>Leer el fragmento hasta entenderlo.</li>
+    <li>Cerrar el texto.</li>
+    <li>Escribir la idea de memoria, como se la explicaríamos a alguien.</li>
+    <li>Comparar con el original: ¿mismo sentido?, ¿frases copiadas?</li>
+    <li>Citar con autor y año.</li>
+  </ol>
+  <div class="para">
+    <div style="--b:var(--tinta)"><h4>Original</h4><blockquote>«en nuestra propuesta los datos requeridos son accesibles previo el comienzo del semestre»</blockquote><p class="cita" style="margin:0">(Ayala Franco et al., 2021, p. 30)</p></div>
+    <div style="--b:var(--mal)"><h4>Paráfrasis débil</h4><p>En su propuesta, los datos necesarios están disponibles antes del inicio del semestre (Ayala Franco et al., 2021).</p><p class="pequeno" style="margin:0;color:var(--mal)"><svg class="i" aria-hidden="true"><use href="#i-mal"/></svg> Misma estructura, solo cambia palabras por sinónimos: es casi una copia.</p></div>
+    <div style="--b:var(--ok)"><h4>Paráfrasis lograda</h4><p>Una ventaja del modelo está en el momento en que se puede usar: como trabaja con información que la universidad ya tiene al recibir a los estudiantes, la alerta puede llegar antes de la primera clase (Ayala Franco et al., 2021).</p><p class="pequeno" style="margin:0;color:var(--ok)"><svg class="i" aria-hidden="true"><use href="#i-bien"/></svg> Otra estructura, otras palabras, mismo sentido y cita.</p></div>
+  </div>
+  <div class="herr" data-c="verde" data-act="parafrasis">
+    <div class="herr-cab"><h3>¿Cuál es la mejor paráfrasis?</h3><span class="estado-act">Pendiente</span></div>
+    <div class="quiz" data-quiz="parafrasis"></div>
+  </div>
+  <footer class="resumen-p"><b>Resumen</b><p>Cerrar el texto, escribir de memoria, comparar y citar.</p></footer>
+</section>
+
+<!-- ===== 2.5 RESUMEN ===== -->
+<section class="pantalla" id="f2-resumen" data-grupo="2" data-titulo="Resumen" data-c="verde" data-k="resumen macrorreglas van dijk suprimir generalizar construir" hidden>
+  <header class="cab"><h2><span class="marcador">Resumen con macrorreglas</span></h2><p class="pregunta-p"><svg class="i" aria-hidden="true"><use href="#i-pregunta"/></svg>¿Cómo cabe un artículo de 36 páginas en un párrafo?</p></header>
+  <p class="texto">Aplicamos las <button class="term" type="button" data-term="macrorreglas">macrorreglas</button> de van Dijk (1983): suprimir, generalizar y construir. Resumir solo ayuda a aprender cuando se sabe hacer (Dunlosky et al., 2013), por eso seguimos los pasos y partimos de los apuntes, no del texto completo.</p>
+  <div class="herr" data-c="verde">
+    <div class="tablist" role="tablist" aria-label="Pasos del resumen">
+      <button class="tab" role="tab" id="t-r1" aria-controls="p-r1" aria-selected="true">1. Suprimir</button>
+      <button class="tab" role="tab" id="t-r2" aria-controls="p-r2" aria-selected="false" tabindex="-1">2. Generalizar</button>
+      <button class="tab" role="tab" id="t-r3" aria-controls="p-r3" aria-selected="false" tabindex="-1">3. Construir</button>
+      <button class="tab" role="tab" id="t-r4" aria-controls="p-r4" aria-selected="false" tabindex="-1">Resultado</button>
+    </div>
+    <div role="tabpanel" id="p-r1" aria-labelledby="t-r1">
+      <p class="pequeno suave">Quitamos los detalles que no cambian la idea global.</p>
+      <div class="transf">
+        <div><span class="de"><del>Los datos venían en 10 archivos de control escolar, 5 del examen y 4 de datos sociodemográficos.</del></span><span class="fl" aria-hidden="true">→</span><span class="a">Se suprime</span></div>
+        <div><span class="de"><del>Exportaron los datos de CSV a ARFF y usaron WEKA 3.8.3.</del></span><span class="fl" aria-hidden="true">→</span><span class="a">Se suprime</span></div>
+        <div><span class="de"><del>RandomForest se configuró con 100 iteraciones.</del></span><span class="fl" aria-hidden="true">→</span><span class="a">Se suprime</span></div>
+        <div><span class="de">415 estudiantes de primer semestre de tres carreras de computación.</span><span class="fl" aria-hidden="true">→</span><span class="a">Se conserva</span></div>
+      </div>
+    </div>
+    <div role="tabpanel" id="p-r2" aria-labelledby="t-r2" hidden>
+      <p class="pequeno suave">Reemplazamos listas por la categoría que las reúne.</p>
+      <div class="transf">
+        <div><span class="de">J48, RandomForest, LMT, Logistic y MultilayerPerceptron</span><span class="fl" aria-hidden="true">→</span><span class="a">cinco algoritmos de clasificación</span></div>
+        <div><span class="de">Resultado global del EXANI-II, prueba de competencias básicas y prueba disciplinar</span><span class="fl" aria-hidden="true">→</span><span class="a">resultados del examen de admisión</span></div>
+        <div><span class="de">Edad, municipio, estado civil y responsable económico</span><span class="fl" aria-hidden="true">→</span><span class="a">datos sociodemográficos</span></div>
+      </div>
+    </div>
+    <div role="tabpanel" id="p-r3" aria-labelledby="t-r3" hidden>
+      <p class="pequeno suave">Unimos una secuencia de acciones en una idea nueva.</p>
+      <div class="transf">
+        <div><span class="de">Extrajeron, limpiaron y anonimizaron los datos, seleccionaron variables, entrenaron modelos y los validaron.</span><span class="fl" aria-hidden="true">→</span><span class="a">Siguieron el proceso KDD para construir y validar modelos predictivos.</span></div>
+        <div><span class="de">Los modelos usan datos de admisión; esos datos existen al matricularse; los tutores podrían actuar desde la primera semana.</span><span class="fl" aria-hidden="true">→</span><span class="a">El modelo permite intervenir desde el inicio del semestre.</span></div>
+      </div>
+    </div>
+    <div role="tabpanel" id="p-r4" aria-labelledby="t-r4" hidden>
+      <div class="resumen-final" id="resumen-txt">Ayala Franco et al. (2021) buscaron detectar a tiempo a los estudiantes de primer semestre en riesgo académico en tres carreras de computación de la Universidad Autónoma de Yucatán. Con datos de 415 estudiantes que ingresaron entre 2016 y 2019 (notas, resultados del examen de admisión y datos sociodemográficos), siguieron el proceso KDD: limpiaron y anonimizaron la información, redujeron 65 atributos a 9 y compararon cinco algoritmos de clasificación con validación cruzada. El mejor modelo fue un árbol de modelos logísticos (LMT), con 75,42 % de exactitud cuando el riesgo se define por el promedio. Los resultados del examen de admisión fueron los mejores predictores, seguidos por la carrera, el colegio de origen, la edad y el responsable económico. Como esos datos existen antes de empezar clases, el modelo permitiría intervenir desde el inicio, aunque los autores reconocen que sus resultados dependen del contexto y que necesitan más datos.</div>
+      <p class="pequeno suave" id="resumen-cuenta" style="margin-top:.6rem"></p>
+      <h4 style="margin-top:1rem">Revisa el resumen</h4>
+      <ul class="checks" id="res-checks">
+        <li><label><input type="checkbox"><span>Es fiel al original: no agrega datos ni cambia conclusiones.</span></label></li>
+        <li><label><input type="checkbox"><span>No mete nuestras opiniones.</span></label></li>
+        <li><label><input type="checkbox"><span>Está escrito con nuestras palabras.</span></label></li>
+        <li><label><input type="checkbox"><span>Sigue el orden: problema, método, resultados y alcance.</span></label></li>
+        <li><label><input type="checkbox"><span>Cita la fuente.</span></label></li>
+      </ul>
+    </div>
+  </div>
+  <footer class="resumen-p"><b>Resumen</b><p>Suprimir, generalizar y construir, siempre desde los apuntes.</p></footer>
+</section>
+
+<!-- ===== 2.6 CONEXIÓN ===== -->
+<section class="pantalla" id="f2-conexion" data-grupo="2" data-titulo="Cómo se conectan" data-c="verde" data-k="conexión flujo técnicas articulación" hidden>
+  <header class="cab"><h2><span class="marcador">Cómo se conectan las cuatro técnicas</span></h2><p class="pregunta-p"><svg class="i" aria-hidden="true"><use href="#i-pregunta"/></svg>¿Qué le entrega cada técnica a la siguiente?</p></header>
+  <ol class="flujo">
+    <li><h4>Lectura crítica</h4><p>Comprender y evaluar: qué dice, qué se deduce y desde dónde habla.</p><span class="entrega">Entrega ideas principales separadas de opiniones.</span></li>
+    <li><h4>Apuntes Cornell</h4><p>Organizar en preguntas clave y notas en orden lógico.</p><span class="entrega">Entrega el esqueleto del texto en ocho preguntas.</span></li>
+    <li><h4>Paráfrasis</h4><p>Apropiarse de las ideas clave con nuestras palabras.</p><span class="entrega">Entrega fragmentos citables sin copiar.</span></li>
+    <li><h4>Resumen</h4><p>Sintetizar con macrorreglas sobre las notas.</p><span class="entrega">Entrega un párrafo fiel y breve.</span></li>
+    <li><h4>Proyecto integrador</h4><p>El resumen y la crítica alimentan el estado del arte y las decisiones sobre los datos.</p><span class="entrega">Y suma al objetivo 2.</span></li>
+  </ol>
+  <p class="vuelta"><svg class="i" aria-hidden="true"><use href="#i-deshacer"/></svg>Si al parafrasear o resumir algo no cierra, volvemos a leer esa sección. Eso también es monitorear.</p>
+  <footer class="resumen-p"><b>Resumen</b><p>Cada técnica le entrega algo a la siguiente, y el resumen termina en el proyecto integrador.</p></footer>
+</section>
+
+<!-- ===== 2.7a AUTOQUIZ ===== -->
+<section class="pantalla" id="f2-quiz" data-grupo="2" data-titulo="¿Entendimos?" data-c="azul" data-k="monitoreo autoquiz comprensión lista verificación" hidden>
+  <header class="cab"><h2><span class="marcador">¿Entendimos el artículo?</span></h2><p class="pregunta-p"><svg class="i" aria-hidden="true"><use href="#i-pregunta"/></svg>¿Cómo comprobamos la comprensión mientras trabajamos?</p></header>
+  <p class="texto">Monitorear es revisar mientras trabajamos. Aquí van dos mecanismos: el autoquiz, cuya meta es 4 de 5 según el objetivo 2, y una lista para detectar qué nos falta.</p>
+  <div class="herr" data-c="azul" data-act="quiz">
+    <div class="herr-cab"><h3>Autoquiz del artículo</h3><span class="estado-act">Pendiente</span></div>
+    <div class="quiz" data-quiz="articulo"></div>
+  </div>
+  <div class="herr" data-c="azul" data-act="comprension">
+    <div class="herr-cab"><h3>¿Qué ya puedo hacer?</h3><span class="estado-act">Pendiente</span></div>
+    <ul class="checks" id="comp-checks">
+      <li><label><input type="checkbox"><span>Explicar el problema del artículo en dos frases sin mirarlo.</span></label></li>
+      <li><label><input type="checkbox"><span>Decir qué datos usaron y de dónde salieron.</span></label></li>
+      <li><label><input type="checkbox"><span>Explicar, en general, qué miden la exactitud y el AUC.</span></label></li>
+      <li><label><input type="checkbox"><span>Separar lo que dicen los autores de lo que opino yo.</span></label></li>
+      <li><label><input type="checkbox"><span>Parafrasear sin repetir frases del original.</span></label></li>
+      <li><label><input type="checkbox"><span>Resumir en un párrafo con el orden problema, método, resultados y alcance.</span></label></li>
+      <li><label><input type="checkbox"><span>Conectar el artículo con nuestro proyecto integrador.</span></label></li>
+      <li><label><input type="checkbox"><span>Anotar en la bitácora qué me costó.</span></label></li>
+    </ul>
+    <div class="progreso" aria-hidden="true"><i id="comp-bar"></i></div>
+    <div class="respuesta" id="comp-res" aria-live="polite"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>Marca lo que ya puedes hacer.</span></div>
+  </div>
+  <footer class="resumen-p"><b>Resumen</b><p>4 de 5 en el autoquiz y la lista completa; si no, volvemos a los apuntes.</p></footer>
+</section>
+
+<!-- ===== 2.7b SEGUIMIENTO ===== -->
+<section class="pantalla" id="f2-seguimiento" data-grupo="2" data-titulo="Seguimiento con semáforo" data-c="azul" data-k="seguimiento semáforo objetivos bloques aportes lecturas domingo" hidden>
+  <header class="cab"><h2><span class="marcador">Seguimiento con el semáforo</span></h2><p class="pregunta-p"><svg class="i" aria-hidden="true"><use href="#i-pregunta"/></svg>¿Vamos cumpliendo los objetivos?</p></header>
+  <p class="texto">Cada domingo, en la reunión, actualizamos estos registros. Mientras una semana está en curso se ve en azul con su avance; cuando termina, el semáforo la juzga solo.</p>
+  <div class="herr" data-c="azul">
+    <div class="tablist" role="tablist" aria-label="Objetivos">
+      <button class="tab" role="tab" id="t-o1" aria-controls="p-o1" aria-selected="true">Objetivo 1: bloques</button>
+      <button class="tab" role="tab" id="t-o2" aria-controls="p-o2" aria-selected="false" tabindex="-1">Objetivo 2: lecturas</button>
+      <button class="tab" role="tab" id="t-o3" aria-controls="p-o3" aria-selected="false" tabindex="-1">Objetivo 3: aportes</button>
+    </div>
+    <div role="tabpanel" id="p-o1" aria-labelledby="t-o1">
+      <div class="semanas" role="radiogroup" aria-label="Semana del objetivo 1" data-obj="o1"></div>
+      <div id="o1-filas"></div>
+      <div class="estado-sem"><span id="o1-luz"></span><span class="pequeno suave" id="o1-total"></span></div>
+    </div>
+    <div role="tabpanel" id="p-o2" aria-labelledby="t-o2" hidden>
+      <div class="rejilla r2" id="o2-art"></div>
+      <p class="pequeno suave" id="o2-quiz" style="margin:.9rem 0 0"></p>
+    </div>
+    <div role="tabpanel" id="p-o3" aria-labelledby="t-o3" hidden>
+      <div class="semanas" role="radiogroup" aria-label="Semana del objetivo 3" data-obj="o3"></div>
+      <div id="o3-filas"></div>
+      <div class="estado-sem"><span id="o3-luz"></span><span class="pequeno suave">Se marca cuando la persona subió su aporte y lo explicó el domingo.</span></div>
+    </div>
+  </div>
+  <div class="reglas-sem">
+    <div><span class="luz verde"><svg class="i" aria-hidden="true"><use href="#i-bien"/></svg>80 % o más</span><p>Vamos al día. Seguimos igual.</p></div>
+    <div><span class="luz amarillo"><svg class="i" aria-hidden="true"><use href="#i-alerta"/></svg>50 a 79 %</span><p>Lo hablamos ese domingo y movemos bloques o tareas.</p></div>
+    <div><span class="luz rojo"><svg class="i" aria-hidden="true"><use href="#i-mal"/></svg>Menos de 50 %</span><p>O dos semanas sin avanzar: replanteamos la meta y pedimos ayuda al profesor.</p></div>
+  </div>
+  <footer class="resumen-p"><b>Resumen</b><p>Cada domingo actualizamos los números y el semáforo nos dice si seguimos o ajustamos.</p></footer>
+</section>
+
+<!-- ===== 3.1 EFECTIVIDAD ===== -->
+<section class="pantalla" id="f3-efectividad" data-grupo="3" data-titulo="Qué funcionó" data-c="rosa" data-k="efectividad logros dificultades reflexión técnicas" hidden>
+  <header class="cab"><h2><span class="marcador">Qué funcionó y qué costó</span></h2><p class="pregunta-p"><svg class="i" aria-hidden="true"><use href="#i-pregunta"/></svg>¿Qué tan efectivas fueron las técnicas al aplicarlas?</p></header>
+  <div class="efect">
+    <article><h4>Lectura crítica</h4><div class="col"><b>Funcionó</b><p>Los tres planos nos hicieron pasar de «qué dice» a «¿sirve para nosotros?» y salieron preguntas útiles para el proyecto.</p></div><div class="col"><b>Costó</b><p>El vocabulario técnico y la extensión: 36 páginas.</p></div><div class="col ajuste"><b>Ajuste</b><p>Glosario compartido antes de leer y secciones repartidas.</p></div></article>
+    <article><h4>Apuntes Cornell</h4><div class="col"><b>Funcionó</b><p>El artículo quedó en ocho preguntas que sirven para repasar.</p></div><div class="col"><b>Costó</b><p>Escribir con palabras propias mientras se lee: la tentación es copiar.</p></div><div class="col ajuste"><b>Ajuste</b><p>Escribir la nota al terminar cada sección, no durante la lectura.</p></div></article>
+    <article><h4>Paráfrasis</h4><div class="col"><b>Funcionó</b><p>Cerrar el texto antes de escribir.</p></div><div class="col"><b>Costó</b><p>No caer en el simple cambio de sinónimos.</p></div><div class="col ajuste"><b>Ajuste</b><p>Leerla en voz alta a otro integrante; si suena igual al original, se reescribe.</p></div></article>
+    <article><h4>Resumen</h4><div class="col"><b>Funcionó</b><p>Con las macrorreglas, 36 páginas cupieron en un párrafo.</p></div><div class="col"><b>Costó</b><p>Decidir qué suprimir: al principio todo parece importante.</p></div><div class="col ajuste"><b>Ajuste</b><p>Resumir desde las preguntas Cornell y no desde el texto completo.</p></div></article>
+    <article><h4>Planificación del tiempo</h4><div class="col"><b>Funcionó</b><p>Ver los bloques de cada uno en un horario común.</p></div><div class="col"><b>Costó</b><p>Las semanas de fin de año y los turnos de trabajo.</p></div><div class="col ajuste"><b>Ajuste</b><p>Bloques de 25 minutos en días pesados; mover bloques el domingo según el semáforo.</p></div></article>
+    <article><h4>Objetivos SMART</h4><div class="col"><b>Funcionó</b><p>Saber exactamente qué contar cada semana.</p></div><div class="col"><b>Costó</b><p>No ponernos metas más altas de lo que el tiempo permite.</p></div><div class="col ajuste"><b>Ajuste</b><p>Revisarlas el 20 de diciembre y subir o bajar la meta.</p></div></article>
+  </div>
+  <div class="rejilla r2" style="margin-top:1.5rem">
+    <div class="hoja"><h3 style="margin-top:0">Logros</h3><ul style="margin:0"><li>Aplicamos la ruta completa a un artículo real de nuestra área.</li><li>Conectamos el artículo con el proyecto: proceso KDD, variables y cuidado de los datos.</li><li>Pasamos de metas generales a tres objetivos medibles con fecha y responsable.</li><li>Tenemos un horario y un seguimiento que los tres podemos ver.</li></ul></div>
+    <div class="hoja"><h3 style="margin-top:0">Dificultades</h3><ul style="margin:0"><li>El lenguaje técnico y métricas que todavía no conocíamos.</li><li>La extensión del artículo frente al tiempo disponible.</li><li>Coordinar los horarios de tres personas que trabajan.</li><li>Resistir la tentación de dejarle a la IA la parte de comprender.</li></ul></div>
+  </div>
+  <footer class="resumen-p"><b>Resumen</b><p>Las técnicas funcionaron mejor cuando se encadenaron; lo que más costó fue el lenguaje técnico y el tiempo.</p></footer>
+</section>
+
+<!-- ===== 3.2 AJUSTES ===== -->
+<section class="pantalla" id="f3-ajustes" data-grupo="3" data-titulo="Ajustes" data-c="rosa" data-k="ajustes cambios próxima vuelta responsables" hidden>
+  <header class="cab"><h2><span class="marcador">Ajustes para la siguiente vuelta</span></h2><p class="pregunta-p"><svg class="i" aria-hidden="true"><use href="#i-pregunta"/></svg>¿Qué cambiamos, quién lo hace y cuándo?</p></header>
+  <ol class="ajustes">
+    <li><span>Glosario compartido de términos técnicos antes de cada lectura.</span><span class="quien-a">Yulisa, desde el artículo 2</span></li>
+    <li><span>Revisión cruzada de paráfrasis y resúmenes antes de llevarlos al proyecto.</span><span class="quien-a">Los tres, cada domingo</span></li>
+    <li><span>Bloques de 25 minutos para arrancar en días de poca energía; de 45 cuando la tarea lo pide.</span><span class="quien-a">Cada uno, desde ya</span></li>
+    <li><span>Revisar las metas SMART a mitad de camino y ajustarlas según el semáforo.</span><span class="quien-a">Jhon, el 20 de diciembre</span></li>
+    <li><span>Primero leemos nosotros, después le preguntamos a la IA, y todo dato que nos dé se verifica en la fuente.</span><span class="quien-a">Los tres, siempre</span></li>
+  </ol>
+  <footer class="resumen-p"><b>Resumen</b><p>Cinco cambios concretos, cada uno con responsable y fecha.</p></footer>
+</section>
+
+<!-- ===== 3.3 RÚBRICA ===== -->
+<section class="pantalla" id="f3-rubrica" data-grupo="3" data-titulo="Autoevaluación con la rúbrica" data-c="rosa" data-k="rúbrica autoevaluación nota criterios porcentajes" hidden>
+  <header class="cab"><h2><span class="marcador">Autoevaluación con la rúbrica</span></h2><p class="pregunta-p"><svg class="i" aria-hidden="true"><use href="#i-pregunta"/></svg>¿Cómo calificaríamos esta guía?</p></header>
+  <p class="texto">Elige el nivel que crees que alcanza la guía en cada criterio. La nota usa los porcentajes de la rúbrica; cada criterio vale de 0 a 5 puntos.</p>
+  <div class="herr" data-c="rosa" data-act="rubrica">
+    <div class="herr-cab"><h3>Rúbrica del reto</h3><span class="estado-act">Pendiente</span></div>
+    <div id="rubrica"></div>
+    <div class="total-rub" aria-live="polite"><b id="rub-nota">–</b><div><span class="pequeno" style="opacity:.8">Nota estimada sobre 5</span><br><span id="rub-msg">Elige un nivel en cada criterio.</span></div></div>
+  </div>
+  <footer class="resumen-p"><b>Resumen</b><p>El criterio que más pesa es la aplicación de las técnicas de lectura y escritura (40 %).</p></footer>
+</section>
+
+<!-- ===== 3.4 BITÁCORA ===== -->
+<section class="pantalla" id="f3-bitacora" data-grupo="3" data-titulo="Reflexión individual" data-c="rosa" data-k="bitácora reflexión individual descargar" hidden>
+  <header class="cab"><h2><span class="marcador">Reflexión individual</span></h2><p class="pregunta-p"><svg class="i" aria-hidden="true"><use href="#i-pregunta"/></svg>¿Qué aprendió cada uno?</p></header>
+  <div class="herr" data-c="rosa" data-act="reflexion">
+    <div class="herr-cab"><h3>Bitácora</h3><span class="estado-act">Pendiente</span></div>
+    <div class="tablist" role="tablist" aria-label="Reflexión de cada integrante" id="refl-tabs">
+      <button class="tab" role="tab" id="t-ry" aria-controls="p-refl" aria-selected="true" data-m="y"><span class="avatar" style="--m:var(--yulisa)" aria-hidden="true">YM</span>Yulisa</button>
+      <button class="tab" role="tab" id="t-rj" aria-controls="p-refl" aria-selected="false" tabindex="-1" data-m="j"><span class="avatar" style="--m:var(--jhon)" aria-hidden="true">JO</span>Jhon</button>
+      <button class="tab" role="tab" id="t-rs" aria-controls="p-refl" aria-selected="false" tabindex="-1" data-m="s"><span class="avatar" style="--m:var(--sebas)" aria-hidden="true">SO</span>Sebastian</button>
+    </div>
+    <div id="p-refl" role="tabpanel" aria-labelledby="t-ry" data-panel-unico>
+      <div class="rejilla r3">
+        <label class="campo">¿Qué técnica te sirvió más y por qué?<textarea rows="5" data-k="sirvio"></textarea></label>
+        <label class="campo">¿Qué te costó y cómo lo notaste?<textarea rows="5" data-k="costo"></textarea></label>
+        <label class="campo">¿Qué vas a cambiar la próxima semana?<textarea rows="5" data-k="cambio"></textarea></label>
+      </div>
+      <p class="guardado" id="guardado" aria-live="polite">Lo que escribas se guarda en este navegador.</p>
+    </div>
+    <div class="fila" style="margin-top:.6rem">
+      <button class="btn" type="button" id="descargar"><svg class="i" aria-hidden="true"><use href="#i-descargar"/></svg>Descargar bitácora</button>
+    </div>
+  </div>
+  <footer class="resumen-p"><b>Resumen</b><p>La bitácora descargada junta el seguimiento, la autoevaluación y lo que escribió cada uno.</p></footer>
+</section>
+
+<!-- ===== INTEGRACIÓN ===== -->
+<section class="pantalla" id="integracion" data-grupo="c" data-titulo="Integración de los temas" data-c="neutro" data-k="integración cinco temas pregunta orientadora respuesta" hidden>
+  <header class="cab"><h2><span class="marcador">Los cinco temas dentro del ciclo</span></h2><p class="pregunta-p"><svg class="i" aria-hidden="true"><use href="#i-pregunta"/></svg>¿Qué papel tiene cada técnica en cada fase?</p></header>
+  <p class="texto">Toca el nombre de una técnica para seguir su recorrido por las tres fases.</p>
+  <table class="integ" id="integ">
+    <caption class="sr">Papel de cada técnica en cada fase</caption>
+    <thead><tr><td></td><th scope="col" data-c="amarillo">Planificación</th><th scope="col" data-c="verde">Ejecución y monitoreo</th><th scope="col" data-c="rosa">Autoevaluación y ajuste</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><button type="button" aria-pressed="false">Lectura crítica</button></th><td data-l="Planificación">Definir el propósito de la lectura y qué buscamos para el proyecto.</td><td data-l="Ejecución y monitoreo">Leer en tres planos y comprobar con preguntas si entendimos.</td><td data-l="Autoevaluación y ajuste">¿La lectura cambió lo que pensábamos del tema?</td></tr>
+      <tr><th scope="row"><button type="button" aria-pressed="false">Toma de apuntes</button></th><td data-l="Planificación">Preparar la hoja Cornell con las secciones del texto.</td><td data-l="Ejecución y monitoreo">Notas con nuestras palabras y repaso tapando las respuestas.</td><td data-l="Autoevaluación y ajuste">¿Cuántas preguntas respondimos sin mirar?</td></tr>
+      <tr><th scope="row"><button type="button" aria-pressed="false">Paráfrasis</button></th><td data-l="Planificación">Escoger los fragmentos que vamos a necesitar citar.</td><td data-l="Ejecución y monitoreo">Cerrar el texto, escribir y comparar con el original.</td><td data-l="Autoevaluación y ajuste">¿Se conservó el sentido? Revisión cruzada.</td></tr>
+      <tr><th scope="row"><button type="button" aria-pressed="false">Resumen</button></th><td data-l="Planificación">Decidir la extensión y para qué lo usaremos.</td><td data-l="Ejecución y monitoreo">Aplicar las macrorreglas sobre los apuntes.</td><td data-l="Autoevaluación y ajuste">¿Es fiel, breve y sin opiniones?</td></tr>
+      <tr><th scope="row"><button type="button" aria-pressed="false">Tiempo y objetivos SMART</button></th><td data-l="Planificación">Objetivos, matriz de prioridades y horario de bloques.</td><td data-l="Ejecución y monitoreo">Bloques, bitácora y semáforo cada domingo.</td><td data-l="Autoevaluación y ajuste">¿Cumplimos? Ajustar metas y mover bloques.</td></tr>
+    </tbody>
+  </table>
+  <div class="respuesta-o">
+    <h3>Nuestra respuesta a la pregunta orientadora</h3>
+    <p>Integramos las técnicas al ubicar cada una en un momento del ciclo de autorregulación. Los objetivos SMART y los bloques de tiempo nos dicen qué leer y cuándo; la lectura crítica, los apuntes, la paráfrasis y el resumen son la forma de hacer esa lectura; y el autoquiz, la lista de comprensión y el semáforo nos muestran si está funcionando para corregir a tiempo.</p>
+    <p>Las tecnologías digitales atraviesan todo el ciclo: el artículo lo encontramos en una revista en línea, el horario y el seguimiento viven en esta guía, el código del proyecto en un espacio compartido y la IA nos ayuda con borradores que siempre verificamos. Lo que no delegamos es comprender, decidir y evaluar.</p>
+  </div>
+  <footer class="resumen-p"><b>Resumen</b><p>Cada técnica tiene un momento en el ciclo; juntas convierten la lectura en aprendizaje que podemos medir.</p></footer>
+</section>
+
+<!-- ===== IA ===== -->
+<section class="pantalla" id="ia" data-grupo="c" data-titulo="Uso de la inteligencia artificial" data-c="rosa" data-k="inteligencia artificial ia prompts claude validación crítica responsable" hidden>
+  <header class="cab"><h2><span class="marcador">Uso crítico y responsable de la inteligencia artificial</span></h2><p class="pregunta-p"><svg class="i" aria-hidden="true"><use href="#i-pregunta"/></svg>¿Cómo usamos la IA sin dejar de pensar nosotros?</p></header>
+  <div class="ficha-ia">
+    <div><span>Herramienta</span><b>Claude, de Anthropic (modelo Claude Opus 5.5)</b></div>
+    <div><span>Acceso</span><b>claude.ai, versión web</b></div>
+    <div><span>Fecha</span><b>4 de diciembre de 2026</b></div>
+    <div><span>Para qué</span><b>Estructura de la guía, propuesta de objetivos SMART y construcción de la página</b></div>
+  </div>
+  <h3>Prompts empleados, tal como los escribimos</h3>
+  <div class="prompt"><small>Prompt 1, con capturas del enunciado y de la rúbrica adjuntas</small><q>create un index muy completo para esta</q></div>
+  <div class="prompt"><small>Prompt 2, sobre la primera versión</small><q>crealo de una forma mejor usando la experiencia de usario y colores y todos os creterios de hci</q></div>
+  <div class="prompt"><small>Prompt 3, sobre la paleta</small><q>usa los colores de l exposcion de perceptron simple de la parte clara</q></div>
+  <!-- Si usan más prompts, agréguenlos aquí con el mismo formato. -->
+  <h3>Aportes generados por la IA</h3>
+  <ul class="texto">
+    <li>La estructura de la guía en tres fases, la integración y esta sección.</li>
+    <li>Una propuesta de tres objetivos SMART a partir de nuestros diagnósticos de la semana pasada.</li>
+    <li>La sugerencia del artículo de Ayala Franco et al. (2021) y borradores de la lectura crítica, los apuntes, la paráfrasis y el resumen.</li>
+    <li>El rediseño de la interfaz con criterios de interacción humano-computador, con la paleta clara de nuestra exposición del Perceptrón Simple, y el código de la página.</li>
+  </ul>
+  <h3>Validación crítica: qué revisamos y qué cambiamos</h3>
+  <table class="val">
+    <caption class="sr">Validación de los aportes de la IA</caption>
+    <thead><tr><th scope="col">Aporte de la IA</th><th scope="col">Qué revisamos</th><th scope="col">Fuente</th><th scope="col">Modificación y justificación</th></tr></thead>
+    <tbody>
+      <tr><td>Siglas SMART como específico, medible, alcanzable, relevante y temporal.</td><td>El origen del acrónimo.</td><td>Doran (1981)</td><td>En el original la A era «asignable» y la R, «realista». Mantuvimos la versión actual y agregamos responsable a cada objetivo.</td></tr>
+      <tr><td>Resaltar y resumir como técnicas eficaces.</td><td>La evidencia sobre técnicas de estudio.</td><td>Dunlosky et al. (2013)</td><td>Solos, ayudan poco. Agregamos macrorreglas y repaso con preguntas.</td></tr>
+      <tr><td>Que tomar apuntes a mano siempre es mejor.</td><td>El estudio original y su réplica.</td><td>Mueller y Oppenheimer (2014); Morehead et al. (2019)</td><td>La evidencia no es concluyente. Quitamos la regla y dejamos lo que sí importa: escribir con palabras propias.</td></tr>
+      <tr><td>Cifras del artículo: 415 estudiantes, 75,42 %, AUC 0,805.</td><td>Cada número contra el PDF.</td><td>Ayala Franco et al. (2021, p. 27)</td><td>Coinciden. Agregamos la pregunta sobre la línea base para no presentar el 75 % como bueno sin contexto.</td></tr>
+      <tr><td>Colores de la interfaz.</td><td>El contraste de cada combinación de texto y fondo.</td><td>W3C (2023)</td><td>Todo el texto supera 4,5:1 en modo claro y oscuro, y el semáforo usa ícono y palabra además del color.</td></tr>
+      <tr><td>Lista de referencias.</td><td>Que cada fuente exista y que el DOI abra.</td><td>Editoriales y revistas de cada obra</td><td>Dejamos solo referencias verificadas, en APA 7.</td></tr>
+      <tr><td>Horario y metas de los objetivos.</td><td>Nuestros horarios reales y el diagnóstico.</td><td>Guía de la semana anterior</td><td>Ajustamos días, franjas y responsables a lo que cada uno puede cumplir.</td></tr>
+    </tbody>
+  </table>
+  <h3>Por qué la usamos así</h3>
+  <p class="texto">La IA es rápida para proponer estructuras y borradores, pero puede inventar datos o referencias y tiende a simplificar. La guía de la UNESCO sobre IA generativa pide un uso centrado en las personas, que proteja nuestra capacidad de decidir y verifique lo que estas herramientas producen (Miao y Holmes, 2024). Por eso la usamos como punto de partida, no como respuesta final.</p>
+  <ol class="reglas-ia">
+    <li><b>La declaramos</b>Herramienta, prompts y lo que aportó, siempre visibles.</li>
+    <li><b>Leemos primero</b>La comprensión del texto la hacemos nosotros.</li>
+    <li><b>Verificamos</b>Cada dato, cifra y referencia contra la fuente original.</li>
+    <li><b>Decidimos</b>Metas, horarios y postura crítica son del equipo.</li>
+  </ol>
+  <footer class="resumen-p"><b>Resumen</b><p>La IA propone; nosotros leemos, verificamos y decidimos, y lo dejamos documentado.</p></footer>
+</section>
+
+<!-- ===== REFERENCIAS ===== -->
+<section class="pantalla" id="referencias" data-grupo="c" data-titulo="Referencias" data-c="neutro" data-k="referencias bibliografía apa fuentes" hidden>
+  <header class="cab"><h2><span class="marcador">Referencias</span></h2><p class="pregunta-p"><svg class="i" aria-hidden="true"><use href="#i-pregunta"/></svg>¿Qué fuentes consultamos?</p></header>
+  <ul class="refs">
+    <li>American Psychological Association. (2020). <i>Publication manual of the American Psychological Association</i> (7.ª ed.). <a href="https://doi.org/10.1037/0000165-000" target="_blank" rel="noopener">https://doi.org/10.1037/0000165-000</a></li>
+    <li>Anthropic. (2026). <i>Claude</i> (versión Opus 5.5) [Modelo de lenguaje de gran tamaño]. <a href="https://claude.ai" target="_blank" rel="noopener">https://claude.ai</a></li>
+    <li>Ayala Franco, E., López Martínez, R. E., y Menéndez Domínguez, V. H. (2021). Modelos predictivos de riesgo académico en carreras de computación con minería de datos educativos. <i>RED. Revista de Educación a Distancia, 21</i>(66), Artículo 1. <a href="https://doi.org/10.6018/red.463561" target="_blank" rel="noopener">https://doi.org/10.6018/red.463561</a></li>
+    <li>Britton, B. K., y Tesser, A. (1991). Effects of time-management practices on college grades. <i>Journal of Educational Psychology, 83</i>(3), 405–410. <a href="https://doi.org/10.1037/0022-0663.83.3.405" target="_blank" rel="noopener">https://doi.org/10.1037/0022-0663.83.3.405</a></li>
+    <li>Cassany, D. (2003). Aproximaciones a la lectura crítica: Teoría, ejemplos y reflexiones. <i>Tarbiya, 32</i>, 113–132.</li>
+    <li>Cassany, D. (2006). <i>Tras las líneas: Sobre la lectura contemporánea</i>. Anagrama.</li>
+    <li>Cirillo, F. (2018). <i>The Pomodoro Technique: The acclaimed time-management system that has transformed how we work</i>. Currency.</li>
+    <li>Covey, S. R. (1989). <i>The 7 habits of highly effective people</i>. Simon &amp; Schuster.</li>
+    <li>Doran, G. T. (1981). There's a S.M.A.R.T. way to write management's goals and objectives. <i>Management Review, 70</i>(11), 35–36.</li>
+    <li>Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., y Willingham, D. T. (2013). Improving students' learning with effective learning techniques: Promising directions from cognitive and educational psychology. <i>Psychological Science in the Public Interest, 14</i>(1), 4–58. <a href="https://doi.org/10.1177/1529100612453266" target="_blank" rel="noopener">https://doi.org/10.1177/1529100612453266</a></li>
+    <li>Fitts, P. M. (1954). The information capacity of the human motor system in controlling the amplitude of movement. <i>Journal of Experimental Psychology, 47</i>(6), 381–391. <a href="https://doi.org/10.1037/h0055392" target="_blank" rel="noopener">https://doi.org/10.1037/h0055392</a></li>
+    <li>Hick, W. E. (1952). On the rate of gain of information. <i>Quarterly Journal of Experimental Psychology, 4</i>(1), 11–26. <a href="https://doi.org/10.1080/17470215208416600" target="_blank" rel="noopener">https://doi.org/10.1080/17470215208416600</a></li>
+    <li>Miao, F., y Holmes, W. (2024). <i>Guía para el uso de IA generativa en educación e investigación</i>. UNESCO. <a href="https://unesdoc.unesco.org/ark:/48223/pf0000389227" target="_blank" rel="noopener">https://unesdoc.unesco.org/ark:/48223/pf0000389227</a></li>
+    <li>Morehead, K., Dunlosky, J., y Rawson, K. A. (2019). How much mightier is the pen than the keyboard for note-taking? A replication and extension of Mueller and Oppenheimer (2014). <i>Educational Psychology Review, 31</i>(3), 753–780. <a href="https://doi.org/10.1007/s10648-019-09468-2" target="_blank" rel="noopener">https://doi.org/10.1007/s10648-019-09468-2</a></li>
+    <li>Mueller, P. A., y Oppenheimer, D. M. (2014). The pen is mightier than the keyboard: Advantages of longhand over laptop note taking. <i>Psychological Science, 25</i>(6), 1159–1168. <a href="https://doi.org/10.1177/0956797614524581" target="_blank" rel="noopener">https://doi.org/10.1177/0956797614524581</a></li>
+    <li>Nielsen, J. (1994, 24 de abril). <i>10 usability heuristics for user interface design</i>. Nielsen Norman Group. <a href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener">https://www.nngroup.com/articles/ten-usability-heuristics/</a></li>
+    <li>Panadero, E. (2017). A review of self-regulated learning: Six models and four directions for research. <i>Frontiers in Psychology, 8</i>, Artículo 422. <a href="https://doi.org/10.3389/fpsyg.2017.00422" target="_blank" rel="noopener">https://doi.org/10.3389/fpsyg.2017.00422</a></li>
+    <li>Pauk, W., y Owens, R. J. Q. (2014). <i>How to study in college</i> (11.ª ed.). Cengage Learning.</li>
+    <li>van Dijk, T. A. (1983). <i>La ciencia del texto: Un enfoque interdisciplinario</i>. Paidós. (Obra original publicada en 1978)</li>
+    <li>World Wide Web Consortium. (2023). <i>Web Content Accessibility Guidelines (WCAG) 2.2</i>. <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">https://www.w3.org/TR/WCAG22/</a></li>
+    <li>Zimmerman, B. J. (2002). Becoming a self-regulated learner: An overview. <i>Theory Into Practice, 41</i>(2), 64–70. <a href="https://doi.org/10.1207/s15430421tip4102_2" target="_blank" rel="noopener">https://doi.org/10.1207/s15430421tip4102_2</a></li>
+  </ul>
+</section>
+
+    <nav class="paginador" id="paginador" aria-label="Pantalla anterior y siguiente">
+      <a href="#/inicio" id="pag-ant"><svg class="i" aria-hidden="true"><use href="#i-izq"/></svg><span><small>Anterior</small><b><span class="corto">Anterior</span><span class="tit"></span></b></span></a>
+      <span class="pos" id="pag-pos" aria-live="polite"></span>
+      <a href="#/inicio" id="pag-sig" class="sig"><span><small>Siguiente</small><b><span class="corto">Siguiente</span><span class="tit"></span></b></span><svg class="i" aria-hidden="true"><use href="#i-der"/></svg></a>
+    </nav>
+  </main>
+</div>
+
+<!-- ================= CAPAS ================= -->
+<div class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="pop-t" hidden><b id="pop-t"></b><span id="pop-d"></span><button class="cerrar-pop" type="button" aria-label="Cerrar definición"><svg class="i"><use href="#i-x"/></svg></button></div>
+<div class="mini-reloj" id="mini-reloj" hidden><a href="#/f1-bloques"><svg class="i" aria-hidden="true"><use href="#i-reloj"/></svg><span id="mini-t">45:00</span><span class="sr">restantes. Ir al temporizador</span></a><button type="button" id="mini-play" aria-label="Pausar el bloque"><svg class="i"><use href="#i-pausa"/></svg></button></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<dialog id="ayuda" aria-labelledby="ayuda-t">
+  <div class="dlg-cab"><svg class="i" aria-hidden="true"><use href="#i-ayuda"/></svg><h2 id="ayuda-t">Ayuda</h2><button class="btn-icono" type="button" data-cerrar aria-label="Cerrar la ayuda"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-cuerpo">
+    <div class="tablist" role="tablist" aria-label="Temas de ayuda">
+      <button class="tab" role="tab" id="t-ayuda-uso" aria-controls="ayuda-uso" aria-selected="true">Cómo usarla</button>
+      <button class="tab" role="tab" id="t-ayuda-atajos" aria-controls="ayuda-atajos" aria-selected="false" tabindex="-1">Atajos de teclado</button>
+      <button class="tab" role="tab" id="t-ayuda-diseno" aria-controls="ayuda-diseno" aria-selected="false" tabindex="-1">Criterios de diseño</button>
+    </div>
+    <div role="tabpanel" id="ayuda-uso" aria-labelledby="t-ayuda-uso">
+      <ol>
+        <li><b>Una idea por pantalla.</b> Cada pantalla empieza con su pregunta guía y termina con un resumen, como una hoja Cornell.</li>
+        <li><b>El índice te ubica.</b> El color indica la fase: naranja planificar, verde ejecutar, azul monitorear y coral evaluar. El punto relleno marca lo que ya viste.</li>
+        <li><b>Tus datos se guardan solos</b> en este navegador: horario, seguimiento, ejercicios y reflexiones. Desde Ajustes puedes borrarlos y deshacer el borrado.</li>
+        <li><b>Glosario en el texto.</b> Las palabras con subrayado punteado muestran su definición al tocarlas.</li>
+        <li><b>Para imprimir o revisar todo de corrido</b>, en Ajustes activa «Mostrar toda la guía en una página».</li>
+      </ol>
+    </div>
+    <div role="tabpanel" id="ayuda-atajos" aria-labelledby="t-ayuda-atajos" hidden>
+      <div class="atajos">
+        <span><kbd>←</kbd> <kbd>→</kbd></span><span>Pantalla anterior o siguiente</span>
+        <span><kbd>/</kbd></span><span>Buscar en la guía</span>
+        <span><kbd>?</kbd></span><span>Abrir esta ayuda</span>
+        <span><kbd>T</kbd></span><span>Iniciar o pausar el temporizador de bloques</span>
+        <span><kbd>Esc</kbd></span><span>Cerrar ventanas, definiciones o el índice</span>
+      </div>
+      <p class="pequeno suave" style="margin-top:1rem">Los atajos no se activan mientras escribes en un campo de texto.</p>
+    </div>
+    <div role="tabpanel" id="ayuda-diseno" aria-labelledby="t-ayuda-diseno" hidden>
+      <p>Diseñamos la guía con las 10 heurísticas de usabilidad de Nielsen (1994) y las pautas de accesibilidad WCAG 2.2, nivel AA (W3C, 2023). Así se ve cada una aquí:</p>
+      <ol class="heur">
+        <li><div><b>Visibilidad del estado del sistema</b><span>Pantalla actual, avance por fase, actividades hechas, aviso de guardado, temporizador visible en cualquier pantalla y semáforo.</span></div></li>
+        <li><div><b>Relación con el mundo real</b><span>La hoja Cornell como estructura, colores de resaltador, la paleta de nuestra exposición del Perceptrón y el semáforo que ya usábamos como equipo.</span></div></li>
+        <li><div><b>Control y libertad</b><span>Deshacer al borrar datos o restablecer el horario, repetir los ejercicios y cerrar todo con Esc.</span></div></li>
+        <li><div><b>Consistencia y estándares</b><span>Un color por fase en todas partes, los mismos botones en el mismo lugar y la misma estructura en cada pantalla.</span></div></li>
+        <li><div><b>Prevención de errores</b><span>El revisor SMART sugiere qué le falta al objetivo, los contadores no bajan de cero y borrar se puede deshacer.</span></div></li>
+        <li><div><b>Reconocer antes que recordar</b><span>Índice siempre visible, títulos en los botones de anterior y siguiente y glosario dentro del texto.</span></div></li>
+        <li><div><b>Flexibilidad y eficiencia</b><span>Atajos de teclado, buscador y «Continuar donde quedaste».</span></div></li>
+        <li><div><b>Diseño estético y minimalista</b><span>Una idea por pantalla, tiempo de lectura estimado y detalles que se abren solo cuando se necesitan.</span></div></li>
+        <li><div><b>Reconocer y recuperarse de errores</b><span>Cada respuesta incorrecta explica por qué y ofrece repetir.</span></div></li>
+        <li><div><b>Ayuda y documentación</b><span>Esta ventana, el glosario y la guía de primera visita en el inicio.</span></div></li>
+      </ol>
+      <h3>Además</h3>
+      <ul>
+        <li><b>Accesibilidad (WCAG 2.2 AA):</b> contraste de texto de 4,5:1 o más, foco visible, todo funciona con teclado, enlace para saltar al contenido, el color nunca va solo, objetivos táctiles de 44 px, respeto por el movimiento reducido, modo oscuro y tamaño de letra ajustable.</li>
+        <li><b>Ley de Fitts (Fitts, 1954):</b> botones grandes y, en celular, la navegación abajo, al alcance del pulgar.</li>
+        <li><b>Ley de Hick (Hick, 1952):</b> una decisión a la vez: el autoquiz muestra una pregunta por vez y el horario se edita persona por persona.</li>
+        <li><b>Gestalt:</b> proximidad y región común agrupan lo relacionado; el mismo color significa la misma fase.</li>
+        <li><b>Carga cognitiva:</b> 22 pantallas cortas en vez de una página larga, cada una con pregunta y resumen.</li>
+      </ul>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="ajustes" aria-labelledby="ajustes-t">
+  <div class="dlg-cab"><svg class="i" aria-hidden="true"><use href="#i-ajustes"/></svg><h2 id="ajustes-t">Ajustes</h2><button class="btn-icono" type="button" data-cerrar aria-label="Cerrar los ajustes"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-cuerpo">
+    <fieldset class="ajuste-grupo"><legend>Tema</legend>
+      <div class="opciones">
+        <label class="opcion"><input type="radio" name="tema" value="claro"><span>Claro</span></label>
+        <label class="opcion"><input type="radio" name="tema" value="oscuro"><span>Oscuro</span></label>
+        <label class="opcion"><input type="radio" name="tema" value="sistema"><span>Según el dispositivo</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="ajuste-grupo"><legend>Tamaño del texto</legend>
+      <div class="opciones">
+        <label class="opcion"><input type="radio" name="tamano" value="normal"><span>Normal</span></label>
+        <label class="opcion"><input type="radio" name="tamano" value="grande"><span style="font-size:1.05rem">Grande</span></label>
+        <label class="opcion"><input type="radio" name="tamano" value="muygrande"><span style="font-size:1.15rem">Muy grande</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="ajuste-grupo"><legend>Vista</legend>
+      <label class="interruptor"><span>Mostrar toda la guía en una página<br><small class="suave">Útil para revisarla de corrido o imprimirla.</small></span><input type="checkbox" id="modo-todo" role="switch"></label>
+      <div class="fila" style="margin-top:.8rem"><button class="btn sut" type="button" id="imprimir"><svg class="i" aria-hidden="true"><use href="#i-imprimir"/></svg>Imprimir o guardar en PDF</button></div>
+    </fieldset>
+    <fieldset class="ajuste-grupo" style="margin:0"><legend>Tus datos</legend>
+      <p class="pequeno suave">Horario, seguimiento, ejercicios y reflexiones se guardan solo en este navegador.</p>
+      <button class="btn peligro" type="button" id="borrar"><svg class="i" aria-hidden="true"><use href="#i-borrar"/></svg>Borrar mis datos</button>
+    </fieldset>
+  </div>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var PREF="guiaAR3_";
+function leer(k,d){try{var v=localStorage.getItem(PREF+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function guardar(k,v){try{localStorage.setItem(PREF+k,JSON.stringify(v))}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function ico(id){return '<svg class="i" aria-hidden="true"><use href="#'+id+'"/></svg>'}
+var MIEMBROS=[{k:"y",n:"Yulisa",c:"var(--yulisa)",i:"YM"},{k:"j",n:"Jhon",c:"var(--jhon)",i:"JO"},{k:"s",n:"Sebastian",c:"var(--sebas)",i:"SO"}];
+var INICIO=new Date(2026,11,7);
+function semanaActual(){var d=Math.floor((Date.now()-INICIO.getTime())/864e5);return d<0?-1:Math.min(3,Math.floor(d/7))}
+var SEMANAS=[{t:"Semana 1",f:"7 al 13 dic"},{t:"Semana 2",f:"14 al 20 dic"},{t:"Semana 3",f:"21 al 27 dic"},{t:"Semana 4",f:"28 dic al 3 ene"}];
+
+/* ================= AVISOS (toasts) ================= */
+function avisar(msg,accion,fn){
+  var cont=$("#toasts"),t=document.createElement("div");t.className="toast";
+  t.innerHTML='<span>'+esc(msg)+'</span>'+(accion?'<button type="button">'+esc(accion)+'</button>':"");
+  cont.appendChild(t);
+  var quitar=function(){if(t.parentNode)t.remove()};
+  if(accion){$("button",t).addEventListener("click",function(){fn();quitar()})}
+  setTimeout(quitar,accion?7000:3500);
+}
+
+/* ================= TEMA Y TAMAÑO ================= */
+var mq=window.matchMedia("(prefers-color-scheme: dark)");
+function aplicarTema(){var t=leer("tema","sistema");document.documentElement.setAttribute("data-tema",t==="sistema"?(mq.matches?"oscuro":"claro"):t)}
+function aplicarTamano(){document.documentElement.style.fontSize={normal:"100%",grande:"112.5%",muygrande:"125%"}[leer("tamano","normal")]||"100%"}
+if(mq.addEventListener)mq.addEventListener("change",aplicarTema);
+$$('input[name="tema"]').forEach(function(r){r.checked=r.value===leer("tema","sistema");r.addEventListener("change",function(){guardar("tema",r.value);aplicarTema()})});
+$$('input[name="tamano"]').forEach(function(r){r.checked=r.value===leer("tamano","normal");r.addEventListener("change",function(){guardar("tamano",r.value);aplicarTamano()})});
+
+/* ================= PESTAÑAS (patrón WAI-ARIA) ================= */
+function iniciarPestanas(lista,alCambiar){
+  var tabs=$$('[role="tab"]',lista);
+  function activar(t,foco){
+    tabs.forEach(function(o){var on=o===t;o.setAttribute("aria-selected",on);o.tabIndex=on?0:-1;
+      var p=document.getElementById(o.getAttribute("aria-controls"));if(p&&!p.hasAttribute("data-panel-unico"))p.hidden=!on});
+    var pu=document.getElementById(t.getAttribute("aria-controls"));if(pu&&pu.hasAttribute("data-panel-unico"))pu.setAttribute("aria-labelledby",t.id);
+    if(foco)t.focus();if(alCambiar)alCambiar(t);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener("click",function(){activar(t)});
+    t.addEventListener("keydown",function(e){
+      var n=null;if(e.key==="ArrowRight")n=tabs[(i+1)%tabs.length];else if(e.key==="ArrowLeft")n=tabs[(i-1+tabs.length)%tabs.length];else if(e.key==="Home")n=tabs[0];else if(e.key==="End")n=tabs[tabs.length-1];
+      if(n){e.preventDefault();e.stopPropagation();activar(n,true)}
+    });
+  });
+  return {activar:activar,tabs:tabs};
+}
+var pestanas={};
+$$('[role="tablist"]').forEach(function(l){if(l.id!=="refl-tabs")pestanas[l.getAttribute("aria-label")]=iniciarPestanas(l)});
+
+/* ================= ACTIVIDADES ================= */
+var ACTS=[
+  {id:"smart",t:"Revisar un objetivo con SMART",p:"f1-objetivos"},
+  {id:"juego",t:"Clasificar tareas en la matriz",p:"f1-prioridades"},
+  {id:"bloque",t:"Terminar un bloque de estudio",p:"f1-bloques"},
+  {id:"prediccion",t:"Predecir antes de leer",p:"f2-lectura"},
+  {id:"cornell",t:"Repasar los apuntes Cornell",p:"f2-apuntes"},
+  {id:"parafrasis",t:"Elegir la mejor paráfrasis",p:"f2-parafrasis"},
+  {id:"quiz",t:"Responder el autoquiz",p:"f2-quiz"},
+  {id:"comprension",t:"Marcar 6 de 8 en la lista de comprensión",p:"f2-quiz"},
+  {id:"rubrica",t:"Calificar los 5 criterios de la rúbrica",p:"f3-rubrica"},
+  {id:"reflexion",t:"Escribir tu reflexión",p:"f3-bitacora"}
+];
+var hechas=leer("acts",{});
+function marcar(id){if(hechas[id])return;hechas[id]=true;guardar("acts",hechas);pintarActs();var a=ACTS.filter(function(x){return x.id===id})[0];if(a)avisar("Actividad hecha: "+a.t)}
+function pintarActs(){
+  var n=ACTS.filter(function(a){return hechas[a.id]}).length;
+  $("#m-acts").textContent=n+" de "+ACTS.length;$("#b-acts").style.width=(n/ACTS.length*100)+"%";
+  $("#recorrido-cuenta").textContent=n+" de "+ACTS.length;$("#recorrido-cuenta").classList.toggle("hecha",n===ACTS.length);
+  $("#recorrido").innerHTML=ACTS.map(function(a){return'<li><a href="#/'+a.p+'" class="'+(hechas[a.id]?"hecha":"")+'"><span class="caja">'+ico("i-check")+'</span><span>'+esc(a.t)+(hechas[a.id]?'<span class="sr"> (hecha)</span>':"")+"</span></a></li>"}).join("");
+  $$("[data-act]").forEach(function(h){var e=$(".estado-act",h);if(!e)return;var ok=!!hechas[h.dataset.act];e.classList.toggle("hecha",ok);e.innerHTML=ok?ico("i-check")+"Hecha":"Pendiente"});
+  $$(".indice a").forEach(function(a){var id=a.dataset.id,tot=ACTS.filter(function(x){return x.p===id}),ok=tot.filter(function(x){return hechas[x.id]}).length;var s=$(".act",a);if(s)s.textContent=tot.length?ok+"/"+tot.length:""});
+}
+
+/* ================= NAVEGACIÓN ================= */
+var pantallas=$$(".pantalla"),ids=pantallas.map(function(p){return p.id});
+var GRUPOS=[{id:"inicio",t:"Empezar",c:"neutro"},{id:"1",t:"Fase 1: planificación",c:"amarillo"},{id:"2",t:"Fase 2: ejecución y monitoreo",c:"verde"},{id:"3",t:"Fase 3: autoevaluación y ajuste",c:"rosa"},{id:"c",t:"Cierre",c:"neutro"}];
+var vistas=leer("vistas",{});
+function construirIndice(){
+  $("#indice").innerHTML=GRUPOS.map(function(g){
+    var ps=pantallas.filter(function(p){return p.dataset.grupo===g.id});
+    return'<div class="grupo" data-c="'+g.c+'" data-g="'+g.id+'"><p class="grupo-t" id="g-'+g.id+'"><span class="muestra" aria-hidden="true"></span>'+g.t+'<span class="frac"></span></p><ol aria-labelledby="g-'+g.id+'">'+ps.map(function(p){
+      return'<li><a href="#/'+p.id+'" data-id="'+p.id+'" data-c="'+p.dataset.c+'"><span class="punto" aria-hidden="true"></span><span class="nom">'+esc(p.dataset.titulo)+'</span><span class="sr estado-sr"></span><span class="act" aria-hidden="true"></span></a></li>';
+    }).join("")+"</ol></div>";
+  }).join("");
+}
+construirIndice();
+var ESTACIONES={plan:["f1-diagnostico","f1-objetivos","f1-prioridades","f1-bloques","f1-horario"],ejec:["f2-texto","f2-lectura","f2-apuntes","f2-parafrasis","f2-resumen","f2-conexion"],moni:["f2-quiz","f2-seguimiento"],eval:["f3-efectividad","f3-ajustes","f3-rubrica","f3-bitacora"]};
+function pintarVistas(){
+  var n=ids.filter(function(i){return vistas[i]}).length;
+  $("#m-vistas").textContent=n+" de "+ids.length;$("#b-vistas").style.width=(n/ids.length*100)+"%";
+  $$(".indice a").forEach(function(a){var v=!!vistas[a.dataset.id];a.classList.toggle("vista",v);$(".estado-sr",a).textContent=v?" (vista)":""});
+  $$(".grupo").forEach(function(g){var ls=$$("a",g),v=ls.filter(function(a){return vistas[a.dataset.id]}).length;$(".frac",g).textContent=v+" de "+ls.length});
+  Object.keys(ESTACIONES).forEach(function(k){
+    var l=ESTACIONES[k],p=Math.round(l.filter(function(i){return vistas[i]}).length/l.length*100);
+    var arco=$('.arco[data-estacion="'+k+'"]');if(arco)arco.style.strokeDashoffset=100-p;
+    var ley=$("#ley-"+k);if(ley)ley.textContent=p+" % visto";
+  });
+}
+var actual=null;
+function tiempoLectura(p){var w=(p.innerText||p.textContent).trim().split(/\s+/).length;return Math.max(1,Math.round(w/180))}
+function mostrar(id,opts){
+  opts=opts||{};
+  if(ids.indexOf(id)<0)id="inicio";
+  var p=document.getElementById(id),i=ids.indexOf(id),g=GRUPOS.filter(function(x){return x.id===p.dataset.grupo})[0];
+  if(document.body.classList.contains("todo")){p.scrollIntoView({behavior:"smooth"});cerrarMenu();return}
+  pantallas.forEach(function(s){s.hidden=s!==p});
+  actual=id;guardar("ultima",id);
+  if(id!=="inicio"){guardar("ultimaUtil",id)}
+  pintarContinuar();
+  if(!vistas[id]){vistas[id]=true;guardar("vistas",vistas)}
+  pintarVistas();
+  $$(".indice a").forEach(function(a){if(a.dataset.id===id)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  /* migas y tiempo de lectura */
+  var cab=$(".cab",p);
+  if(cab){
+    var m=$(".migas",cab);if(!m){m=document.createElement("nav");m.className="migas";m.setAttribute("aria-label","Ubicación");cab.insertBefore(m,cab.firstChild)}
+    m.innerHTML='<a href="#/inicio">Inicio</a><span class="sep" aria-hidden="true">/</span><span>'+esc(g.t)+'</span><span class="sep" aria-hidden="true">/</span><span aria-current="page">'+esc(p.dataset.titulo)+'</span><span class="tiempo">'+ico("i-reloj")+tiempoLectura(p)+" min de lectura</span>";
+  }
+  /* paginador */
+  var ant=ids[i-1],sig=ids[i+1],pa=$("#pag-ant"),ps=$("#pag-sig");
+  function fijar(a,dest){if(dest){a.href="#/"+dest;a.removeAttribute("aria-disabled");a.removeAttribute("tabindex");$(".tit",a).textContent=document.getElementById(dest).dataset.titulo}else{a.setAttribute("aria-disabled","true");a.setAttribute("tabindex","-1");a.removeAttribute("href")}}
+  fijar(pa,ant);fijar(ps,sig);
+  $("#pag-pos").textContent=(i+1)+" de "+ids.length;
+  $("#tope-titulo").textContent=p.dataset.titulo;$("#tope-pos").textContent="Pantalla "+(i+1)+" de "+ids.length;
+  document.title=p.dataset.titulo+" | Guía de autorregulación";
+  /* animación del resaltador, solo como respuesta a la navegación */
+  $("main").classList.remove("anim");void $("main").offsetWidth;$("main").classList.add("anim");
+  cerrarMenu();cerrarPop();
+  if(!opts.inicial){window.scrollTo(0,0);var h=$("h2, h1 .marcador",p);if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}}
+  pintarMiniReloj();
+}
+function ruta(){var h=location.hash.replace(/^#\/?/,"");return h||"inicio"}
+window.addEventListener("hashchange",function(){var r=ruta();if(document.getElementById(r)&&document.getElementById(r).classList.contains("pantalla"))mostrar(r)});
+/* continuar donde quedaste */
+function pintarContinuar(){
+  var u=leer("ultimaUtil",null),bc=$("#btn-continuar");
+  if(u&&ids.indexOf(u)>=0){bc.hidden=false;bc.href="#/"+u;bc.textContent="Continuar en «"+document.getElementById(u).dataset.titulo+"»"}else bc.hidden=true;
+}
+
+/* menú en celular */
+var lat=$("#lateral"),velo=$("#velo"),abrir=$("#abrir-menu");
+function abrirMenu(){lat.classList.add("abierto");velo.hidden=false;abrir.setAttribute("aria-expanded","true");var a=$('.indice a[aria-current="page"]')||$(".indice a");if(a)a.focus()}
+function cerrarMenu(){if(!lat.classList.contains("abierto"))return;lat.classList.remove("abierto");velo.hidden=true;abrir.setAttribute("aria-expanded","false")}
+abrir.addEventListener("click",function(){lat.classList.contains("abierto")?cerrarMenu():abrirMenu()});
+velo.addEventListener("click",function(){cerrarMenu();abrir.focus()});
+
+/* buscador */
+function norm(t){return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
+var buscar=$("#buscar");
+buscar.addEventListener("input",function(){
+  var q=norm(buscar.value.trim()),hay=0;
+  $$(".indice a").forEach(function(a){var p=document.getElementById(a.dataset.id),txt=norm(p.dataset.titulo+" "+(p.dataset.k||""));var ok=!q||txt.indexOf(q)>=0;a.parentNode.hidden=!ok;if(ok)hay++});
+  $$(".grupo").forEach(function(g){g.hidden=$$("li",g).every(function(l){return l.hidden})});
+  var s=$("#sin-res");s.hidden=!!hay;if(!hay)s.textContent="Nada coincide con «"+buscar.value.trim()+"». Prueba con otra palabra, como «apuntes» o «semáforo».";
+});
+buscar.addEventListener("keydown",function(e){if(e.key==="Enter"){var a=$$(".indice li").filter(function(l){return!l.hidden})[0];if(a){location.hash=$("a",a).getAttribute("href");buscar.value="";buscar.dispatchEvent(new Event("input"))}}if(e.key==="Escape"){buscar.value="";buscar.dispatchEvent(new Event("input"));buscar.blur()}});
+
+/* ================= DIÁLOGOS ================= */
+function abrirDialogo(id,tab){
+  var d=document.getElementById(id);if(!d)return;
+  if(typeof d.showModal==="function"){if(!d.open)d.showModal()}else d.setAttribute("open","");
+  if(tab){var t=document.getElementById("t-"+tab);if(t)t.click()}
+  cerrarMenu();
+}
+$$("[data-abrir]").forEach(function(b){b.addEventListener("click",function(){abrirDialogo(b.dataset.abrir,b.dataset.tab)})});
+$$("dialog").forEach(function(d){
+  $$("[data-cerrar]",d).forEach(function(b){b.addEventListener("click",function(){d.close()})});
+  d.addEventListener("click",function(e){if(e.target===d)d.close()});
+});
+$("#modo-todo").addEventListener("change",function(){
+  document.body.classList.toggle("todo",this.checked);
+  if(!this.checked)mostrar(actual||"inicio");
+  avisar(this.checked?"Mostrando toda la guía en una página":"Volviste a la vista por pantallas");
+});
+$("#imprimir").addEventListener("click",function(){$("#ajustes").close();setTimeout(function(){window.print()},200)});
+
+/* borrar con deshacer */
+$("#borrar").addEventListener("click",function(){
+  var copia={};try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(PREF)===0&&k!==PREF+"tema"&&k!==PREF+"tamano"){copia[k]=localStorage.getItem(k);localStorage.removeItem(k)}});sessionStorage.setItem(PREF+"respaldo",JSON.stringify(copia))}catch(e){}
+  location.hash="#/inicio";location.reload();
+});
+try{var resp=sessionStorage.getItem(PREF+"respaldo");if(resp){sessionStorage.removeItem(PREF+"respaldo");setTimeout(function(){avisar("Borraste tus datos","Deshacer",function(){var c=JSON.parse(resp);Object.keys(c).forEach(function(k){localStorage.setItem(k,c[k])});location.reload()})},400)}}catch(e){}
+
+/* ================= GLOSARIO ================= */
+var GLOS={
+  autorregulacion:["Autorregulación","Proceso en el que uno mismo planifica, vigila y ajusta su forma de aprender para alcanzar sus metas (Zimmerman, 2002)."],
+  smart:["SMART","Criterios para escribir objetivos: específico, medible, alcanzable, relevante y temporal (Doran, 1981)."],
+  pomodoro:["Técnica Pomodoro","Intervalos de 25 minutos de trabajo sin interrupciones con pausas cortas entre ellos (Cirillo, 2018)."],
+  mde:["Minería de datos educativa","Aplicar técnicas de minería de datos a información de entornos educativos para entender y mejorar el aprendizaje."],
+  kdd:["KDD","Descubrimiento de conocimiento en bases de datos: seleccionar, limpiar y transformar los datos, aplicar minería de datos e interpretar los resultados."],
+  exani:["EXANI-II","Examen de ingreso a la educación superior en México, aplicado por el Ceneval."],
+  weka:["WEKA","Software libre de aprendizaje automático creado en la Universidad de Waikato, en Nueva Zelanda."],
+  validacion:["Validación cruzada de 10 particiones","Los datos se dividen en 10 partes; el modelo se entrena con 9 y se prueba con la restante, y se repite 10 veces cambiando la parte de prueba."],
+  exactitud:["Exactitud","Porcentaje de casos que el modelo clasifica correctamente."],
+  auc:["AUC de la curva ROC","Mide qué tan bien separa el modelo las dos clases: 0,5 equivale a adivinar y 1 es una separación perfecta."],
+  lmt:["LMT","Logistic Model Tree: un árbol de decisión que en cada hoja tiene un modelo de regresión logística."],
+  lineabase:["Línea base","El resultado de un modelo trivial, por ejemplo predecir siempre la clase más frecuente. Un modelo útil tiene que superarlo."],
+  macrorreglas:["Macrorreglas","Operaciones para reducir un texto a sus ideas globales: suprimir, generalizar y construir (van Dijk, 1983)."],
+  cornell:["Sistema Cornell","Hoja de apuntes con preguntas a la izquierda, notas a la derecha y un resumen abajo (Pauk y Owens, 2014)."]
+};
+var pop=$("#pop"),termActivo=null;
+function cerrarPop(){if(pop.hidden)return;pop.hidden=true;if(termActivo){termActivo.setAttribute("aria-expanded","false");termActivo=null}}
+$$(".term[data-term]").forEach(function(b){
+  b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls","pop");b.setAttribute("aria-haspopup","dialog");
+  b.addEventListener("click",function(e){
+    e.stopPropagation();
+    if(termActivo===b){cerrarPop();return}
+    var g=GLOS[b.dataset.term];if(!g)return;cerrarPop();
+    $("#pop-t").textContent=g[0];$("#pop-d").textContent=g[1];pop.hidden=false;
+    var r=b.getBoundingClientRect(),w=Math.min(320,window.innerWidth-24),x=Math.min(Math.max(12,r.left+window.scrollX),window.scrollX+window.innerWidth-w-12);
+    pop.style.width=w+"px";pop.style.left=x+"px";pop.style.top=(r.bottom+window.scrollY+8)+"px";
+    b.setAttribute("aria-expanded","true");termActivo=b;
+  });
+});
+$(".cerrar-pop").addEventListener("click",function(){var t=termActivo;cerrarPop();if(t)t.focus()});
+document.addEventListener("click",function(e){if(!pop.hidden&&!pop.contains(e.target))cerrarPop()});
+
+/* ================= TECLADO ================= */
+document.addEventListener("keydown",function(e){
+  var t=e.target,escribe=/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)&&!(t.type==="radio"||t.type==="checkbox")||t.isContentEditable;
+  if(e.key==="Escape"){if(!pop.hidden){var tt=termActivo;cerrarPop();if(tt)tt.focus();return}if(lat.classList.contains("abierto")){cerrarMenu();abrir.focus();return}}
+  if(escribe||e.ctrlKey||e.metaKey||e.altKey)return;
+  if($("dialog[open]"))return;
+  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+    if(t.getAttribute&&(t.getAttribute("role")==="tab"||t.type==="radio"||t.getAttribute("role")==="radio"))return;
+    if(document.body.classList.contains("todo"))return;
+    var i=ids.indexOf(actual),d=ids[i+(e.key==="ArrowRight"?1:-1)];if(d){e.preventDefault();location.hash="#/"+d}
+  }else if(e.key==="/"){e.preventDefault();if(window.innerWidth<=1080)abrirMenu();buscar.focus()}
+  else if(e.key==="?"){e.preventDefault();abrirDialogo("ayuda")}
+  else if(e.key==="t"||e.key==="T"){e.preventDefault();alternarPomo()}
+});
+
+/* ================= INICIO ================= */
+$$(".seg-ciclo").forEach(function(g){g.addEventListener("click",function(){location.hash=g.dataset.href})});
+if(leer("bienvenida",false))$("#bienvenida").hidden=true;
+$("#cerrar-bienvenida").addEventListener("click",function(){$("#bienvenida").hidden=true;guardar("bienvenida",true);$("#btn-empezar").focus()});
+
+/* ================= REVISOR SMART ================= */
+var NOMBRES={S:"específico",M:"medible",A:"alcanzable y con responsable",R:"relevante",T:"temporal"};
+function revisarSmart(){
+  var marc=$$("#smart-checks input").filter(function(i){return i.checked}).map(function(i){return i.value});
+  var falta=Object.keys(NOMBRES).filter(function(k){return marc.indexOf(k)<0}).map(function(k){return NOMBRES[k]});
+  var r=$("#smart-res");
+  if(!marc.length){r.className="respuesta";r.innerHTML=ico("i-info")+"<span>Marca los criterios para ver qué le falta.</span>";return}
+  marcar("smart");
+  if(!falta.length){r.className="respuesta bien";r.innerHTML=ico("i-bien")+"<span>Cumple los 5 criterios: ya es un objetivo SMART.</span>";return}
+  r.className="respuesta "+(marc.length>=3?"medio":"mal");
+  r.innerHTML=ico(marc.length>=3?"i-alerta":"i-mal")+"<span>Cumple "+marc.length+" de 5. Le falta ser "+falta.join(", ")+". Compáralo con el objetivo 1, que dice qué, cuánto, quién y hasta cuándo.</span>";
+}
+function pistasSmart(){
+  var t=norm($("#smart-txt").value),p=[];
+  if(!t.trim()){$("#smart-pistas").innerHTML="";return}
+  if(/\d/.test(t))p.push("Tiene un número: puede ser medible.");else p.push("No tiene números: revisa si es medible.");
+  if(/(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|semana|hasta|antes del|cada (lunes|martes|miercoles|jueves|viernes|sabado|domingo|dia))/.test(t))p.push("Menciona un plazo: puede ser temporal.");else p.push("No tiene fecha ni plazo: revisa si es temporal.");
+  if(/(estudiar mas|mejorar|esforzarme|ponerme las pilas)/.test(t))p.push("Frases como «estudiar más» o «mejorar» suelen ser poco específicas.");
+  $("#smart-pistas").innerHTML=p.map(function(x){return"<li>"+ico("i-info")+"<span>"+esc(x)+"</span></li>"}).join("");
+}
+$$("#smart-checks input").forEach(function(i){i.addEventListener("change",revisarSmart)});
+$("#smart-txt").addEventListener("input",pistasSmart);
+$("#smart-ej").addEventListener("click",function(){
+  $("#smart-txt").value="Quiero estudiar más para el proyecto";pistasSmart();
+  $$("#smart-checks input").forEach(function(i){i.checked=i.value==="R"});revisarSmart();
+});
+
+/* ================= JUEGO DE LA MATRIZ ================= */
+var JUEGO=[
+  {t:"Entregar mañana la guía de autorregulación.",q:1,e:"Tiene fecha encima y vale nota: se hace ya."},
+  {t:"Repasar los apuntes Cornell del artículo para el proyecto.",q:2,e:"Es importante y no vence hoy: se agenda en un bloque antes de que se vuelva urgente."},
+  {t:"Contestar un mensaje del grupo de la familia en medio de un bloque.",q:3,e:"Pide atención inmediata, pero puede esperar a la pausa."},
+  {t:"Ver videos cortos «solo cinco minutos» antes de estudiar.",q:4,e:"No acerca a ninguna meta. Mejor después del bloque, como premio."},
+  {t:"Practicar pandas para el proyecto integrador.",q:2,e:"Importante para el semestre y sin fecha inmediata: va a un bloque del horario."}
+];
+var NQ={1:"Urgente e importante",2:"Importante, no urgente",3:"Urgente, no importante",4:"Ni urgente ni importante"},ij=0,aciertos=0;
+var opsJ=$$("#juego-ops button"),resJ=$("#juego-res");
+function mostrarJuego(){
+  resJ.hidden=true;
+  if(ij>=JUEGO.length){
+    $("#juego-prog").textContent="Resultado";
+    $("#juego-tarea").textContent="Acertaste "+aciertos+" de "+JUEGO.length+".";
+    opsJ.forEach(function(b){b.hidden=true});
+    resJ.hidden=false;resJ.className="respuesta "+(aciertos>=4?"bien":"medio");
+    resJ.innerHTML=ico(aciertos>=4?"i-bien":"i-alerta")+'<span>'+(aciertos>=4?"Buen criterio para priorizar.":"Revisa la matriz de arriba y vuelve a intentarlo.")+' <button class="btn sut" type="button" id="juego-otra" style="margin-left:.4rem">Repetir</button></span>';
+    $("#juego-otra").addEventListener("click",function(){ij=0;aciertos=0;opsJ.forEach(function(b){b.hidden=false;b.disabled=false});mostrarJuego();opsJ[0].focus()});
+    marcar("juego");return;
+  }
+  $("#juego-prog").textContent="Tarea "+(ij+1)+" de "+JUEGO.length;
+  $("#juego-tarea").textContent=JUEGO[ij].t;
+}
+opsJ.forEach(function(b){
+  b.addEventListener("click",function(){
+    var it=JUEGO[ij],q=+b.dataset.q,ok=q===it.q;if(ok)aciertos++;
+    opsJ.forEach(function(o){o.disabled=true});
+    resJ.hidden=false;resJ.className="respuesta "+(ok?"bien":"mal");
+    resJ.innerHTML=ico(ok?"i-bien":"i-mal")+'<span>'+(ok?"Correcto. ":"Va en «"+NQ[it.q]+"». ")+esc(it.e)+' <button class="btn sut" type="button" id="juego-sig" style="margin-left:.4rem">'+(ij+1<JUEGO.length?"Siguiente tarea":"Ver resultado")+'</button></span>';
+    ij++;
+    $("#juego-sig").addEventListener("click",function(){opsJ.forEach(function(o){o.disabled=false});mostrarJuego();if(ij<JUEGO.length)opsJ[0].focus()});
+    $("#juego-sig").focus();
+  });
+});
+mostrarJuego();
+
+/* ================= TEMPORIZADOR ================= */
+var pomo={min:45,pausa:10,fase:"estudio",resta:45*60,corriendo:false,fin:0,id:null};
+var hoy=new Date().toDateString(),regPomo=leer("pomo",{dia:hoy,n:0});if(regPomo.dia!==hoy)regPomo={dia:hoy,n:0};
+$("#pomo-n").textContent=regPomo.n;
+function fmt(s){s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function pintarPomo(){
+  var total=(pomo.fase==="estudio"?pomo.min:pomo.pausa)*60;
+  $("#pomo-t").textContent=fmt(pomo.resta);$("#pomo-fase").textContent=pomo.fase==="estudio"?"Estudio":"Pausa";
+  var arco=$("#pomo-arco");arco.style.stroke=pomo.fase==="estudio"?"var(--verde)":"var(--amarillo)";arco.style.strokeDashoffset=100*(1-pomo.resta/total);
+  $("#pomo-play").innerHTML=ico(pomo.corriendo?"i-pausa":"i-play")+"<span>"+(pomo.corriendo?"Pausar":(pomo.resta<total?"Reanudar":(pomo.fase==="estudio"?"Iniciar bloque":"Iniciar pausa")))+"</span>";
+  pintarMiniReloj();
+}
+function pintarMiniReloj(){
+  var m=$("#mini-reloj");
+  var ver=(pomo.corriendo||pomo.resta<(pomo.fase==="estudio"?pomo.min:pomo.pausa)*60)&&actual!=="f1-bloques";
+  m.hidden=!ver;if(!ver)return;
+  $("#mini-t").textContent=(pomo.fase==="estudio"?"Estudio ":"Pausa ")+fmt(pomo.resta);
+  $("#mini-play").innerHTML='<svg class="i"><use href="#'+(pomo.corriendo?"i-pausa":"i-play")+'"/></svg>';
+  $("#mini-play").setAttribute("aria-label",pomo.corriendo?"Pausar el bloque":"Reanudar el bloque");
+}
+function sonar(){try{var C=window.AudioContext||window.webkitAudioContext,a=new C(),o=a.createOscillator(),g=a.createGain();o.frequency.value=660;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+1.2);o.start();o.stop(a.currentTime+1.2)}catch(e){}}
+function parar(){pomo.corriendo=false;clearInterval(pomo.id)}
+function terminarFase(){
+  sonar();
+  if(pomo.fase==="estudio"){
+    regPomo.n++;guardar("pomo",regPomo);$("#pomo-n").textContent=regPomo.n;marcar("bloque");
+    $("#pomo-quien").hidden=false;pomo.fase="pausa";pomo.resta=pomo.pausa*60;
+    if(actual!=="f1-bloques")avisar("Bloque terminado. Empieza la pausa.");
+  }else{pomo.fase="estudio";pomo.resta=pomo.min*60;parar();avisar("Pausa terminada. Puedes iniciar otro bloque.")}
+  if(pomo.corriendo)pomo.fin=Date.now()+pomo.resta*1000;
+  pintarPomo();
+}
+function tick(){pomo.resta=(pomo.fin-Date.now())/1000;if(pomo.resta<=0){pomo.resta=0;terminarFase()}else pintarPomo()}
+function alternarPomo(){if(pomo.corriendo){pomo.resta=(pomo.fin-Date.now())/1000;parar()}else{pomo.corriendo=true;pomo.fin=Date.now()+pomo.resta*1000;pomo.id=setInterval(tick,250)}pintarPomo()}
+$("#pomo-play").addEventListener("click",alternarPomo);
+$("#mini-play").addEventListener("click",alternarPomo);
+$("#pomo-reset").addEventListener("click",function(){parar();pomo.fase="estudio";pomo.resta=pomo.min*60;pintarPomo()});
+$("#pomo-fin").addEventListener("click",function(){if(pomo.fase==="estudio"){pomo.resta=0;terminarFase()}});
+$$('input[name="pomo-modo"]').forEach(function(r){r.addEventListener("change",function(){parar();pomo.min=+r.value;pomo.pausa=r.value==="45"?10:5;pomo.fase="estudio";pomo.resta=pomo.min*60;pintarPomo()})});
+$$("#pomo-quien button").forEach(function(b){
+  b.addEventListener("click",function(){
+    var m=b.dataset.m;$("#pomo-quien").hidden=true;
+    if(!m)return;
+    var w=Math.max(0,semanaActual()),nom=MIEMBROS.filter(function(x){return x.k===m})[0].n;
+    o1[w][m]=Math.min(7,o1[w][m]+1);guardar("o1",o1);pintarO1();
+    avisar("Bloque sumado a "+nom+" en la semana "+(w+1),"Deshacer",function(){o1[w][m]=Math.max(0,o1[w][m]-1);guardar("o1",o1);pintarO1()});
+  });
+});
+
+/* ================= HORARIO ================= */
+var DIAS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"],FRANJAS=["Mañana","Tarde","Noche"];
+var H_BASE={"0-2":["j"],"1-2":["j","y"],"3-2":["j","y"],"4-2":["j"],"5-0":["y"],"5-1":["y"],"0-1":["s"],"2-1":["s"],"4-1":["s"],"6-0":["s"]};
+var horario=leer("horario",JSON.parse(JSON.stringify(H_BASE))),hQuien="y";
+function pintarHorario(){
+  var m=MIEMBROS.filter(function(x){return x.k===hQuien})[0],h='<span></span>'+FRANJAS.map(function(f){return'<span class="cab-col">'+f+"</span>"}).join("");
+  DIAS.forEach(function(d,di){
+    h+='<span class="dia">'+d+"</span>";
+    FRANJAS.forEach(function(f,fi){
+      if(di===6&&fi===2){h+='<div class="celda fija">Reunión del equipo y bitácora</div>';return}
+      var key=di+"-"+fi,sel=horario[key]||[],on=sel.indexOf(hQuien)>=0;
+      var nombres=sel.map(function(k){return MIEMBROS.filter(function(x){return x.k===k})[0].n}).join(", ");
+      h+='<button type="button" class="celda" data-key="'+key+'" aria-pressed="'+on+'" style="--m:'+m.c+'" aria-label="'+d+" "+f.toLowerCase()+": "+(nombres||"sin bloques")+'">'+MIEMBROS.filter(function(x){return sel.indexOf(x.k)>=0}).map(function(x){return'<span class="ini" style="--m:'+x.c+'" aria-hidden="true">'+x.n[0]+"</span>"}).join("")+"</button>";
+    });
+  });
+  $("#editor-h").innerHTML=h;
+  var c={y:0,j:0,s:0};Object.keys(horario).forEach(function(k){(horario[k]||[]).forEach(function(x){c[x]++})});
+  $("#h-conteo").innerHTML=MIEMBROS.map(function(x){var ok=c[x.k]>=4;return'<span class="'+(ok?"ok":"no")+'">'+ico(ok?"i-bien":"i-alerta")+x.n+": "+c[x.k]+(c[x.k]===1?" bloque":" bloques")+(ok?", cumple la meta":", falta"+(4-c[x.k]>1?"n ":" ")+(4-c[x.k]))+"</span>"}).join("");
+}
+$("#editor-h").addEventListener("click",function(e){
+  var b=e.target.closest("button.celda");if(!b)return;
+  var k=b.dataset.key,arr=(horario[k]||[]).slice(),i=arr.indexOf(hQuien);
+  if(i>=0)arr.splice(i,1);else arr.push(hQuien);horario[k]=arr;guardar("horario",horario);pintarHorario();
+  var nb=$('#editor-h button[data-key="'+k+'"]');if(nb)nb.focus();
+});
+$$('input[name="h-quien"]').forEach(function(r){r.addEventListener("change",function(){hQuien=r.value;pintarHorario()})});
+$("#h-reset").addEventListener("click",function(){
+  var antes=JSON.parse(JSON.stringify(horario));horario=JSON.parse(JSON.stringify(H_BASE));guardar("horario",horario);pintarHorario();
+  avisar("Horario restablecido a la propuesta inicial","Deshacer",function(){horario=antes;guardar("horario",horario);pintarHorario()});
+});
+pintarHorario();
+
+/* ================= PREDICCIÓN ================= */
+$$('input[name="pred"]').forEach(function(r){
+  r.addEventListener("change",function(){
+    var res=$("#pred-res");res.hidden=false;marcar("prediccion");
+    if(r.value==="1"){res.className="respuesta bien";res.innerHTML=ico("i-bien")+"<span>Coincide con el artículo: los resultados del examen de admisión fueron los predictores más fuertes.</span>"}
+    else{res.className="respuesta medio";res.innerHTML=ico("i-alerta")+"<span>Buena hipótesis para contrastar. En el artículo pesaron más los resultados del examen de admisión; "+(r.value==="2"?"la edad y el municipio aparecen, pero con menos peso.":"el colegio de origen aparece, pero con menos peso.")+"</span>"}
+  });
+});
+
+/* ================= CORNELL ================= */
+var cornell=$("#cornell"),autoc={};
+$$(".c-n",cornell).forEach(function(n,i){
+  var tapa=document.createElement("div");tapa.className="tapa";
+  tapa.innerHTML='<span>Respóndela en voz alta y luego</span><button class="btn sut" type="button">Mostrar respuesta</button>';
+  var ac=document.createElement("div");ac.className="autocal";ac.setAttribute("role","group");ac.setAttribute("aria-label","¿La sabías?");
+  ac.innerHTML='<button type="button" class="si" aria-pressed="false">La sabía</button><button type="button" class="no" aria-pressed="false">No la sabía</button>';
+  n.appendChild(tapa);n.appendChild(ac);
+  $("button",tapa).addEventListener("click",function(){n.classList.add("ver");$("button",ac).focus()});
+  $$("button",ac).forEach(function(b){b.addEventListener("click",function(){
+    $$("button",ac).forEach(function(o){o.setAttribute("aria-pressed",o===b)});autoc[i]=b.classList.contains("si");puntajeCornell();
+  })});
+});
+function puntajeCornell(){
+  var tot=$$(".c-n",cornell).length,resp=Object.keys(autoc).length,si=Object.keys(autoc).filter(function(k){return autoc[k]}).length;
+  $("#cornell-score").textContent=cornell.classList.contains("repaso")?("Sabías "+si+" de "+resp+(resp<tot?" (faltan "+(tot-resp)+")":"")):"";
+  if(resp===tot){marcar("cornell");if(si<tot)avisar("Repasa las "+(tot-si)+" que no sabías antes del autoquiz")}
+}
+$("#cornell-modo").addEventListener("click",function(){
+  var on=!cornell.classList.contains("repaso");cornell.classList.toggle("repaso",on);this.setAttribute("aria-pressed",on);
+  this.textContent=on?"Ver todas las notas":"Repasar tapando las notas";
+  autoc={};$$(".c-n",cornell).forEach(function(n){n.classList.remove("ver");$$(".autocal button",n).forEach(function(b){b.setAttribute("aria-pressed","false")})});puntajeCornell();
+});
+
+/* ================= QUICES (una pregunta a la vez) ================= */
+var QUICES={
+  parafrasis:{act:"parafrasis",meta:1,preguntas:[{
+    p:"Idea del artículo: los autores advierten que sus resultados dependen de la institución estudiada y no se pueden generalizar a todas las universidades.",
+    o:["Los resultados no son generalizables a todas las instituciones, según los autores.","Según Ayala Franco et al. (2021), lo que encontraron en su universidad no necesariamente se repite en otra, así que cada institución tendría que probar el modelo con sus propios datos.","Los modelos de minería de datos nunca funcionan en otras universidades (Ayala Franco et al., 2021)."],
+    c:1,e:["Cambia el orden, pero conserva casi las mismas palabras y no tiene cita con año.","Otra estructura, palabras propias, mismo sentido y cita.","Exagera: «nunca funcionan» dice mucho más que el original. Una paráfrasis no puede cambiar el sentido."]}]},
+  articulo:{act:"quiz",meta:4,guardar:true,preguntas:[
+    {p:"¿Qué buscaban los autores?",o:["Explicar por qué los estudiantes abandonan la universidad.","Construir modelos que detecten a tiempo el riesgo académico en primer semestre.","Comparar el rendimiento de estudiantes de computación y de otras ingenierías."],c:1,e:"El objetivo era generar modelos predictivos de riesgo académico con minería de datos educativa."},
+    {p:"¿Por qué el modelo permite intervenir temprano?",o:["Porque usa las notas del primer parcial.","Porque se actualiza cada día con la asistencia.","Porque trabaja con datos que existen antes de iniciar el semestre."],c:2,e:"Usa datos de admisión y sociodemográficos, disponibles antes de que empiecen las clases."},
+    {p:"¿Qué variables resultaron más predictivas?",o:["Los resultados del examen de admisión.","El estado civil y el municipio de origen.","Las horas de estudio que reportaban los estudiantes."],c:0,e:"Las pruebas del EXANI-II y su resultado global fueron las de mayor peso."},
+    {p:"El mejor modelo tuvo 75,42 % de exactitud. ¿Qué falta saber para juzgar si es un buen resultado?",o:["En qué año salió la versión de WEKA que usaron.","Cuántas páginas tiene el artículo.","Cuántos estudiantes había en cada clase, es decir, la línea base."],c:2,e:"Si una clase es mucho más grande, un modelo que siempre la elija ya tendría una exactitud alta."},
+    {p:"¿Qué limitación reconocen los autores?",o:["Que el modelo solo sirve para estudiantes de posgrado.","Que los resultados dependen del contexto y hacen falta más datos.","Que no pudieron anonimizar los datos."],c:1,e:"Los resultados son propios de su institución y necesitan más datos para mejorar la exactitud."}
+  ]}
+};
+function armarQuiz(cont){
+  var cfg=QUICES[cont.dataset.quiz],n=cfg.preguntas.length,i=0,res=[];
+  function pintar(){
+    if(i>=n){final();return}
+    var q=cfg.preguntas[i];
+    cont.innerHTML=(n>1?'<p class="pequeno suave" style="margin:0">Pregunta '+(i+1)+" de "+n+'</p><div class="q-prog" aria-hidden="true">'+cfg.preguntas.map(function(_,k){return'<i class="'+(k<i?(res[k]?"bien":"mal"):k===i?"actual":"")+'"></i>'}).join("")+"</div>":"")+
+      '<p class="q-enun" tabindex="-1">'+esc(q.p)+'</p><div class="q-alts">'+q.o.map(function(o,k){return'<button class="btn-op" type="button" data-k="'+k+'"><span class="letra" aria-hidden="true">'+"ABC"[k]+"</span><span>"+esc(o)+"</span></button>"}).join("")+'</div><div class="respuesta" aria-live="polite" hidden></div>';
+    $$(".q-alts button",cont).forEach(function(b){b.addEventListener("click",function(){responder(+b.dataset.k)})});
+  }
+  function responder(k){
+    var q=cfg.preguntas[i],ok=k===q.c,fb=$(".respuesta",cont);res[i]=ok;
+    $$(".q-alts button",cont).forEach(function(b){var bk=+b.dataset.k;b.disabled=true;if(bk===q.c)b.classList.add("correcta");else if(bk===k)b.classList.add("incorrecta")});
+    fb.hidden=false;fb.className="respuesta "+(ok?"bien":"mal");
+    fb.innerHTML=ico(ok?"i-bien":"i-mal")+"<span><b>"+(ok?"Correcto.":"No es esa.")+"</b> "+esc(Array.isArray(q.e)?q.e[k]:q.e)+(n>1?' <button class="btn" type="button" style="margin-left:.4rem">'+(i+1<n?"Siguiente pregunta":"Ver resultado")+"</button>":"")+"</span>";
+    if(n>1){var sb=$("button",fb);sb.addEventListener("click",function(){i++;pintar();var en=$(".q-enun",cont);if(en)en.focus()});sb.focus()}else marcar(cfg.act);
+  }
+  function final(){
+    var p=res.filter(Boolean).length,ok=p>=cfg.meta;
+    cont.innerHTML='<div class="q-final"><p class="nota-q">'+p+" de "+n+'</p><p>'+(ok?"Cumples la meta del objetivo 2.":"Aún no llegas a "+cfg.meta+" de "+n+": vuelve a los apuntes Cornell y repite.")+'</p><ol class="pequeno">'+cfg.preguntas.map(function(q,k){return"<li>"+(res[k]?"Correcta":"Incorrecta")+": "+esc(q.p)+"</li>"}).join("")+'</ol><div class="fila"><button class="btn" type="button">Repetir el autoquiz</button><a class="btn sut" href="#/f2-apuntes">Volver a los apuntes</a></div></div>';
+    $(".q-final button",cont).addEventListener("click",function(){i=0;res=[];pintar();$(".q-enun",cont).focus()});
+    marcar(cfg.act);
+    if(cfg.guardar){if(p>leer("quiz",0))guardar("quiz",p);pintarO2()}
+  }
+  pintar();
+}
+$$("[data-quiz]").forEach(armarQuiz);
+
+/* ================= RESUMEN ================= */
+$("#resumen-cuenta").textContent=$("#resumen-txt").textContent.trim().split(/\s+/).length+" palabras, frente a las 36 páginas del artículo.";
+function lista(sel,clave,cb){
+  var est=leer(clave,[]),ins=$$(sel+" input");
+  ins.forEach(function(x,k){x.checked=!!est[k];x.addEventListener("change",function(){est=ins.map(function(y){return y.checked});guardar(clave,est);if(cb)cb(est,true)})});
+  if(cb)cb(ins.map(function(y){return y.checked}),false);
+}
+lista("#res-checks","res");
+lista("#comp-checks","comp",function(est,usuario){
+  var n=est.filter(Boolean).length,t=est.length,r=$("#comp-res");$("#comp-bar").style.width=(n/t*100)+"%";
+  if(n>=6&&usuario)marcar("comprension");
+  if(!n){r.className="respuesta";r.innerHTML=ico("i-info")+"<span>Marca lo que ya puedes hacer.</span>";return}
+  if(n===t){r.className="respuesta bien";r.innerHTML=ico("i-bien")+"<span>Todo listo. Sigue con el seguimiento de los objetivos.</span>"}
+  else if(n>=5){r.className="respuesta medio";r.innerHTML=ico("i-alerta")+"<span>"+n+" de "+t+". Repasa lo que falta antes del domingo.</span>"}
+  else{r.className="respuesta mal";r.innerHTML=ico("i-mal")+"<span>"+n+" de "+t+". Señal de alerta: vuelve a los apuntes y pide ayuda al equipo.</span>"}
+});
+
+/* ================= SEGUIMIENTO ================= */
+var o1=leer("o1",[0,1,2,3].map(function(){return{y:0,j:0,s:0}}));
+var o3=leer("o3",[0,1,2,3].map(function(){return{y:false,j:false,s:false}}));
+var O2_ITEMS=["Lectura crítica","Apuntes Cornell","Paráfrasis","Resumen","Autoquiz de 4 de 5 o más (los tres)"];
+var o2=leer("o2",{a1:[false,false,false,false,false],a2:[false,false,false,false,false]});
+var semSel={o1:Math.max(0,semanaActual()),o3:Math.max(0,semanaActual())};
+/* Una semana solo se juzga cuando terminó; mientras está en curso se muestra el avance sin alarmas */
+function estadoLuz(p,w,hay){var sa=semanaActual();if(p>=.8)return"verde";if(sa<w)return hay?"curso":"pendiente";if(sa===w)return"curso";return p>=.5?"amarillo":"rojo"}
+function luzHTML(p,w,hay){
+  var e=estadoLuz(p,w,hay),pc=Math.round(p*100)+" %";
+  return{pendiente:'<span class="luz">'+ico("i-reloj")+"Aún no empieza</span>",curso:'<span class="luz curso">'+ico("i-reloj")+"En curso, "+pc+"</span>",verde:'<span class="luz verde">'+ico("i-bien")+"Al día, "+pc+"</span>",amarillo:'<span class="luz amarillo">'+ico("i-alerta")+"Hay que ajustar, "+pc+"</span>",rojo:'<span class="luz rojo">'+ico("i-mal")+"Hay que replantear, "+pc+"</span>"}[e];
+}
+function pctO1(w){return(o1[w].y+o1[w].j+o1[w].s)/12}
+function pctO3(w){return MIEMBROS.filter(function(m){return o3[w][m.k]}).length/3}
+function pintarSemanas(obj){
+  var cont=$('.semanas[data-obj="'+obj+'"]'),f=obj==="o1"?pctO1:pctO3;
+  cont.innerHTML=SEMANAS.map(function(s,w){
+    var p=f(w),e=estadoLuz(p,w,p>0);
+    return'<button type="button" role="radio" class="semana-b" aria-checked="'+(semSel[obj]===w)+'" tabindex="'+(semSel[obj]===w?0:-1)+'" data-w="'+w+'"><b><span class="punto-luz '+(e==="pendiente"?"":e)+'" aria-hidden="true"></span>'+s.t+'</b><small>'+s.f+"</small></button>";
+  }).join("");
+}
+function teclasSemanas(obj,repintar){
+  var cont=$('.semanas[data-obj="'+obj+'"]');
+  cont.addEventListener("click",function(e){var b=e.target.closest(".semana-b");if(!b)return;semSel[obj]=+b.dataset.w;repintar();$('.semana-b[data-w="'+semSel[obj]+'"]',cont).focus()});
+  cont.addEventListener("keydown",function(e){var d=e.key==="ArrowRight"||e.key==="ArrowDown"?1:e.key==="ArrowLeft"||e.key==="ArrowUp"?-1:0;if(!d)return;e.preventDefault();e.stopPropagation();semSel[obj]=(semSel[obj]+d+4)%4;repintar();$('.semana-b[data-w="'+semSel[obj]+'"]',cont).focus()});
+}
+function pintarO1(){
+  var w=semSel.o1;pintarSemanas("o1");
+  $("#o1-filas").innerHTML=MIEMBROS.map(function(m){var v=o1[w][m.k];
+    return'<div class="miembro-fila"><span class="quien-fila"><span class="avatar" style="--m:'+m.c+'" aria-hidden="true">'+m.i+"</span>"+m.n+'</span><span class="stepper"><button type="button" data-m="'+m.k+'" data-d="-1" aria-label="Quitar un bloque a '+m.n+'" '+(v<=0?"disabled":"")+'>−</button><output aria-live="polite">'+v+' <small>de 4</small></output><button type="button" data-m="'+m.k+'" data-d="1" aria-label="Sumar un bloque a '+m.n+'" '+(v>=7?"disabled":"")+">+</button></span></div>";
+  }).join("");
+  var tot=o1[w].y+o1[w].j+o1[w].s,todo=o1.reduce(function(a,x){return a+x.y+x.j+x.s},0);
+  $("#o1-luz").innerHTML=luzHTML(Math.min(1,tot/12),w,tot>0);
+  $("#o1-total").textContent="Equipo: "+tot+" de 12 esta semana. Plan completo: "+todo+" de 48.";
+}
+$("#o1-filas").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-m]");if(!b||b.disabled)return;var w=semSel.o1,m=b.dataset.m,d=+b.dataset.d;
+  o1[w][m]=Math.max(0,Math.min(7,o1[w][m]+d));guardar("o1",o1);pintarO1();
+  var nb=$('#o1-filas button[data-m="'+m+'"][data-d="'+d+'"]');if(nb&&!nb.disabled)nb.focus();else{nb=$('#o1-filas button[data-m="'+m+'"]:not([disabled])');if(nb)nb.focus()}
+});
+teclasSemanas("o1",pintarO1);
+function pintarO2(){
+  $("#o2-art").innerHTML=["a1","a2"].map(function(a,ai){
+    var n=o2[a].filter(Boolean).length;
+    return'<div><h4>Artículo '+(ai+1)+'</h4><p class="pequeno suave" style="margin:0">'+(ai?"Hasta el 3 de enero":"Hasta el 20 de diciembre")+'</p><ul class="checks">'+O2_ITEMS.map(function(it,k){return'<li><label><input type="checkbox" data-a="'+a+'" data-k="'+k+'" '+(o2[a][k]?"checked":"")+"><span>"+it+"</span></label></li>"}).join("")+"</ul>"+luzHTML(n/5,ai?3:1,n>0)+"</div>";
+  }).join("");
+  var mejor=leer("quiz",0);
+  $("#o2-quiz").textContent=mejor?"Mejor puntaje del autoquiz en este navegador: "+mejor+" de 5"+(mejor>=4?", cumple la meta.":"."):"Todavía no hay puntaje del autoquiz en este navegador.";
+}
+$("#o2-art").addEventListener("change",function(e){var x=e.target;if(!x.dataset.a)return;o2[x.dataset.a][+x.dataset.k]=x.checked;guardar("o2",o2);var a=x.dataset.a,k=x.dataset.k;pintarO2();var nx=$('#o2-art input[data-a="'+a+'"][data-k="'+k+'"]');if(nx)nx.focus()});
+function pintarO3(){
+  var w=semSel.o3;pintarSemanas("o3");
+  $("#o3-filas").innerHTML=MIEMBROS.map(function(m){return'<label class="interruptor"><span class="quien-fila"><span class="avatar" style="--m:'+m.c+'" aria-hidden="true">'+m.i+"</span>"+m.n+'</span><input type="checkbox" role="switch" data-m="'+m.k+'" '+(o3[w][m.k]?"checked":"")+' aria-label="Aporte y explicación de '+m.n+", "+SEMANAS[w].t+'"></label>'}).join("");
+  var n=MIEMBROS.filter(function(m){return o3[w][m.k]}).length;$("#o3-luz").innerHTML=luzHTML(n/3,w,n>0);
+}
+$("#o3-filas").addEventListener("change",function(e){var x=e.target;if(!x.dataset.m)return;o3[semSel.o3][x.dataset.m]=x.checked;guardar("o3",o3);var m=x.dataset.m;pintarO3();$('#o3-filas input[data-m="'+m+'"]').focus()});
+teclasSemanas("o3",pintarO3);
+pintarO1();pintarO2();pintarO3();
+
+/* ================= RÚBRICA ================= */
+var RUB=[
+  {n:"Calidad del producto multimedial",w:15,d:["Desorganizado, visualmente pobre o fuera del formato.","Funcional y en formato, pero visualmente básico y sin interacción significativa.","Cumple lo básico, con fallas de coherencia visual o de formato.","Coherente, atractivo y bien usado para facilitar la comprensión.","Innovador, profesional y pensado para potenciar la interacción y la claridad."]},
+  {n:"Uso crítico y declarado de la IA",w:10,d:["No se declara o se presenta como propio sin validar.","Se declara de forma básica, con correcciones solo formales.","Se declara, pero la validación es superficial.","Se declara con claridad y se corrigen errores con validación crítica.","Transparencia total, validación profunda y aportes con análisis propio y teoría."]},
+  {n:"Aplicación de técnicas de lectura y escritura",w:40,d:["Aplicación incorrecta o superficial, con errores conceptuales graves.","Se identifican las técnicas, pero la aplicación es básica y con errores.","Se aplican, con inconsistencias que afectan la claridad.","Se aplican correctamente, con ejemplos claros y coherentes.","Se aplican con precisión, profundidad y dominio de los conceptos."]},
+  {n:"Planificación del tiempo y objetivos SMART",w:25,d:["Planificación vaga y objetivos que no cumplen los criterios.","Definición básica y conexión superficial con la guía anterior.","Deficiencias de especificidad o en la conexión con la guía anterior.","Planificación coherente, objetivos bien definidos y conexión clara con la guía anterior.","Planificación detallada y realista, objetivos perfectamente definidos y conexión profunda con la guía anterior."]},
+  {n:"Integración de los temas semanales",w:10,d:["Temas aislados, sin conexión lógica.","Integración básica y conexión limitada.","Estructura poco clara y conexión superficial.","Los cinco temas integrados con estructura clara y conexión lógica.","Integración innovadora y profunda entre técnicas y autorregulación."]}
+];
+var NIV=["Debe mejorar","Suficiente","Regular","Bueno","Excelente"],PTS=[0,1.25,2.5,3.75,5],rubSel=leer("rub",{});
+$("#rubrica").innerHTML=RUB.map(function(c,ci){
+  return'<fieldset class="criterio"><legend><span class="cab-c">'+c.n+"<span>"+c.w+' %</span></span></legend><div class="opciones">'+NIV.map(function(nv,ni){
+    return'<label class="opcion"><input type="radio" name="rub-'+ci+'" value="'+ni+'" '+(rubSel[ci]===ni?"checked":"")+"><span>"+nv+", "+String(PTS[ni]).replace(".",",")+"</span></label>";
+  }).join("")+'</div><p class="desc" id="rub-d-'+ci+'"></p></fieldset>';
+}).join("");
+function pintarRub(){
+  var tot=0,n=0;RUB.forEach(function(c,ci){var s=rubSel[ci];$("#rub-d-"+ci).textContent=s===undefined?"":c.d[s];if(s!==undefined){tot+=PTS[s]*c.w/100;n++}});
+  $("#rub-nota").textContent=n?tot.toFixed(2).replace(".",","):"–";
+  $("#rub-msg").textContent=!n?"Elige un nivel en cada criterio.":n<RUB.length?(RUB.length-n===1?"Falta 1 criterio por calificar.":"Faltan "+(RUB.length-n)+" criterios por calificar."):tot>=4.5?"Muy buen nivel. Revisen qué falta para el máximo en cada criterio.":tot>=3.5?"Buen nivel. Mejorar la aplicación de las técnicas (40 %) es lo que más sube la nota.":"Hay criterios por reforzar antes de entregar.";
+  if(n===RUB.length)marcar("rubrica");
+}
+$("#rubrica").addEventListener("change",function(e){var x=e.target;if(x.type!=="radio")return;rubSel[+x.name.split("-")[1]]=+x.value;guardar("rub",rubSel);pintarRub()});
+pintarRub();
+
+/* ================= REFLEXIÓN ================= */
+var refl=leer("refl",{y:{},j:{},s:{}}),mRefl="y",tg;
+function cargarRefl(){$$("#p-refl textarea").forEach(function(t){t.value=(refl[mRefl]||{})[t.dataset.k]||""})}
+iniciarPestanas($("#refl-tabs"),function(t){mRefl=t.dataset.m;cargarRefl()});
+$$("#p-refl textarea").forEach(function(t){
+  t.addEventListener("input",function(){
+    refl[mRefl]=refl[mRefl]||{};refl[mRefl][t.dataset.k]=t.value;guardar("refl",refl);
+    var g=$("#guardado");g.className="guardado si";g.innerHTML=ico("i-check")+"Guardado";clearTimeout(tg);tg=setTimeout(function(){g.className="guardado";g.textContent="Lo que escribas se guarda en este navegador."},2000);
+    if(t.value.trim().length>=20)marcar("reflexion");
+  });
+});
+cargarRefl();
+$("#descargar").addEventListener("click",function(){
+  var L=["BITÁCORA DE LA GUÍA DE AUTORREGULACIÓN","Generada el "+new Date().toLocaleString("es-CO"),"","OBJETIVO 1: BLOQUES DE ESTUDIO"];
+  o1.forEach(function(w,i){L.push(SEMANAS[i].t+" ("+SEMANAS[i].f+"): Yulisa "+w.y+", Jhon "+w.j+", Sebastian "+w.s+". Equipo "+(w.y+w.j+w.s)+" de 12.")});
+  L.push("","OBJETIVO 2: LECTURAS");["a1","a2"].forEach(function(a,ai){L.push("Artículo "+(ai+1)+": "+O2_ITEMS.map(function(it,k){return(o2[a][k]?"[x] ":"[ ] ")+it}).join("; "))});
+  L.push("Mejor autoquiz: "+leer("quiz",0)+" de 5","","OBJETIVO 3: APORTES TÉCNICOS");
+  o3.forEach(function(w,i){L.push(SEMANAS[i].t+": "+MIEMBROS.map(function(m){return m.n+(w[m.k]?" sí":" no")}).join(", "))});
+  L.push("","REFLEXIÓN INDIVIDUAL");
+  MIEMBROS.forEach(function(m){var r=refl[m.k]||{};L.push(m.n,"  Me sirvió: "+(r.sirvio||""),"  Me costó: "+(r.costo||""),"  Voy a cambiar: "+(r.cambio||""),"")});
+  if($("#rub-nota").textContent!=="–")L.push("AUTOEVALUACIÓN CON LA RÚBRICA: "+$("#rub-nota").textContent+" de 5");
+  try{var b=new Blob([L.join("\n")],{type:"text/plain;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="bitacora-autorregulacion.txt";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);avisar("Bitácora descargada")}
+  catch(e){avisar("Este navegador no permitió la descarga. Prueba con otro navegador.")}
+});
+
+/* ================= INTEGRACIÓN ================= */
+var integ=$("#integ");
+$$("#integ tbody th button").forEach(function(b){
+  b.addEventListener("click",function(){
+    var on=b.getAttribute("aria-pressed")!=="true";
+    $$("#integ tbody th button").forEach(function(o){o.setAttribute("aria-pressed","false");o.closest("tr").classList.remove("on")});
+    if(on){b.setAttribute("aria-pressed","true");b.closest("tr").classList.add("on")}
+    integ.classList.toggle("foco",on);
+  });
+});
+/* etiquetas de la tabla de validación para celular */
+var hv=$$(".val thead th").map(function(h){return h.textContent});
+$$(".val tbody tr").forEach(function(tr){$$("td",tr).forEach(function(td,k){td.setAttribute("data-l",hv[k])})});
+
+/* ================= ARRANQUE ================= */
+pintarActs();
+mostrar(ruta(),{inicial:true});
+})();
+</script>
+</body>
+</html>
