@@ -6,6 +6,15 @@
 <title>Guía interactiva de autorregulación académica</title>
 <meta name="description" content="Guía interactiva de autorregulación académica de Yulisa, Jhon y Sebastian: objetivos SMART, planificación del tiempo, lectura crítica, apuntes Cornell, paráfrasis, resumen, monitoreo y autoevaluación.">
 <meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Guía interactiva de autorregulación académica">
+<meta property="og:description" content="Objetivos SMART, planificación del tiempo, lectura crítica, apuntes Cornell, paráfrasis, resumen, monitoreo y autoevaluación sobre un artículo de minería de datos educativa. Técnicas de Aprendizaje Autónomo, Universidad del Cauca.">
+<meta property="og:url" content="https://seeord11-algoty.github.io/aprendizaje-auto/">
+<meta property="og:site_name" content="Guía de autorregulación">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Guía interactiva de autorregulación académica">
+<meta name="twitter:description" content="Objetivos SMART, planificación del tiempo, lectura crítica, apuntes Cornell, paráfrasis, resumen y autoevaluación. Universidad del Cauca.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316233b'/%3E%3Cpath d='M7 20h18' stroke='%23F4AE8C' stroke-width='7' stroke-linecap='round' opacity='.9'/%3E%3Cpath d='M11 6v20' stroke='%23eb6834' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -406,6 +415,7 @@ label.campo textarea{margin-top:.35rem;font-weight:400}
 .flujo p{font-size:.88rem;margin:0}
 .flujo .entrega{display:block;margin-top:.5rem;font-size:.84rem;font-weight:700;color:var(--grafito)}
 .flujo li:last-child .entrega{color:var(--amarillo)}
+[data-tema="oscuro"] .flujo li:last-child .entrega{color:#A8441A}
 .vuelta{display:flex;gap:.6rem;align-items:center;font-weight:600;color:var(--tinta2);border:2px dashed var(--linea);border-radius:10px;padding:.7rem 1rem;max-width:var(--ancho)}
 
 /* quiz */
@@ -510,6 +520,86 @@ label.campo textarea{margin-top:.35rem;font-weight:400}
 .reglas-ia li b{display:block}
 .reglas-ia li b::before{content:counter(ri) ". "}
 
+.prompt p{margin:0;font-size:1.02rem;font-weight:600}
+
+/* ================= LA GUÍA EN UNA MIRADA ================= */
+.mirada{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:1rem;max-width:var(--ancho)}
+.m-bloque{background:var(--hoja);border:1px solid var(--linea);border-radius:12px;padding:1rem 1.1rem 1.1rem;break-inside:avoid}
+.m-bloque.ancho{grid-column:1/-1}
+.m-bloque h3{margin:0 0 .7rem;font-size:1.05rem;display:flex;align-items:center;gap:.5rem}
+.m-bloque h3 .muestra{width:1.4rem;height:.55rem;border-radius:3px;background:var(--c);flex:none}
+.m-lista{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+.m-lista li{margin:0}
+.m-lista.d2{grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr))}
+.m-lista.d3{grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
+.m-tile{display:flex;gap:.65rem;align-items:flex-start;min-height:2.75rem;height:100%;padding:.65rem .8rem;border-radius:10px;background:var(--c-s);border:2px solid transparent;color:var(--tinta);text-decoration:none;line-height:1.3}
+.m-tile:hover{border-color:var(--tinta)}
+.m-bloque>.m-tile{height:auto}
+.m-tile b{display:block;font-size:.98rem}
+.m-tile small{display:block;font-size:.86rem;color:var(--tinta2);margin-top:.15rem}
+.m-num{width:1.9rem;height:1.9rem;border-radius:50%;background:var(--c);color:var(--sobre);display:grid;place-items:center;font-weight:800;font-size:.85rem;flex:none}
+.m-ruta{counter-reset:mr}
+.m-ruta li{counter-increment:mr}
+.m-ruta .m-num::before{content:counter(mr)}
+.m-luces{display:grid;gap:.35rem;margin-top:.5rem}
+.m-luces .luz{justify-self:start}
+.m-centro{max-width:var(--ancho);margin:0 0 1rem;padding:.8rem 1.1rem;border-left:6px solid var(--tinta);background:var(--hoja);border-radius:0 10px 10px 0;font-weight:600}
+
+/* ================= DIAGRAMA KDD ================= */
+.kdd{container-type:inline-size;margin:1.5rem 0 0;max-width:var(--ancho)}
+.kdd figure{margin:0}
+.kdd svg{display:block;width:100%;height:auto}
+.kdd .kdd-h{display:none}
+@container (min-width:760px){.kdd .kdd-h{display:block}.kdd .kdd-v{display:none}}
+.kdd figcaption{font-size:.88rem;color:var(--grafito);margin-top:.5rem}
+
+/* ================= SIMULADOR DE LÍNEA BASE ================= */
+.sim{margin-top:1.2rem;padding:1rem 1.1rem;border-radius:10px;background:var(--papel);border:1px dashed var(--linea)}
+.sim h4{margin-bottom:.2rem}
+.sim label{display:block;font-weight:700;font-size:.95rem;margin:.6rem 0 .2rem}
+.sim input[type="range"]{width:100%;min-height:2.75rem;accent-color:var(--verde-t);margin:0}
+.sim-barras{display:grid;gap:.5rem;margin:.6rem 0}
+.sim-fila{display:grid;grid-template-columns:minmax(8rem,14rem) 1fr 4.2rem;gap:.6rem;align-items:center;font-size:.9rem}
+.sim-pista{height:1.1rem;border-radius:99px;background:var(--linea);overflow:hidden}
+.sim-pista i{display:block;height:100%;border-radius:99px}
+.sim-fila b{text-align:right;font-variant-numeric:tabular-nums}
+.sim-frase{font-weight:600;margin:.4rem 0 0}
+.aviso-ilus{display:flex;gap:.5rem;align-items:flex-start;font-size:.86rem;color:var(--tinta2);margin:.2rem 0 0}
+
+/* ================= NARRACIÓN ================= */
+.narrar{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.narrar .btn{font-size:.9rem;min-height:2.75rem;padding:.4rem .9rem}
+
+/* ================= GLOSARIO Y BÚSQUEDA ================= */
+.glos-lista{margin:0}
+.glos-lista dt{font-weight:800;margin-top:.9rem}
+.glos-lista dt:first-child{margin-top:0}
+.glos-lista dd{margin:.15rem 0 0;color:var(--tinta2)}
+.indice a .frag{display:block;font-size:.8rem;font-weight:400;color:var(--grafito);margin-top:.15rem}
+.indice a[aria-current="page"] .frag{color:var(--sobre)}
+.indice a .frag mark{background:var(--amarillo);color:var(--sobre);border-radius:3px;padding:0 .1em}
+
+/* ================= IMPORTAR ================= */
+.import-conf{margin-top:.9rem;padding:.9rem 1rem;border-radius:10px;background:var(--alerta-s);color:var(--tinta);border:1px solid var(--alerta-p)}
+.import-conf p{margin:0 0 .6rem}
+.archivo-sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.quien-quiz{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0 .2rem}
+.quien-quiz .btn-op{display:inline-flex;align-items:center;gap:.5rem}
+.quien-quiz .btn-op small{color:var(--grafito);font-weight:600}
+.o2-quien{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 0}
+
+.pasos-ia{list-style:none;padding:0;margin:1rem 0 0;counter-reset:pi;max-width:var(--ancho)}
+.pasos-ia>li{counter-increment:pi;position:relative;padding:0 0 1.4rem 3.4rem;margin:0}
+.pasos-ia>li::before{content:counter(pi);position:absolute;left:0;top:0;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--rosa);color:var(--sobre);display:grid;place-items:center;font-weight:800}
+.pasos-ia>li::after{content:"";position:absolute;left:1.15rem;top:2.6rem;bottom:.2rem;width:2px;background:var(--linea)}
+.pasos-ia>li:last-child::after{display:none}
+.pasos-ia h4{margin:.35rem 0 .4rem;font-size:1.08rem}
+.pasos-ia h4 span{font-weight:600;color:var(--grafito);font-size:.9rem;margin-left:.3rem}
+.pasos-ia .prompt{margin:.5rem 0 .6rem}
+.detalle-p{display:grid;grid-template-columns:11rem 1fr;gap:.35rem 1rem;margin:0;background:var(--hoja);border:1px solid var(--linea);border-radius:10px;padding:.8rem 1rem;font-size:.93rem}
+.detalle-p dt{font-weight:700;color:var(--tinta2)}
+.detalle-p dd{margin:0}
+@media (max-width:680px){.detalle-p{grid-template-columns:1fr}.detalle-p dd{margin-bottom:.4rem}.pasos-ia>li{padding-left:3rem}}
 .refs{list-style:none;padding:0;max-width:var(--texto)}
 .refs li{padding-left:2.2em;text-indent:-2.2em;margin-bottom:.8rem;font-size:.97rem;overflow-wrap:anywhere}
 
@@ -540,10 +630,10 @@ dialog::backdrop{background:rgba(10,14,32,.55)}
 .heur span{font-size:.93rem;color:var(--tinta2)}
 
 /* ================= MODO TODO / IMPRESIÓN ================= */
-.todo .pantalla[hidden]{display:block}
+.todo .pantalla[hidden]{display:block!important}
 .todo .pantalla{padding-bottom:3rem;margin-bottom:3rem;border-bottom:2px dashed var(--linea)}
 .todo .paginador{display:none}
-.todo [role="tabpanel"][hidden]{display:block}
+.todo [role="tabpanel"][hidden]{display:block!important}
 .todo .tablist{display:none}
 
 /* ================= RESPONSIVE ================= */
@@ -628,6 +718,10 @@ dialog::backdrop{background:rgba(10,14,32,.55)}
   details.plegable{display:block}
   details.plegable .cont{display:block}
   body{background:#fff;color:#000}
+  .narrar,.sim input[type="range"]{display:none!important}
+  .m-tile,.m-num,.m-bloque h3 .muestra,.luz,.sim-pista i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .mirada{grid-template-columns:1fr 1fr}
+  .m-bloque{break-inside:avoid}
 }
 </style>
 </head>
@@ -657,6 +751,9 @@ dialog::backdrop{background:rgba(10,14,32,.55)}
   <symbol id="i-imprimir" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H4.5v-7h15v7H17"/><path d="M7.5 14h9v6h-9z"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.1"/></symbol>
   <symbol id="i-borrar" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/></symbol>
+  <symbol id="i-voz" viewBox="0 0 24 24"><path d="M4.5 9.5h3.5L13 5.5v13l-5-4H4.5z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-parar" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></symbol>
+  <symbol id="i-subir" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></symbol>
   <symbol id="i-chispa" viewBox="0 0 24 24"><path d="M12 3.5c.6 4.2 2.3 6 6.5 6.5-4.2.6-5.9 2.3-6.5 6.5-.6-4.2-2.3-5.9-6.5-6.5 4.2-.5 5.9-2.3 6.5-6.5z"/><path d="M18.5 15.5v4M16.5 17.5h4"/></symbol>
 </svg>
 
@@ -682,7 +779,7 @@ dialog::backdrop{background:rgba(10,14,32,.55)}
     <nav class="indice" id="indice" aria-label="Pantallas de la guía"></nav>
     <p class="sin-res" id="sin-res" hidden></p>
     <div class="pie-lat">
-      <div class="medidor"><p><span>Pantallas vistas</span><b id="m-vistas">0 de 22</b></p><div class="barra"><i id="b-vistas"></i></div></div>
+      <div class="medidor"><p><span>Pantallas vistas</span><b id="m-vistas">0 de 23</b></p><div class="barra"><i id="b-vistas"></i></div></div>
       <div class="medidor"><p><span>Actividades hechas</span><b id="m-acts">0 de 10</b></p><div class="barra"><i id="b-acts"></i></div></div>
       <div class="botones-lat">
         <button class="btn sut" type="button" data-abrir="ajustes"><svg class="i" aria-hidden="true"><use href="#i-ajustes"/></svg>Ajustes</button>
@@ -708,7 +805,7 @@ dialog::backdrop{background:rgba(10,14,32,.55)}
         <span class="persona"><span class="avatar" style="--m:var(--sebas)" aria-hidden="true">SO</span>Jhoan Sebastian Ordoñez Campo</span>
       </div>
       <div class="fila" style="margin-top:1rem">
-        <a class="btn" href="#/partida" id="btn-empezar">Empezar la guía</a>
+        <a class="btn" href="#/mirada" id="btn-empezar">Empezar la guía</a>
         <a class="btn sec" href="#/inicio" id="btn-continuar" hidden>Continuar donde quedaste</a>
       </div>
     </div>
@@ -761,6 +858,59 @@ dialog::backdrop{background:rgba(10,14,32,.55)}
     <ul class="recorrido" id="recorrido"></ul>
     <p class="pequeno suave" style="margin:.8rem 0 0">¿Te interesa cómo está hecha? <button class="term" type="button" data-abrir="ayuda" data-tab="ayuda-diseno">Mira los criterios de diseño que aplicamos</button>.</p>
   </div>
+</section>
+
+<!-- ===== LA GUÍA EN UNA MIRADA ===== -->
+<section class="pantalla" id="mirada" data-grupo="inicio" data-titulo="La guía en una mirada" data-c="neutro" data-k="infografía resumen mapa mirada vista general ciclo objetivos ruta semáforo" hidden>
+  <header class="cab"><h2><span class="marcador">La guía en una mirada</span></h2><p class="pregunta-p"><svg class="i" aria-hidden="true"><use href="#i-pregunta"/></svg>¿Qué hay en la guía y dónde está cada cosa?</p></header>
+  <p class="texto">Esta es la guía resumida en una sola hoja. Cada recuadro lleva a la pantalla donde está el detalle.</p>
+  <div class="mirada">
+    <div class="m-bloque" data-c="neutro">
+      <h3><span class="muestra" aria-hidden="true" style="background:var(--tinta)"></span>El ciclo que seguimos</h3>
+      <ul class="m-lista d2">
+        <li><a class="m-tile" data-c="amarillo" href="#/f1-diagnostico"><span class="m-num" aria-hidden="true">1</span><span><b>Planificar</b><small>Diagnóstico, objetivos SMART, prioridades, bloques y horario</small></span></a></li>
+        <li><a class="m-tile" data-c="verde" href="#/f2-texto"><span class="m-num" aria-hidden="true">2</span><span><b>Ejecutar</b><small>Un artículo real y cuatro técnicas de lectura y escritura</small></span></a></li>
+        <li><a class="m-tile" data-c="azul" href="#/f2-quiz"><span class="m-num" aria-hidden="true">3</span><span><b>Monitorear</b><small>Autoquiz, lista de comprensión y semáforo</small></span></a></li>
+        <li><a class="m-tile" data-c="rosa" href="#/f3-efectividad"><span class="m-num" aria-hidden="true">4</span><span><b>Evaluar y ajustar</b><small>Qué funcionó, ajustes, rúbrica y reflexión</small></span></a></li>
+      </ul>
+    </div>
+    <div class="m-bloque" data-c="amarillo">
+      <h3><span class="muestra" aria-hidden="true"></span>Tres objetivos SMART</h3>
+      <ul class="m-lista">
+        <li><a class="m-tile" href="#/f1-objetivos"><span class="m-num" aria-hidden="true">1</span><span><b>Objetivo 1: tiempo</b><small>4 bloques de 45 minutos por semana cada uno, del 7 de diciembre al 3 de enero.</small></span></a></li>
+        <li><a class="m-tile" href="#/f1-objetivos"><span class="m-num" aria-hidden="true">2</span><span><b>Objetivo 2: lectura técnica</b><small>Dos artículos con la ruta completa y al menos 4 de 5 en el autoquiz, hasta el 3 de enero.</small></span></a></li>
+        <li><a class="m-tile" href="#/f1-objetivos"><span class="m-num" aria-hidden="true">3</span><span><b>Objetivo 3: carga compartida</b><small>Un aporte técnico por semana cada uno, explicado el domingo.</small></span></a></li>
+      </ul>
+    </div>
+    <div class="m-bloque" data-c="verde">
+      <h3><span class="muestra" aria-hidden="true"></span>Ruta de las cuatro técnicas</h3>
+      <ol class="m-lista d2 m-ruta">
+        <li><a class="m-tile" href="#/f2-lectura"><span class="m-num" aria-hidden="true"></span><span><b>Lectura crítica</b><small>Qué dice, qué se deduce y qué hay detrás</small></span></a></li>
+        <li><a class="m-tile" href="#/f2-apuntes"><span class="m-num" aria-hidden="true"></span><span><b>Apuntes Cornell</b><small>Ocho preguntas con sus notas y un resumen</small></span></a></li>
+        <li><a class="m-tile" href="#/f2-parafrasis"><span class="m-num" aria-hidden="true"></span><span><b>Paráfrasis</b><small>La idea con nuestras palabras y con cita</small></span></a></li>
+        <li><a class="m-tile" href="#/f2-resumen"><span class="m-num" aria-hidden="true"></span><span><b>Resumen</b><small>Un párrafo con las macrorreglas</small></span></a></li>
+      </ol>
+      <p class="pequeno suave" style="margin:.6rem 0 0">Todas sobre el artículo de Ayala Franco et al. (2021).</p>
+    </div>
+    <div class="m-bloque" data-c="azul">
+      <h3><span class="muestra" aria-hidden="true"></span>Semáforo del equipo</h3>
+      <a class="m-tile" href="#/f2-seguimiento"><span><b>Cada domingo revisamos los tres objetivos</b>
+        <span class="m-luces">
+          <span class="luz verde"><svg class="i" aria-hidden="true"><use href="#i-bien"/></svg>80 % o más: al día</span>
+          <span class="luz amarillo"><svg class="i" aria-hidden="true"><use href="#i-alerta"/></svg>50 a 79 %: hay que ajustar</span>
+          <span class="luz rojo"><svg class="i" aria-hidden="true"><use href="#i-mal"/></svg>Menos de 50 %: hay que replantear</span>
+        </span></span></a>
+    </div>
+    <div class="m-bloque ancho" data-c="neutro">
+      <h3><span class="muestra" aria-hidden="true" style="background:var(--tinta)"></span>Para cerrar</h3>
+      <ul class="m-lista d3">
+        <li><a class="m-tile" href="#/integracion"><span class="m-num" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span><span><b>Integración de los temas</b><small>Los cinco temas dentro del ciclo</small></span></a></li>
+        <li><a class="m-tile" data-c="rosa" href="#/ia"><span class="m-num" aria-hidden="true"><svg class="i"><use href="#i-chispa"/></svg></span><span><b>Uso crítico y responsable de la inteligencia artificial</b><small>Herramienta, prompts, aportes y lo que verificamos</small></span></a></li>
+        <li><a class="m-tile" href="#/referencias"><span class="m-num" aria-hidden="true"><svg class="i"><use href="#i-info"/></svg></span><span><b>Referencias</b><small>Las fuentes que citamos, en APA 7</small></span></a></li>
+      </ul>
+    </div>
+  </div>
+  <footer class="resumen-p"><b>Resumen</b><p>Un ciclo de cuatro estaciones, tres objetivos, cuatro técnicas sobre un artículo y un semáforo para saber cómo vamos.</p></footer>
 </section>
 
 <!-- ===== PUNTO DE PARTIDA ===== -->
@@ -948,6 +1098,7 @@ dialog::backdrop{background:rgba(10,14,32,.55)}
           <button class="btn sut" type="button" id="pomo-fin">Terminar bloque ya</button>
         </div>
         <p class="pequeno suave" style="margin:.8rem 0 0">Puedes moverte por la guía: el tiempo sigue en una esquina de la pantalla. Bloques terminados hoy: <b id="pomo-n">0</b></p>
+        <label class="interruptor" id="notif-fila" hidden><span>Avisarme con una notificación del navegador<br><small class="suave">Sirve si estás en otra pestaña. Pide permiso solo al activarla.</small></span><input type="checkbox" id="notif" role="switch"></label>
         <div class="respuesta bien" id="pomo-quien" hidden>
           <svg class="i" aria-hidden="true"><use href="#i-bien"/></svg>
           <div><b>Bloque terminado. ¿De quién fue?</b> Se suma al objetivo 1 de esta semana.
@@ -1012,6 +1163,74 @@ dialog::backdrop{background:rgba(10,14,32,.55)}
       <div class="dato"><b>75,42 %</b><span><button class="term" type="button" data-term="exactitud">exactitud</button> del mejor modelo (<button class="term" type="button" data-term="lmt">LMT</button>)</span></div>
     </div>
   </div>
+  <h3>El proceso que siguieron los autores</h3>
+  <div class="kdd">
+    <figure>
+      <svg class="kdd-h" viewBox="0 0 1000 274" role="img" aria-labelledby="kdd-h-t kdd-h-d" font-family="Archivo, system-ui, sans-serif">
+        <title id="kdd-h-t">Proceso KDD del artículo de Ayala Franco et al. (2021)</title>
+        <desc id="kdd-h-d">Cinco etapas en orden. 1, datos: 415 estudiantes de tres carreras de computación que ingresaron entre 2016 y 2019. 2, preprocesamiento: limpiar, unir y anonimizar los datos. 3, selección: de 65 atributos a 9. 4, minería de datos: cinco algoritmos en WEKA 3.8.3 con validación cruzada de 10 particiones. 5, interpretación: el mejor modelo fue LMT, con 75,42 % de exactitud y AUC de 0,805; Logistic tuvo AUC de 0,807. Variable objetivo: RIESGO_P, promedio menor a 75, o RIESGO_A, aprobar menos del 80 % de las materias. Los mejores predictores fueron los resultados del examen de admisión.</desc>
+        <defs><marker id="kdd-fl-h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" style="fill:var(--tinta2)"/></marker></defs>
+        <g aria-hidden="true">
+          <g style="stroke:var(--tinta2)" stroke-width="2.5" marker-end="url(#kdd-fl-h)">
+            <path d="M180 92h20"/><path d="M386 92h20"/><path d="M592 92h20"/><path d="M798 92h20"/>
+          </g>
+          <g stroke-width="2" style="fill:var(--hoja);stroke:var(--verde-t)">
+            <rect x="1" y="2" width="174" height="180" rx="10"/><rect x="207" y="2" width="174" height="180" rx="10"/><rect x="413" y="2" width="174" height="180" rx="10"/><rect x="619" y="2" width="174" height="180" rx="10"/><rect x="825" y="2" width="174" height="180" rx="10"/>
+          </g>
+          <g style="fill:var(--verde)">
+            <path d="M2 40V12a9 9 0 0 1 9-9h154a9 9 0 0 1 9 9v28z"/><path d="M208 40V12a9 9 0 0 1 9-9h154a9 9 0 0 1 9 9v28z"/><path d="M414 40V12a9 9 0 0 1 9-9h154a9 9 0 0 1 9 9v28z"/><path d="M620 40V12a9 9 0 0 1 9-9h154a9 9 0 0 1 9 9v28z"/><path d="M826 40V12a9 9 0 0 1 9-9h154a9 9 0 0 1 9 9v28z"/>
+          </g>
+          <g font-size="16" font-weight="800" text-anchor="middle" style="fill:var(--sobre)">
+            <text x="88" y="28">1. Datos</text><text x="294" y="28">2. Preprocesamiento</text><text x="500" y="28">3. Selección</text><text x="706" y="28">4. Minería de datos</text><text x="912" y="28">5. Interpretación</text>
+          </g>
+          <g font-size="15" text-anchor="middle" style="fill:var(--tinta)">
+            <text x="88" y="72"><tspan font-weight="800">415 estudiantes</tspan><tspan x="88" dy="21">de 3 carreras de</tspan><tspan x="88" dy="21">computación</tspan><tspan x="88" dy="21">Ingreso entre</tspan><tspan x="88" dy="21">2016 y 2019</tspan></text>
+            <text x="294" y="93">Limpiar, unir<tspan x="294" dy="21">y anonimizar</tspan><tspan x="294" dy="21">los datos</tspan></text>
+            <text x="500" y="108" font-size="32" font-weight="900">65 → 9</text><text x="500" y="135">atributos</text>
+            <text x="706" y="72"><tspan font-weight="800">5 algoritmos</tspan><tspan x="706" dy="21">en WEKA 3.8.3</tspan><tspan x="706" dy="21">Validación</tspan><tspan x="706" dy="21">cruzada de</tspan><tspan x="706" dy="21">10 particiones</tspan></text>
+            <text x="912" y="72"><tspan font-weight="800">Mejor: LMT</tspan><tspan x="912" dy="21">75,42 % de</tspan><tspan x="912" dy="21">exactitud</tspan><tspan x="912" dy="21">AUC de 0,805</tspan><tspan x="912" dy="21">(Logistic: 0,807)</tspan></text>
+          </g>
+          <rect x="1" y="198" width="998" height="74" rx="10" style="fill:var(--verde-s)"/>
+          <g font-size="15" style="fill:var(--tinta)">
+            <text x="20" y="228"><tspan font-weight="800">Variable objetivo:</tspan> RIESGO_P (promedio menor a 75) o RIESGO_A (aprobó menos del 80 % de las materias).</text>
+            <text x="20" y="254"><tspan font-weight="800">Mejores predictores:</tspan> los resultados del examen de admisión.</text>
+          </g>
+        </g>
+      </svg>
+      <svg class="kdd-v" viewBox="0 0 360 624" role="img" aria-labelledby="kdd-v-t kdd-v-d" font-family="Archivo, system-ui, sans-serif">
+        <title id="kdd-v-t">Proceso KDD del artículo de Ayala Franco et al. (2021)</title>
+        <desc id="kdd-v-d">Cinco etapas en orden. 1, datos: 415 estudiantes de tres carreras de computación que ingresaron entre 2016 y 2019. 2, preprocesamiento: limpiar, unir y anonimizar los datos. 3, selección: de 65 atributos a 9. 4, minería de datos: cinco algoritmos en WEKA 3.8.3 con validación cruzada de 10 particiones. 5, interpretación: el mejor modelo fue LMT, con 75,42 % de exactitud y AUC de 0,805; Logistic tuvo AUC de 0,807. Variable objetivo: RIESGO_P, promedio menor a 75, o RIESGO_A, aprobar menos del 80 % de las materias. Los mejores predictores fueron los resultados del examen de admisión.</desc>
+        <defs><marker id="kdd-fl-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" style="fill:var(--tinta2)"/></marker></defs>
+        <g aria-hidden="true">
+          <g style="stroke:var(--tinta2)" stroke-width="2.5" marker-end="url(#kdd-fl-v)">
+            <path d="M180 95v20"/><path d="M180 193v20"/><path d="M180 291v20"/><path d="M180 409v20"/>
+          </g>
+          <g stroke-width="2" style="fill:var(--hoja);stroke:var(--verde-t)">
+            <rect x="10" y="2" width="340" height="90" rx="10"/><rect x="10" y="120" width="340" height="70" rx="10"/><rect x="10" y="218" width="340" height="70" rx="10"/><rect x="10" y="316" width="340" height="90" rx="10"/><rect x="10" y="434" width="340" height="110" rx="10"/>
+          </g>
+          <g style="fill:var(--verde)">
+            <path d="M11 36V12a9 9 0 0 1 9-9h320a9 9 0 0 1 9 9v24z"/><path d="M11 154v-24a9 9 0 0 1 9-9h320a9 9 0 0 1 9 9v24z"/><path d="M11 252v-24a9 9 0 0 1 9-9h320a9 9 0 0 1 9 9v24z"/><path d="M11 350v-24a9 9 0 0 1 9-9h320a9 9 0 0 1 9 9v24z"/><path d="M11 468v-24a9 9 0 0 1 9-9h320a9 9 0 0 1 9 9v24z"/>
+          </g>
+          <g font-size="16" font-weight="800" style="fill:var(--sobre)">
+            <text x="24" y="25">1. Datos</text><text x="24" y="143">2. Preprocesamiento</text><text x="24" y="241">3. Selección</text><text x="24" y="339">4. Minería de datos</text><text x="24" y="457">5. Interpretación</text>
+          </g>
+          <g font-size="15" style="fill:var(--tinta)">
+            <text x="24" y="58">415 estudiantes de tres carreras de<tspan x="24" dy="20">computación, ingreso entre 2016 y 2019</tspan></text>
+            <text x="24" y="176">Limpiar, unir y anonimizar los datos</text>
+            <text x="24" y="274">De <tspan font-weight="800">65 atributos a 9</tspan></text>
+            <text x="24" y="372">5 algoritmos en WEKA 3.8.3<tspan x="24" dy="20">Validación cruzada de 10 particiones</tspan></text>
+            <text x="24" y="490">Mejor modelo: <tspan font-weight="800">LMT</tspan>, 75,42 % de exactitud<tspan x="24" dy="20">y AUC de 0,805 (Logistic: AUC de 0,807)</tspan><tspan x="24" dy="20">Mejores predictores: examen de admisión</tspan></text>
+          </g>
+          <rect x="10" y="560" width="340" height="62" rx="10" style="fill:var(--verde-s)"/>
+          <g font-size="14" style="fill:var(--tinta)">
+            <text x="22" y="585"><tspan font-weight="800">Riesgo:</tspan> RIESGO_P, promedio menor a 75,</text>
+            <text x="22" y="607">o RIESGO_A, aprobó menos del 80 % de materias</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>Elaboración propia con las etapas y las cifras del artículo (Ayala Franco et al., 2021).</figcaption>
+    </figure>
+  </div>
   <h3>La ruta que seguimos con el texto</h3>
   <ol class="ruta" data-c="verde">
     <li><a href="#/f2-lectura">Lectura crítica</a></li>
@@ -1074,6 +1293,17 @@ dialog::backdrop{background:rgba(10,14,32,.55)}
       <li><b>Ética de los datos.</b> Variables como el municipio, la edad o quién responde económicamente pueden terminar etiquetando a un estudiante por su origen. En nuestro proyecto: datos anonimizados, explicar a los estudiantes cómo se usan y usar la predicción para apoyar, nunca para excluir.</li>
       <li><b>Nuestra postura.</b> El artículo sirve como modelo de proceso y punto de partida para elegir variables, pero no copiaríamos sus umbrales ni sus variables sociodemográficas sin discutirlas.</li>
     </ul>
+    <div class="sim" id="sim">
+      <h4>Prueba la línea base</h4>
+      <p class="aviso-ilus"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>Es una ilustración: el porcentaje lo eliges tú y no es un dato del artículo. Solo el 75,42 % viene del texto.</span></p>
+      <label for="sim-rango">Supongamos que este porcentaje de estudiantes no está en riesgo: <output id="sim-val" for="sim-rango">60 %</output></label>
+      <input type="range" id="sim-rango" min="50" max="95" step="1" value="60">
+      <div class="sim-barras" aria-hidden="true">
+        <div class="sim-fila"><span>Modelo que siempre dice «sin riesgo»</span><span class="sim-pista"><i id="sim-b1" style="background:var(--tinta2)"></i></span><b id="sim-n1">60 %</b></div>
+        <div class="sim-fila"><span>Mejor modelo del artículo (LMT)</span><span class="sim-pista"><i style="width:75.42%;background:var(--verde-t)"></i></span><b>75,42 %</b></div>
+      </div>
+      <p class="sim-frase" id="sim-frase" aria-live="polite"></p>
+    </div>
   </div>
   <div class="nota" data-c="verde">
     <h4>Cómo la lectura crítica sostiene la paráfrasis y el resumen</h4>
@@ -1089,7 +1319,7 @@ dialog::backdrop{background:rgba(10,14,32,.55)}
   <div class="herr" data-c="verde" data-act="cornell" style="padding:0;border-left-width:1px;overflow:hidden">
     <div class="cornell" id="cornell" style="border:0;border-radius:0">
       <div class="cornell-cab"><b>Apuntes del equipo sobre Ayala Franco et al. (2021)</b><span class="fila"><span id="cornell-score" aria-live="polite" class="pequeno"></span><button class="btn resalta" type="button" id="cornell-modo" aria-pressed="false">Repasar tapando las notas</button></span></div>
-      <div class="c-fila"><div class="c-q">¿Qué es la minería de datos educativa?</div><div class="c-n"><div class="txt">Aplicar técnicas de minería de datos a la información que sale de entornos educativos (notas, admisión, plataformas) para responder preguntas sobre el aprendizaje. Los autores toman la definición de Baker y Yacef (2009).</div></div></div>
+      <div class="c-fila"><div class="c-q">¿Qué es la minería de datos educativa?</div><div class="c-n"><div class="txt">Aplicar técnicas de minería de datos a la información que sale de entornos educativos (notas, admisión, plataformas) para responder preguntas sobre el aprendizaje. Los autores toman la definición de Baker y Yacef (2009, como se citó en Ayala Franco et al., 2021).</div></div></div>
       <div class="c-fila"><div class="c-q">¿Cómo definen el riesgo académico?</div><div class="c-n"><div class="txt">Dos variables objetivo: RIESGO_P, promedio del semestre menor a 75; y RIESGO_A, aprobar menos del 80 % de las materias.</div></div></div>
       <div class="c-fila"><div class="c-q">¿Qué datos usaron y de dónde salieron?</div><div class="c-n"><div class="txt">415 estudiantes (2016 a 2019) de tres carreras de computación. Tres fuentes: control escolar (notas), examen EXANI-II y datos sociodemográficos. Al inicio, 65 atributos.</div></div></div>
       <div class="c-fila"><div class="c-q">¿Qué pasos siguieron?</div><div class="c-n"><div class="txt">Proceso KDD: extraer los datos, preprocesarlos (limpiar, unir, anonimizar y crear variables como edad y promedio), seleccionar 9 variables, clasificar e interpretar.</div></div></div>
@@ -1352,20 +1582,83 @@ dialog::backdrop{background:rgba(10,14,32,.55)}
     <div><span>Herramienta</span><b>Claude, de Anthropic (modelo Claude Opus 5.5)</b></div>
     <div><span>Acceso</span><b>claude.ai, versión web</b></div>
     <div><span>Fecha</span><b>4 de diciembre de 2026</b></div>
-    <div><span>Para qué</span><b>Estructura de la guía, propuesta de objetivos SMART y construcción de la página</b></div>
+    <div><span>Para qué</span><b>Organizar la estructura y el diseño, buscar fuentes y redactar borradores que luego revisamos</b></div>
   </div>
-  <h3>Prompts empleados, tal como los escribimos</h3>
-  <div class="prompt"><small>Prompt 1, con capturas del enunciado y de la rúbrica adjuntas</small><q>create un index muy completo para esta</q></div>
-  <div class="prompt"><small>Prompt 2, sobre la primera versión</small><q>crealo de una forma mejor usando la experiencia de usario y colores y todos os creterios de hci</q></div>
-  <div class="prompt"><small>Prompt 3, sobre la paleta</small><q>usa los colores de l exposcion de perceptron simple de la parte clara</q></div>
-  <!-- Si usan más prompts, agréguenlos aquí con el mismo formato. -->
-  <h3>Aportes generados por la IA</h3>
-  <ul class="texto">
-    <li>La estructura de la guía en tres fases, la integración y esta sección.</li>
-    <li>Una propuesta de tres objetivos SMART a partir de nuestros diagnósticos de la semana pasada.</li>
-    <li>La sugerencia del artículo de Ayala Franco et al. (2021) y borradores de la lectura crítica, los apuntes, la paráfrasis y el resumen.</li>
-    <li>El rediseño de la interfaz con criterios de interacción humano-computador, con la paleta clara de nuestra exposición del Perceptrón Simple, y el código de la página.</li>
-  </ul>
+  <h3>Cómo trabajamos con la IA, paso a paso</h3>
+  <p class="texto">La guía no salió de una sola instrucción. Partimos de lo nuestro, le pedimos a la IA tres cosas concretas y después de cada respuesta revisamos y ajustamos. En los prompts corregimos la ortografía; lo que pide cada uno es el mismo.</p>
+  <ol class="pasos-ia">
+    <li>
+      <h4>Partimos de lo nuestro <span>sin IA</span></h4>
+      <p>Reunimos los diagnósticos de cada integrante, la guía de la semana anterior (estaciones, bitácora, semáforo y roles) y lo que traemos de Ingeniería de Sistemas en programación y diseño de interfaces. Ese material fue la base de todo lo demás.</p>
+    </li>
+    <li>
+      <h4>Prompt 1: estructura y contenido</h4>
+      <div class="prompt"><small>Lo que escribimos</small><q>Crea un index muy completo para esta actividad.</q></div>
+      <dl class="detalle-p">
+        <dt>Contexto que le dimos</dt><dd>El enunciado completo del reto y la rúbrica de evaluación, en capturas. La IA tomó como base nuestra guía de la semana anterior.</dd>
+        <dt>Lo que buscábamos</dt><dd>Una página interactiva que cubriera las tres fases, la sección de IA y las referencias, conectada con el proyecto integrador.</dd>
+        <dt>Qué hicimos con la respuesta</dt><dd>La revisamos contra el enunciado y la rúbrica, y marcamos lo que teníamos que ajustar con nuestros datos reales: horarios, fechas, responsables y reflexiones.</dd>
+      </dl>
+    </li>
+    <li>
+      <h4>Verificamos el contenido</h4>
+      <p>Contrastamos las cifras del artículo con el PDF, revisamos que cada referencia existiera y corregimos lo que no coincidía con las fuentes. El detalle está en la tabla de validación más abajo.</p>
+    </li>
+    <li>
+      <h4>Prompt 2: rediseño con criterios de HCI</h4>
+      <div class="prompt"><small>Lo que escribimos</small><q>Créalo de una forma mejor, usando la experiencia de usuario, los colores y todos los criterios de HCI.</q></div>
+      <dl class="detalle-p">
+        <dt>Contexto que le dimos</dt><dd>La primera versión de la guía.</dd>
+        <dt>Lo que buscábamos</dt><dd>Aplicar lo que sabemos de interacción humano-computador: las heurísticas de usabilidad de Nielsen, las pautas de accesibilidad WCAG, una navegación clara y colores con buen contraste.</dd>
+        <dt>Qué hicimos con la respuesta</dt><dd>Probamos la navegación, los ejercicios y la versión en celular, y revisamos que cada criterio de diseño se viera en la guía (están en Ayuda, «Criterios de diseño»).</dd>
+      </dl>
+    </li>
+    <li>
+      <h4>Prompt 3: identidad visual</h4>
+      <div class="prompt"><small>Lo que escribimos</small><q>Usa los colores de la parte clara de la exposición del Perceptrón Simple.</q></div>
+      <dl class="detalle-p">
+        <dt>Contexto que le dimos</dt><dd>La paleta clara de la exposición del Perceptrón Simple que Sebastian presentó en Inteligencia de Negocios.</dd>
+        <dt>Lo que buscábamos</dt><dd>Una identidad visual propia, coherente con trabajos anteriores y no la de una plantilla.</dd>
+        <dt>Qué hicimos con la respuesta</dt><dd>Revisamos que el texto se leyera bien con los nuevos colores, en modo claro y oscuro.</dd>
+      </dl>
+    </li>
+    <li>
+      <h4>Prompt 4: mejoras de la guía</h4>
+      <div class="prompt"><small>Lo que escribimos, resumido porque el original es largo</small><q>Mejora la guía sin dañar lo que ya funciona: agrega una pantalla «La guía en una mirada», un diagrama del proceso KDD, un simulador de línea base, el autoquiz por integrante con opciones barajadas, narración opcional, exportar e importar el avance, el glosario completo, un buscador de texto completo, accesibilidad del índice en celular, un aviso opcional del temporizador y metadatos para compartir el enlace. No inventes datos, citas ni referencias, respeta la paleta y los datos guardados, y prueba la accesibilidad antes de terminar.</q></div>
+      <dl class="detalle-p">
+        <dt>Contexto que le dimos</dt><dd>La guía ya publicada, los criterios del reto y la rúbrica, y los datos del artículo que ya habíamos verificado. Lo hicimos el 6 de diciembre de 2026 con Claude en Claude Code.</dd>
+        <dt>Lo que buscábamos</dt><dd>Una guía más fácil de recorrer y de compartir, con ejercicios por integrante y una forma de juntar el avance del equipo.</dd>
+        <dt>Qué hicimos con la respuesta</dt><dd>Pedimos que se probara con herramientas de accesibilidad en computador y en celular. Todavía nos falta revisar estas mejoras como equipo antes de entregar.</dd>
+      </dl>
+    </li>
+    <li>
+      <h4>Ajustes finales del equipo <span>sin IA</span></h4>
+      <p>Ajustamos horarios, metas, responsables y la reflexión de la fase 3 a lo que de verdad nos pasó, y revisamos la guía completa contra el entregable.</p>
+    </li>
+  </ol>
+  <!-- Si usan más prompts, agréguenlos como un paso más con el mismo formato. -->
+  <div class="rejilla r2">
+    <div class="hoja">
+      <h3 style="margin-top:0">Lo que aportó la IA</h3>
+      <ul>
+        <li>La estructura de la guía en tres fases, la integración y esta sección.</li>
+        <li>Una propuesta de tres objetivos SMART a partir de nuestros diagnósticos.</li>
+        <li>La búsqueda del artículo de Ayala Franco et al. (2021) y de las fuentes de cada técnica.</li>
+        <li>Borradores de la lectura crítica, los apuntes, la paráfrasis y el resumen.</li>
+        <li>El código de la página, siguiendo los criterios de diseño que le dimos.</li>
+        <li>Con el prompt 4 (Anthropic, 2026): la pantalla «La guía en una mirada», el diagrama KDD, el simulador de línea base, el autoquiz por integrante, la narración, la exportación e importación del avance, el glosario completo, el buscador de texto completo y los ajustes de accesibilidad en celular.</li>
+      </ul>
+    </div>
+    <div class="hoja">
+      <h3 style="margin-top:0">Lo que aportamos nosotros</h3>
+      <ul>
+        <li>Los diagnósticos de cada integrante y la guía de la semana anterior: estaciones, bitácora, semáforo y roles.</li>
+        <li>La dirección del diseño desde lo que sabemos de ingeniería: experiencia de usuario, criterios de HCI y la paleta de la exposición del Perceptrón Simple de Sebastian.</li>
+        <li>La revisión de los datos y las referencias contra sus fuentes.</li>
+        <li>Los horarios, las metas y los responsables, ajustados a lo que cada uno puede cumplir.</li>
+      </ul>
+    </div>
+  </div>
   <h3>Validación crítica: qué revisamos y qué cambiamos</h3>
   <table class="val">
     <caption class="sr">Validación de los aportes de la IA</caption>
@@ -1421,7 +1714,7 @@ dialog::backdrop{background:rgba(10,14,32,.55)}
 
     <nav class="paginador" id="paginador" aria-label="Pantalla anterior y siguiente">
       <a href="#/inicio" id="pag-ant"><svg class="i" aria-hidden="true"><use href="#i-izq"/></svg><span><small>Anterior</small><b><span class="corto">Anterior</span><span class="tit"></span></b></span></a>
-      <span class="pos" id="pag-pos" aria-live="polite"></span>
+      <span class="pos" id="pag-pos"></span>
       <a href="#/inicio" id="pag-sig" class="sig"><span><small>Siguiente</small><b><span class="corto">Siguiente</span><span class="tit"></span></b></span><svg class="i" aria-hidden="true"><use href="#i-der"/></svg></a>
     </nav>
   </main>
@@ -1431,6 +1724,7 @@ dialog::backdrop{background:rgba(10,14,32,.55)}
 <div class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="pop-t" hidden><b id="pop-t"></b><span id="pop-d"></span><button class="cerrar-pop" type="button" aria-label="Cerrar definición"><svg class="i"><use href="#i-x"/></svg></button></div>
 <div class="mini-reloj" id="mini-reloj" hidden><a href="#/f1-bloques"><svg class="i" aria-hidden="true"><use href="#i-reloj"/></svg><span id="mini-t">45:00</span><span class="sr">restantes. Ir al temporizador</span></a><button type="button" id="mini-play" aria-label="Pausar el bloque"><svg class="i"><use href="#i-pausa"/></svg></button></div>
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<div class="sr" id="anuncio" aria-live="polite" aria-atomic="true"></div>
 
 <dialog id="ayuda" aria-labelledby="ayuda-t">
   <div class="dlg-cab"><svg class="i" aria-hidden="true"><use href="#i-ayuda"/></svg><h2 id="ayuda-t">Ayuda</h2><button class="btn-icono" type="button" data-cerrar aria-label="Cerrar la ayuda"><svg class="i"><use href="#i-x"/></svg></button></div>
@@ -1438,6 +1732,7 @@ dialog::backdrop{background:rgba(10,14,32,.55)}
     <div class="tablist" role="tablist" aria-label="Temas de ayuda">
       <button class="tab" role="tab" id="t-ayuda-uso" aria-controls="ayuda-uso" aria-selected="true">Cómo usarla</button>
       <button class="tab" role="tab" id="t-ayuda-atajos" aria-controls="ayuda-atajos" aria-selected="false" tabindex="-1">Atajos de teclado</button>
+      <button class="tab" role="tab" id="t-ayuda-glosario" aria-controls="ayuda-glosario" aria-selected="false" tabindex="-1">Glosario</button>
       <button class="tab" role="tab" id="t-ayuda-diseno" aria-controls="ayuda-diseno" aria-selected="false" tabindex="-1">Criterios de diseño</button>
     </div>
     <div role="tabpanel" id="ayuda-uso" aria-labelledby="t-ayuda-uso">
@@ -1447,7 +1742,13 @@ dialog::backdrop{background:rgba(10,14,32,.55)}
         <li><b>Tus datos se guardan solos</b> en este navegador: horario, seguimiento, ejercicios y reflexiones. Desde Ajustes puedes borrarlos y deshacer el borrado.</li>
         <li><b>Glosario en el texto.</b> Las palabras con subrayado punteado muestran su definición al tocarlas.</li>
         <li><b>Para imprimir o revisar todo de corrido</b>, en Ajustes activa «Mostrar toda la guía en una página».</li>
+        <li><b>Para escucharla</b>, usa el botón «Escuchar esta pantalla» debajo de cada título. Lee el título, la pregunta guía, el texto principal y el resumen.</li>
+        <li><b>Para juntar el avance del equipo</b>, en Ajustes descarga tu avance en un archivo y cárgalo en otro navegador.</li>
       </ol>
+    </div>
+    <div role="tabpanel" id="ayuda-glosario" aria-labelledby="t-ayuda-glosario" hidden>
+      <p class="pequeno suave">Todos los términos que se abren desde el texto, en orden alfabético.</p>
+      <dl class="glos-lista" id="glos-lista"></dl>
     </div>
     <div role="tabpanel" id="ayuda-atajos" aria-labelledby="t-ayuda-atajos" hidden>
       <div class="atajos">
@@ -1463,7 +1764,7 @@ dialog::backdrop{background:rgba(10,14,32,.55)}
       <p>Diseñamos la guía con las 10 heurísticas de usabilidad de Nielsen (1994) y las pautas de accesibilidad WCAG 2.2, nivel AA (W3C, 2023). Así se ve cada una aquí:</p>
       <ol class="heur">
         <li><div><b>Visibilidad del estado del sistema</b><span>Pantalla actual, avance por fase, actividades hechas, aviso de guardado, temporizador visible en cualquier pantalla y semáforo.</span></div></li>
-        <li><div><b>Relación con el mundo real</b><span>La hoja Cornell como estructura, colores de resaltador, la paleta de nuestra exposición del Perceptrón y el semáforo que ya usábamos como equipo.</span></div></li>
+        <li><div><b>Relación con el mundo real</b><span>La hoja Cornell como estructura, colores de resaltador, la paleta de la exposición del Perceptrón Simple de Sebastian y el semáforo que ya usábamos como equipo.</span></div></li>
         <li><div><b>Control y libertad</b><span>Deshacer al borrar datos o restablecer el horario, repetir los ejercicios y cerrar todo con Esc.</span></div></li>
         <li><div><b>Consistencia y estándares</b><span>Un color por fase en todas partes, los mismos botones en el mismo lugar y la misma estructura en cada pantalla.</span></div></li>
         <li><div><b>Prevención de errores</b><span>El revisor SMART sugiere qué le falta al objetivo, los contadores no bajan de cero y borrar se puede deshacer.</span></div></li>
@@ -1479,7 +1780,7 @@ dialog::backdrop{background:rgba(10,14,32,.55)}
         <li><b>Ley de Fitts (Fitts, 1954):</b> botones grandes y, en celular, la navegación abajo, al alcance del pulgar.</li>
         <li><b>Ley de Hick (Hick, 1952):</b> una decisión a la vez: el autoquiz muestra una pregunta por vez y el horario se edita persona por persona.</li>
         <li><b>Gestalt:</b> proximidad y región común agrupan lo relacionado; el mismo color significa la misma fase.</li>
-        <li><b>Carga cognitiva:</b> 22 pantallas cortas en vez de una página larga, cada una con pregunta y resumen.</li>
+        <li><b>Carga cognitiva:</b> 23 pantallas cortas en vez de una página larga, cada una con pregunta y resumen.</li>
       </ul>
     </div>
   </div>
@@ -1507,8 +1808,28 @@ dialog::backdrop{background:rgba(10,14,32,.55)}
       <div class="fila" style="margin-top:.8rem"><button class="btn sut" type="button" id="imprimir"><svg class="i" aria-hidden="true"><use href="#i-imprimir"/></svg>Imprimir o guardar en PDF</button></div>
     </fieldset>
     <fieldset class="ajuste-grupo" style="margin:0"><legend>Tus datos</legend>
-      <p class="pequeno suave">Horario, seguimiento, ejercicios y reflexiones se guardan solo en este navegador.</p>
-      <button class="btn peligro" type="button" id="borrar"><svg class="i" aria-hidden="true"><use href="#i-borrar"/></svg>Borrar mis datos</button>
+      <p class="pequeno suave">Horario, seguimiento, ejercicios y reflexiones se guardan solo en este navegador. Para juntar el avance del equipo, cada uno descarga su archivo y lo cargan en un mismo navegador.</p>
+      <div class="fila">
+        <button class="btn sut" type="button" id="exportar"><svg class="i" aria-hidden="true"><use href="#i-descargar"/></svg>Descargar mi avance (.json)</button>
+        <button class="btn sut" type="button" id="importar"><svg class="i" aria-hidden="true"><use href="#i-subir"/></svg>Cargar un avance</button>
+        <input type="file" id="importar-archivo" accept=".json,application/json" hidden>
+        <button class="btn peligro" type="button" id="borrar"><svg class="i" aria-hidden="true"><use href="#i-borrar"/></svg>Borrar mis datos</button>
+      </div>
+      <div class="import-conf" id="import-conf" role="group" aria-labelledby="import-conf-t" hidden>
+        <p id="import-conf-t"><b>¿Cargar este avance?</b> <span id="import-conf-d"></span></p>
+        <fieldset class="ajuste-grupo" style="margin:0 0 .8rem">
+          <legend class="pequeno">Cómo cargarlo</legend>
+          <div class="opciones">
+            <label class="opcion"><input type="radio" name="import-modo" value="combinar" checked><span>Combinar con lo de este navegador</span></label>
+            <label class="opcion"><input type="radio" name="import-modo" value="reemplazar"><span>Reemplazar lo de este navegador</span></label>
+          </div>
+          <p class="ayuda-campo">Combinar suma lo marcado en los dos, deja el puntaje más alto y no borra lo que ya escribiste. Reemplazar deja solo lo del archivo. Las dos opciones se pueden deshacer.</p>
+        </fieldset>
+        <div class="fila">
+          <button class="btn" type="button" id="import-si">Cargar el avance</button>
+          <button class="btn sut" type="button" id="import-no">Cancelar</button>
+        </div>
+      </div>
     </fieldset>
   </div>
 </dialog>
@@ -1622,6 +1943,7 @@ function mostrar(id,opts){
   opts=opts||{};
   if(ids.indexOf(id)<0)id="inicio";
   var p=document.getElementById(id),i=ids.indexOf(id),g=GRUPOS.filter(function(x){return x.id===p.dataset.grupo})[0];
+  detenerVoz();
   if(document.body.classList.contains("todo")){p.scrollIntoView({behavior:"smooth"});cerrarMenu();return}
   pantallas.forEach(function(s){s.hidden=s!==p});
   actual=id;guardar("ultima",id);
@@ -1646,7 +1968,9 @@ function mostrar(id,opts){
   /* animación del resaltador, solo como respuesta a la navegación */
   $("main").classList.remove("anim");void $("main").offsetWidth;$("main").classList.add("anim");
   cerrarMenu();cerrarPop();
-  if(!opts.inicial){window.scrollTo(0,0);var h=$("h2, h1 .marcador",p);if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}}
+  if(!opts.inicial){window.scrollTo(0,0);var h=$("h2, h1 .marcador",p);if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}
+    /* anuncio discreto para lectores de pantalla */
+    var an=$("#anuncio");an.textContent="";setTimeout(function(){an.textContent="Pantalla "+(i+1)+" de "+ids.length+": "+p.dataset.titulo},60)}
   pintarMiniReloj();
 }
 function ruta(){var h=location.hash.replace(/^#\/?/,"");return h||"inicio"}
@@ -1659,17 +1983,57 @@ function pintarContinuar(){
 
 /* menú en celular */
 var lat=$("#lateral"),velo=$("#velo"),abrir=$("#abrir-menu");
-function abrirMenu(){lat.classList.add("abierto");velo.hidden=false;abrir.setAttribute("aria-expanded","true");var a=$('.indice a[aria-current="page"]')||$(".indice a");if(a)a.focus()}
-function cerrarMenu(){if(!lat.classList.contains("abierto"))return;lat.classList.remove("abierto");velo.hidden=true;abrir.setAttribute("aria-expanded","false")}
-abrir.addEventListener("click",function(){lat.classList.contains("abierto")?cerrarMenu():abrirMenu()});
-velo.addEventListener("click",function(){cerrarMenu();abrir.focus()});
+/* Con el índice abierto, el fondo queda inerte y el foco no sale del índice */
+var fondoMenu=function(){return [$("#contenido"),$(".tope"),$("#mini-reloj")]};
+function fijarInerte(on){fondoMenu().forEach(function(el){if(!el)return;if(on)el.setAttribute("inert","");else el.removeAttribute("inert")})}
+function abrirMenu(){lat.classList.add("abierto");velo.hidden=false;abrir.setAttribute("aria-expanded","true");fijarInerte(true);var a=$('.indice a[aria-current="page"]')||$(".indice a");if(a)a.focus()}
+function cerrarMenu(foco){if(!lat.classList.contains("abierto"))return;lat.classList.remove("abierto");velo.hidden=true;abrir.setAttribute("aria-expanded","false");fijarInerte(false);if(foco)abrir.focus()}
+abrir.addEventListener("click",function(){lat.classList.contains("abierto")?cerrarMenu(true):abrirMenu()});
+velo.addEventListener("click",function(){cerrarMenu(true)});
+lat.addEventListener("keydown",function(e){
+  if(e.key!=="Tab"||!lat.classList.contains("abierto"))return;
+  var f=$$('a[href],button:not([disabled]),input:not([disabled])',lat).filter(function(el){return el.offsetParent!==null&&!el.closest("[hidden]")});
+  if(!f.length)return;var pri=f[0],ult=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===pri){e.preventDefault();ult.focus()}
+  else if(!e.shiftKey&&document.activeElement===ult){e.preventDefault();pri.focus()}
+});
+/* si la ventana crece hasta escritorio con el índice abierto, se cierra y se quita el inerte */
+var mqEsc=window.matchMedia("(min-width:1081px)");
+function alEscritorio(){if(mqEsc.matches)cerrarMenu()}
+if(mqEsc.addEventListener)mqEsc.addEventListener("change",alEscritorio);
 
 /* buscador */
 function norm(t){return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
 var buscar=$("#buscar");
+/* Índice de texto completo: el texto de cada pantalla sin migas ni controles de narración.
+   Se guarda una versión normalizada (sin tildes, en minúscula) con un mapa a las posiciones del original
+   para poder cortar el fragmento del texto real. */
+var textoPantallas=null;
+function indexarTexto(){
+  textoPantallas={};
+  pantallas.forEach(function(p){
+    var c=p.cloneNode(true);$$(".migas,.narrar,script,style,svg",c).forEach(function(x){x.remove()});
+    var orig=(c.textContent||"").replace(/\s+/g," ").trim(),n="",mapa=[];
+    for(var k=0;k<orig.length;k++){var t=norm(orig[k]);for(var j=0;j<t.length;j++){n+=t[j];mapa.push(k)}}
+    textoPantallas[p.id]={o:orig,n:n,m:mapa};
+  });
+}
+function fragmento(id,q){
+  var t=textoPantallas[id],pos=t.n.indexOf(q);if(pos<0)return null;
+  var ini=t.m[pos],fin=t.m[pos+q.length-1]+1,a=Math.max(0,ini-38),b=Math.min(t.o.length,fin+48);
+  while(a>0&&t.o[a-1]!==" "&&ini-a<55)a--;
+  while(b<t.o.length&&t.o[b]!==" "&&b-fin<65)b++;
+  return(a>0?"…":"")+esc(t.o.slice(a,ini))+"<mark>"+esc(t.o.slice(ini,fin))+"</mark>"+esc(t.o.slice(fin,b))+(b<t.o.length?"…":"");
+}
 buscar.addEventListener("input",function(){
   var q=norm(buscar.value.trim()),hay=0;
-  $$(".indice a").forEach(function(a){var p=document.getElementById(a.dataset.id),txt=norm(p.dataset.titulo+" "+(p.dataset.k||""));var ok=!q||txt.indexOf(q)>=0;a.parentNode.hidden=!ok;if(ok)hay++});
+  if(q.length>=2&&!textoPantallas)indexarTexto();
+  $$(".indice a").forEach(function(a){
+    var p=document.getElementById(a.dataset.id),txt=norm(p.dataset.titulo+" "+(p.dataset.k||"")),nom=$(".nom",a),fr=$(".frag",a);
+    if(fr)fr.remove();
+    var ok=!q||txt.indexOf(q)>=0;
+    if(!ok&&q.length>=2){var f=fragmento(p.id,q);if(f){ok=true;var s=document.createElement("span");s.className="frag";s.innerHTML=f;nom.appendChild(s)}}
+    a.parentNode.hidden=!ok;if(ok)hay++});
   $$(".grupo").forEach(function(g){g.hidden=$$("li",g).every(function(l){return l.hidden})});
   var s=$("#sin-res");s.hidden=!!hay;if(!hay)s.textContent="Nada coincide con «"+buscar.value.trim()+"». Prueba con otra palabra, como «apuntes» o «semáforo».";
 });
@@ -1678,9 +2042,10 @@ buscar.addEventListener("keydown",function(e){if(e.key==="Enter"){var a=$$(".ind
 /* ================= DIÁLOGOS ================= */
 function abrirDialogo(id,tab){
   var d=document.getElementById(id);if(!d)return;
+  /* si se abre desde el índice en celular, el foco vuelve al botón de menú al cerrar la ventana */
+  cerrarMenu(true);
   if(typeof d.showModal==="function"){if(!d.open)d.showModal()}else d.setAttribute("open","");
   if(tab){var t=document.getElementById("t-"+tab);if(t)t.click()}
-  cerrarMenu();
 }
 $$("[data-abrir]").forEach(function(b){b.addEventListener("click",function(){abrirDialogo(b.dataset.abrir,b.dataset.tab)})});
 $$("dialog").forEach(function(d){
@@ -1701,6 +2066,67 @@ $("#borrar").addEventListener("click",function(){
 });
 try{var resp=sessionStorage.getItem(PREF+"respaldo");if(resp){sessionStorage.removeItem(PREF+"respaldo");setTimeout(function(){avisar("Borraste tus datos","Deshacer",function(){var c=JSON.parse(resp);Object.keys(c).forEach(function(k){localStorage.setItem(k,c[k])});location.reload()})},400)}}catch(e){}
 
+/* exportar e importar el avance (todas las claves guiaAR3_) */
+var NO_IMPORTAR=["tema","tamano"];
+function clavesPropias(){var r=[];try{for(var k=0;k<localStorage.length;k++){var c=localStorage.key(k);if(c&&c.indexOf(PREF)===0)r.push(c.slice(PREF.length))}}catch(e){}return r.sort()}
+$("#exportar").addEventListener("click",function(){
+  var datos={};clavesPropias().forEach(function(k){try{var v=localStorage.getItem(PREF+k);try{datos[k]=JSON.parse(v)}catch(e){datos[k]=v}}catch(e){}});
+  var hoyIso=new Date(),f=hoyIso.getFullYear()+"-"+String(hoyIso.getMonth()+1).padStart(2,"0")+"-"+String(hoyIso.getDate()).padStart(2,"0");
+  var cont={app:"guia-autorregulacion",prefijo:PREF,version:1,exportado:hoyIso.toISOString(),datos:datos};
+  try{var b=new Blob([JSON.stringify(cont,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="avance-guia-autorregulacion-"+f+".json";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);avisar("Avance descargado")}
+  catch(e){avisar("Este navegador no permitió la descarga. Prueba con otro navegador.")}
+});
+var importPend=null;
+$("#importar").addEventListener("click",function(){$("#importar-archivo").value="";$("#importar-archivo").click()});
+$("#importar-archivo").addEventListener("change",function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  if(f.size>2e6){avisar("El archivo es demasiado grande para ser un avance de la guía.");return}
+  var lr=new FileReader();
+  lr.onload=function(){
+    var obj;try{obj=JSON.parse(lr.result)}catch(e){obj=null}
+    if(!obj||obj.app!=="guia-autorregulacion"||!obj.datos||typeof obj.datos!=="object"||Array.isArray(obj.datos)){avisar("Ese archivo no es un avance de esta guía.");$("#importar").focus();return}
+    var claves=Object.keys(obj.datos).filter(function(k){return/^[A-Za-z0-9_]+$/.test(k)&&NO_IMPORTAR.indexOf(k)<0});
+    if(!claves.length){avisar("El archivo no trae datos para cargar.");return}
+    importPend={datos:obj.datos,claves:claves};
+    var fe=obj.exportado?new Date(obj.exportado):null;
+    $("#import-conf-d").textContent="El archivo"+(fe&&!isNaN(fe)?" se descargó el "+fe.toLocaleString("es-CO",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})+" y":"")+" trae "+claves.length+(claves.length===1?" registro.":" registros.");
+    $("#import-conf").hidden=false;$('input[name="import-modo"][value="combinar"]').checked=true;$("#import-si").focus();
+  };
+  lr.onerror=function(){avisar("No se pudo leer el archivo.")};
+  lr.readAsText(f);
+});
+$("#import-no").addEventListener("click",function(){importPend=null;$("#import-conf").hidden=true;$("#importar").focus()});
+/* reglas para combinar: marcas con O lógico, conteos y puntajes con el máximo, textos sin perder lo escrito */
+function esObj(x){return x&&typeof x==="object"&&!Array.isArray(x)}
+function combinar(k,loc,imp){
+  if(loc===undefined||loc===null)return imp;
+  if(imp===undefined||imp===null)return loc;
+  if(["ultima","ultimaUtil","bienvenida","notif"].indexOf(k)>=0)return loc;
+  if(k==="refl"){var r=JSON.parse(JSON.stringify(loc));Object.keys(imp||{}).forEach(function(m){r[m]=r[m]||{};Object.keys(imp[m]||{}).forEach(function(c){var a=(r[m][c]||"").trim(),b=(imp[m][c]||"").trim();if(!a)r[m][c]=imp[m][c];else if(b&&a.indexOf(b)<0){r[m][c]=b.indexOf(a)>=0?imp[m][c]:r[m][c]+"\n\n"+imp[m][c]}})});return r}
+  if(k==="horario"){var h=JSON.parse(JSON.stringify(loc));Object.keys(imp).forEach(function(c){var u=(h[c]||[]).slice();(imp[c]||[]).forEach(function(x){if(u.indexOf(x)<0)u.push(x)});h[c]=u});return h}
+  if(k==="rub"){var rb=JSON.parse(JSON.stringify(loc));Object.keys(imp).forEach(function(c){if(rb[c]===undefined)rb[c]=imp[c]});return rb}
+  if(k==="pomo"){return(esObj(loc)&&esObj(imp)&&loc.dia===imp.dia)?{dia:loc.dia,n:Math.max(loc.n||0,imp.n||0)}:loc}
+  if(typeof loc==="number"&&typeof imp==="number")return Math.max(loc,imp);
+  if(typeof loc==="boolean"&&typeof imp==="boolean")return loc||imp;
+  if(Array.isArray(loc)&&Array.isArray(imp)){var n=Math.max(loc.length,imp.length),ar=[];for(var i=0;i<n;i++)ar.push(combinar(k,loc[i],imp[i]));return ar}
+  if(esObj(loc)&&esObj(imp)){var o=JSON.parse(JSON.stringify(loc));Object.keys(imp).forEach(function(c){o[c]=combinar(k,loc[c],imp[c])});return o}
+  return loc;
+}
+$("#import-si").addEventListener("click",function(){
+  if(!importPend)return;
+  var modo=$('input[name="import-modo"]:checked').value,copia={};
+  try{
+    clavesPropias().forEach(function(k){if(NO_IMPORTAR.indexOf(k)<0)copia[PREF+k]=localStorage.getItem(PREF+k)});
+    sessionStorage.setItem(PREF+"respaldoImport",JSON.stringify(copia));
+    if(modo==="reemplazar")Object.keys(copia).forEach(function(k){localStorage.removeItem(k)});
+    importPend.claves.forEach(function(k){var v=importPend.datos[k];if(modo==="combinar")v=combinar(k,leer(k,undefined),v);guardar(k,v)});
+    sessionStorage.setItem(PREF+"importModo",modo);
+  }catch(e){avisar("No se pudo cargar el avance en este navegador.");return}
+  location.reload();
+});
+try{var respI=sessionStorage.getItem(PREF+"respaldoImport");if(respI){var modoI=sessionStorage.getItem(PREF+"importModo");sessionStorage.removeItem(PREF+"respaldoImport");sessionStorage.removeItem(PREF+"importModo");
+  setTimeout(function(){avisar(modoI==="reemplazar"?"Cargaste el avance del archivo":"Combinaste el avance del archivo","Deshacer",function(){try{var c=JSON.parse(respI);clavesPropias().forEach(function(k){if(NO_IMPORTAR.indexOf(k)<0)localStorage.removeItem(PREF+k)});Object.keys(c).forEach(function(k){localStorage.setItem(k,c[k])})}catch(e){}location.reload()})},400)}}catch(e){}
+
 /* ================= GLOSARIO ================= */
 var GLOS={
   autorregulacion:["Autorregulación","Proceso en el que uno mismo planifica, vigila y ajusta su forma de aprender para alcanzar sus metas (Zimmerman, 2002)."],
@@ -1718,6 +2144,8 @@ var GLOS={
   macrorreglas:["Macrorreglas","Operaciones para reducir un texto a sus ideas globales: suprimir, generalizar y construir (van Dijk, 1983)."],
   cornell:["Sistema Cornell","Hoja de apuntes con preguntas a la izquierda, notas a la derecha y un resumen abajo (Pauk y Owens, 2014)."]
 };
+/* glosario completo en la ayuda, en orden alfabético */
+$("#glos-lista").innerHTML=Object.keys(GLOS).map(function(k){return GLOS[k]}).sort(function(a,b){return a[0].localeCompare(b[0],"es",{sensitivity:"base"})}).map(function(g){return"<dt>"+esc(g[0])+"</dt><dd>"+esc(g[1])+"</dd>"}).join("");
 var pop=$("#pop"),termActivo=null;
 function cerrarPop(){if(pop.hidden)return;pop.hidden=true;if(termActivo){termActivo.setAttribute("aria-expanded","false");termActivo=null}}
 $$(".term[data-term]").forEach(function(b){
@@ -1841,8 +2269,22 @@ function pintarMiniReloj(){
 }
 function sonar(){try{var C=window.AudioContext||window.webkitAudioContext,a=new C(),o=a.createOscillator(),g=a.createGain();o.frequency.value=660;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+1.2);o.start();o.stop(a.currentTime+1.2)}catch(e){}}
 function parar(){pomo.corriendo=false;clearInterval(pomo.id)}
+/* aviso opcional del navegador: el permiso se pide solo cuando la persona activa la opción */
+var hayNotif="Notification" in window;
+function notificar(txt){try{if(hayNotif&&leer("notif",false)&&Notification.permission==="granted")new Notification("Guía de autorregulación",{body:txt,tag:"guia-bloque"})}catch(e){}}
+if(hayNotif){
+  $("#notif-fila").hidden=false;
+  var chkN=$("#notif");chkN.checked=leer("notif",false)&&Notification.permission==="granted";
+  chkN.addEventListener("change",function(){
+    if(!chkN.checked){guardar("notif",false);return}
+    var resuelto=false;
+    function listo(p){if(resuelto)return;resuelto=true;if(p==="granted"){guardar("notif",true);avisar("Te avisaremos al terminar cada bloque")}else{chkN.checked=false;guardar("notif",false);avisar(p==="denied"?"El navegador tiene bloqueadas las notificaciones de esta página.":"No se activaron las notificaciones.")}}
+    try{if(Notification.permission==="granted")listo("granted");else{var pr=Notification.requestPermission(listo);if(pr&&pr.then)pr.then(listo)}}catch(e){listo("denied")}
+  });
+}
 function terminarFase(){
   sonar();
+  notificar(pomo.fase==="estudio"?"Bloque terminado. Empieza la pausa y anótalo en la bitácora.":"Pausa terminada. Puedes iniciar otro bloque.");
   if(pomo.fase==="estudio"){
     regPomo.n++;guardar("pomo",regPomo);$("#pomo-n").textContent=regPomo.n;marcar("bloque");
     $("#pomo-quien").hidden=false;pomo.fase="pausa";pomo.resta=pomo.pausa*60;
@@ -1909,6 +2351,19 @@ $$('input[name="pred"]').forEach(function(r){
   });
 });
 
+/* ================= SIMULADOR DE LÍNEA BASE (ilustración) ================= */
+var simR=$("#sim-rango"),simT;
+function pintarSim(){
+  var p=+simR.value,d=Math.abs(75.42-p).toFixed(2).replace(".",","),fr;
+  $("#sim-val").textContent=p+" %";$("#sim-n1").textContent=p+" %";$("#sim-b1").style.width=p+"%";
+  simR.setAttribute("aria-valuetext",p+" % de estudiantes sin riesgo");
+  if(p<75)fr="Si el "+p+" % no estuviera en riesgo, decir siempre «sin riesgo» acertaría el "+p+" %. El modelo del artículo le saca "+d+" puntos de ventaja.";
+  else if(p<=76)fr="Si el "+p+" % no estuviera en riesgo, decir siempre «sin riesgo» acertaría casi lo mismo que el modelo: el 75,42 % no mostraría ventaja.";
+  else fr="Si el "+p+" % no estuviera en riesgo, decir siempre «sin riesgo» acertaría el "+p+" %, más que el 75,42 % del modelo. Con esa proporción la exactitud sola no bastaría: habría que mirar el AUC o cuántos estudiantes en riesgo detecta.";
+  clearTimeout(simT);simT=setTimeout(function(){$("#sim-frase").textContent=fr},250);
+}
+simR.addEventListener("input",pintarSim);pintarSim();
+
 /* ================= CORNELL ================= */
 var cornell=$("#cornell"),autoc={};
 $$(".c-n",cornell).forEach(function(n,i){
@@ -1939,7 +2394,7 @@ var QUICES={
     p:"Idea del artículo: los autores advierten que sus resultados dependen de la institución estudiada y no se pueden generalizar a todas las universidades.",
     o:["Los resultados no son generalizables a todas las instituciones, según los autores.","Según Ayala Franco et al. (2021), lo que encontraron en su universidad no necesariamente se repite en otra, así que cada institución tendría que probar el modelo con sus propios datos.","Los modelos de minería de datos nunca funcionan en otras universidades (Ayala Franco et al., 2021)."],
     c:1,e:["Cambia el orden, pero conserva casi las mismas palabras y no tiene cita con año.","Otra estructura, palabras propias, mismo sentido y cita.","Exagera: «nunca funcionan» dice mucho más que el original. Una paráfrasis no puede cambiar el sentido."]}]},
-  articulo:{act:"quiz",meta:4,guardar:true,preguntas:[
+  articulo:{act:"quiz",meta:4,guardar:true,porMiembro:true,barajar:true,preguntas:[
     {p:"¿Qué buscaban los autores?",o:["Explicar por qué los estudiantes abandonan la universidad.","Construir modelos que detecten a tiempo el riesgo académico en primer semestre.","Comparar el rendimiento de estudiantes de computación y de otras ingenierías."],c:1,e:"El objetivo era generar modelos predictivos de riesgo académico con minería de datos educativa."},
     {p:"¿Por qué el modelo permite intervenir temprano?",o:["Porque usa las notas del primer parcial.","Porque se actualiza cada día con la asistencia.","Porque trabaja con datos que existen antes de iniciar el semestre."],c:2,e:"Usa datos de admisión y sociodemográficos, disponibles antes de que empiecen las clases."},
     {p:"¿Qué variables resultaron más predictivas?",o:["Los resultados del examen de admisión.","El estado civil y el municipio de origen.","Las horas de estudio que reportaban los estudiantes."],c:0,e:"Las pruebas del EXANI-II y su resultado global fueron las de mayor peso."},
@@ -1947,13 +2402,23 @@ var QUICES={
     {p:"¿Qué limitación reconocen los autores?",o:["Que el modelo solo sirve para estudiantes de posgrado.","Que los resultados dependen del contexto y hacen falta más datos.","Que no pudieron anonimizar los datos."],c:1,e:"Los resultados son propios de su institución y necesitan más datos para mejorar la exactitud."}
   ]}
 };
+function barajar(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
 function armarQuiz(cont){
-  var cfg=QUICES[cont.dataset.quiz],n=cfg.preguntas.length,i=0,res=[];
+  var cfg=QUICES[cont.dataset.quiz],n=cfg.preguntas.length,i=0,res=[],quien=null;
+  function miembro(k){return MIEMBROS.filter(function(x){return x.k===k})[0]}
+  /* el autoquiz del artículo pregunta primero quién responde, para guardar el mejor puntaje de cada uno */
+  function elegir(){
+    var pm=leer("quizM",{}),idq="quien-"+cont.dataset.quiz;
+    cont.innerHTML='<p class="q-enun" tabindex="-1" id="'+idq+'">¿Quién responde?</p><p class="pequeno suave" style="margin:0">Se guarda el mejor puntaje de cada integrante para el objetivo 2.</p><div class="quien-quiz" role="group" aria-labelledby="'+idq+'">'+MIEMBROS.map(function(m){
+      return'<button class="btn-op" type="button" data-m="'+m.k+'"><span class="avatar" style="--m:'+m.c+'" aria-hidden="true">'+m.i+"</span>"+m.n+(typeof pm[m.k]==="number"?" <small>(mejor: "+pm[m.k]+" de "+n+")</small>":"")+"</button>";
+    }).join("")+"</div>";
+    $$(".quien-quiz button",cont).forEach(function(b){b.addEventListener("click",function(){quien=b.dataset.m;i=0;res=[];pintar();var en=$(".q-enun",cont);if(en)en.focus()})});
+  }
   function pintar(){
     if(i>=n){final();return}
-    var q=cfg.preguntas[i];
-    cont.innerHTML=(n>1?'<p class="pequeno suave" style="margin:0">Pregunta '+(i+1)+" de "+n+'</p><div class="q-prog" aria-hidden="true">'+cfg.preguntas.map(function(_,k){return'<i class="'+(k<i?(res[k]?"bien":"mal"):k===i?"actual":"")+'"></i>'}).join("")+"</div>":"")+
-      '<p class="q-enun" tabindex="-1">'+esc(q.p)+'</p><div class="q-alts">'+q.o.map(function(o,k){return'<button class="btn-op" type="button" data-k="'+k+'"><span class="letra" aria-hidden="true">'+"ABC"[k]+"</span><span>"+esc(o)+"</span></button>"}).join("")+'</div><div class="respuesta" aria-live="polite" hidden></div>';
+    var q=cfg.preguntas[i],orden=q.o.map(function(_,k){return k});if(cfg.barajar)orden=barajar(orden);
+    cont.innerHTML=(n>1?'<p class="pequeno suave" style="margin:0">Pregunta '+(i+1)+" de "+n+(quien?". Responde "+esc(miembro(quien).n)+".":"")+'</p><div class="q-prog" aria-hidden="true">'+cfg.preguntas.map(function(_,k){return'<i class="'+(k<i?(res[k]?"bien":"mal"):k===i?"actual":"")+'"></i>'}).join("")+"</div>":"")+
+      '<p class="q-enun" tabindex="-1">'+esc(q.p)+'</p><div class="q-alts">'+orden.map(function(k,pos){return'<button class="btn-op" type="button" data-k="'+k+'"><span class="letra" aria-hidden="true">'+"ABCDE"[pos]+"</span><span>"+esc(q.o[k])+"</span></button>"}).join("")+'</div><div class="respuesta" aria-live="polite" hidden></div>';
     $$(".q-alts button",cont).forEach(function(b){b.addEventListener("click",function(){responder(+b.dataset.k)})});
   }
   function responder(k){
@@ -1964,13 +2429,18 @@ function armarQuiz(cont){
     if(n>1){var sb=$("button",fb);sb.addEventListener("click",function(){i++;pintar();var en=$(".q-enun",cont);if(en)en.focus()});sb.focus()}else marcar(cfg.act);
   }
   function final(){
-    var p=res.filter(Boolean).length,ok=p>=cfg.meta;
-    cont.innerHTML='<div class="q-final"><p class="nota-q">'+p+" de "+n+'</p><p>'+(ok?"Cumples la meta del objetivo 2.":"Aún no llegas a "+cfg.meta+" de "+n+": vuelve a los apuntes Cornell y repite.")+'</p><ol class="pequeno">'+cfg.preguntas.map(function(q,k){return"<li>"+(res[k]?"Correcta":"Incorrecta")+": "+esc(q.p)+"</li>"}).join("")+'</ol><div class="fila"><button class="btn" type="button">Repetir el autoquiz</button><a class="btn sut" href="#/f2-apuntes">Volver a los apuntes</a></div></div>';
-    $(".q-final button",cont).addEventListener("click",function(){i=0;res=[];pintar();$(".q-enun",cont).focus()});
+    var p=res.filter(Boolean).length,ok=p>=cfg.meta,nom=quien?miembro(quien).n:"";
+    cont.innerHTML='<div class="q-final"><p class="nota-q">'+(nom?esc(nom)+": ":"")+p+" de "+n+'</p><p>'+(ok?"Cumples la meta del objetivo 2.":"Aún no llegas a "+cfg.meta+" de "+n+": vuelve a los apuntes Cornell y repite.")+'</p><ol class="pequeno">'+cfg.preguntas.map(function(q,k){return"<li>"+(res[k]?"Correcta":"Incorrecta")+": "+esc(q.p)+"</li>"}).join("")+'</ol><div class="fila"><button class="btn" type="button" data-q="repetir">Repetir el autoquiz'+(nom?" ("+esc(nom)+")":"")+'</button>'+(cfg.porMiembro?'<button class="btn sut" type="button" data-q="cambiar">Cambiar de integrante</button>':"")+'<a class="btn sut" href="#/f2-apuntes">Volver a los apuntes</a></div></div>';
+    $('.q-final [data-q="repetir"]',cont).addEventListener("click",function(){i=0;res=[];pintar();$(".q-enun",cont).focus()});
+    var bc=$('.q-final [data-q="cambiar"]',cont);if(bc)bc.addEventListener("click",function(){quien=null;elegir();$(".q-enun",cont).focus()});
     marcar(cfg.act);
-    if(cfg.guardar){if(p>leer("quiz",0))guardar("quiz",p);pintarO2()}
+    if(cfg.guardar){
+      if(p>leer("quiz",0))guardar("quiz",p);
+      if(cfg.porMiembro&&quien){var pm=leer("quizM",{});if(!(pm[quien]>=p)){pm[quien]=p;guardar("quizM",pm)}}
+      pintarO2();
+    }
   }
-  pintar();
+  if(cfg.porMiembro)elegir();else pintar();
 }
 $$("[data-quiz]").forEach(armarQuiz);
 
@@ -2033,12 +2503,19 @@ $("#o1-filas").addEventListener("click",function(e){
 });
 teclasSemanas("o1",pintarO1);
 function pintarO2(){
+  /* el ítem del autoquiz del artículo 1 se marca solo cuando los tres llegan a 4 de 5 */
+  var pm=leer("quizM",{}),losTres=MIEMBROS.every(function(m){return pm[m.k]>=4});
+  if(losTres&&!o2.a1[4]){o2.a1[4]=true;guardar("o2",o2)}
   $("#o2-art").innerHTML=["a1","a2"].map(function(a,ai){
     var n=o2[a].filter(Boolean).length;
     return'<div><h4>Artículo '+(ai+1)+'</h4><p class="pequeno suave" style="margin:0">'+(ai?"Hasta el 3 de enero":"Hasta el 20 de diciembre")+'</p><ul class="checks">'+O2_ITEMS.map(function(it,k){return'<li><label><input type="checkbox" data-a="'+a+'" data-k="'+k+'" '+(o2[a][k]?"checked":"")+"><span>"+it+"</span></label></li>"}).join("")+"</ul>"+luzHTML(n/5,ai?3:1,n>0)+"</div>";
   }).join("");
-  var mejor=leer("quiz",0);
-  $("#o2-quiz").textContent=mejor?"Mejor puntaje del autoquiz en este navegador: "+mejor+" de 5"+(mejor>=4?", cumple la meta.":"."):"Todavía no hay puntaje del autoquiz en este navegador.";
+  var mejor=leer("quiz",0),hayM=MIEMBROS.some(function(m){return typeof pm[m.k]==="number"});
+  $("#o2-quiz").innerHTML="Mejor puntaje del autoquiz del artículo 1 por integrante"+(losTres?", los tres cumplen la meta:":" (la meta es 4 de 5 para los tres):")+'<span class="o2-quien">'+MIEMBROS.map(function(m){
+    var v=pm[m.k];
+    if(typeof v!=="number")return'<span class="luz">'+ico("i-reloj")+esc(m.n)+": sin intentos</span>";
+    return v>=4?'<span class="luz verde">'+ico("i-bien")+esc(m.n)+": "+v+" de 5, cumple</span>":'<span class="luz amarillo">'+ico("i-alerta")+esc(m.n)+": "+v+" de 5, aún no</span>";
+  }).join("")+"</span>"+(mejor&&!hayM?'<span style="display:block;margin-top:.6rem">Antes de esta versión se guardó un mejor puntaje de '+mejor+" de 5 sin decir de quién era.</span>":"");
 }
 $("#o2-art").addEventListener("change",function(e){var x=e.target;if(!x.dataset.a)return;o2[x.dataset.a][+x.dataset.k]=x.checked;guardar("o2",o2);var a=x.dataset.a,k=x.dataset.k;pintarO2();var nx=$('#o2-art input[data-a="'+a+'"][data-k="'+k+'"]');if(nx)nx.focus()});
 function pintarO3(){
@@ -2089,7 +2566,8 @@ $("#descargar").addEventListener("click",function(){
   var L=["BITÁCORA DE LA GUÍA DE AUTORREGULACIÓN","Generada el "+new Date().toLocaleString("es-CO"),"","OBJETIVO 1: BLOQUES DE ESTUDIO"];
   o1.forEach(function(w,i){L.push(SEMANAS[i].t+" ("+SEMANAS[i].f+"): Yulisa "+w.y+", Jhon "+w.j+", Sebastian "+w.s+". Equipo "+(w.y+w.j+w.s)+" de 12.")});
   L.push("","OBJETIVO 2: LECTURAS");["a1","a2"].forEach(function(a,ai){L.push("Artículo "+(ai+1)+": "+O2_ITEMS.map(function(it,k){return(o2[a][k]?"[x] ":"[ ] ")+it}).join("; "))});
-  L.push("Mejor autoquiz: "+leer("quiz",0)+" de 5","","OBJETIVO 3: APORTES TÉCNICOS");
+  var pmB=leer("quizM",{});
+  L.push("Mejor autoquiz: "+leer("quiz",0)+" de 5","Autoquiz por integrante: "+MIEMBROS.map(function(m){return m.n+" "+(typeof pmB[m.k]==="number"?pmB[m.k]+" de 5":"sin intentos")}).join(", "),"","OBJETIVO 3: APORTES TÉCNICOS");
   o3.forEach(function(w,i){L.push(SEMANAS[i].t+": "+MIEMBROS.map(function(m){return m.n+(w[m.k]?" sí":" no")}).join(", "))});
   L.push("","REFLEXIÓN INDIVIDUAL");
   MIEMBROS.forEach(function(m){var r=refl[m.k]||{};L.push(m.n,"  Me sirvió: "+(r.sirvio||""),"  Me costó: "+(r.costo||""),"  Voy a cambiar: "+(r.cambio||""),"")});
@@ -2111,6 +2589,60 @@ $$("#integ tbody th button").forEach(function(b){
 /* etiquetas de la tabla de validación para celular */
 var hv=$$(".val thead th").map(function(h){return h.textContent});
 $$(".val tbody tr").forEach(function(tr){$$("td",tr).forEach(function(td,k){td.setAttribute("data-l",hv[k])})});
+
+/* ================= NARRACIÓN (opcional) ================= */
+/* Lee título, pregunta guía, texto principal y resumen; nunca botones. Se oculta si el navegador no tiene síntesis de voz. */
+var hayVoz=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+var voz={estado:"parado",token:0,pantalla:null};
+function elegirVoz(){var vs=[];try{vs=speechSynthesis.getVoices()||[]}catch(e){}return vs.filter(function(v){return/^es[-_]CO/i.test(v.lang)})[0]||vs.filter(function(v){return/^es([-_]|$)/i.test(v.lang)})[0]||null}
+function limpiarTxt(el){var t=(el.textContent||"").replace(/\s+/g," ").trim();return t&&!/[.?!:;…]$/.test(t)?t+".":t}
+function textoNarrar(p){
+  var partes=[],t=$("h2 .marcador, h1 .marcador",p);if(t)partes.push(limpiarTxt(t));
+  $$(".pregunta-p, .pregunta-o p",p).forEach(function(e){partes.push(limpiarTxt(e))});
+  $$(".bajada, .texto, .ref-texto p, .respuesta-o p",p).forEach(function(e){
+    if(/^(UL|OL)$/.test(e.tagName))$$("li",e).forEach(function(li){partes.push(limpiarTxt(li))});else partes.push(limpiarTxt(e));
+  });
+  $$(".resumen-p p",p).forEach(function(e){partes.push("Resumen. "+limpiarTxt(e))});
+  return partes.filter(Boolean);
+}
+function pintarVoz(){
+  $$(".narrar").forEach(function(n){
+    var mia=n.closest(".pantalla")===voz.pantalla,e=mia?voz.estado:"parado",b=$('[data-voz="play"]',n),s=$('[data-voz="stop"]',n);
+    b.innerHTML=ico(e==="hablando"?"i-pausa":e==="pausado"?"i-play":"i-voz")+"<span>"+(e==="hablando"?"Pausar la narración":e==="pausado"?"Reanudar la narración":"Escuchar esta pantalla")+"</span>";
+    if(e==="parado"&&document.activeElement===s)b.focus();
+    s.hidden=e==="parado";
+  });
+}
+function detenerVoz(){if(!hayVoz)return;voz.token++;if(voz.estado!=="parado"){try{speechSynthesis.cancel()}catch(e){}}voz.estado="parado";voz.pantalla=null;pintarVoz()}
+function hablar(p){
+  detenerVoz();
+  var partes=textoNarrar(p),tk=++voz.token,k=0,v=elegirVoz();
+  voz.pantalla=p;voz.estado="hablando";pintarVoz();
+  function fin(){if(tk!==voz.token)return;voz.estado="parado";voz.pantalla=null;pintarVoz()}
+  function sig(){
+    if(tk!==voz.token)return;if(k>=partes.length){fin();return}
+    var u=new SpeechSynthesisUtterance(partes[k++]);u.lang=v?v.lang:"es-CO";if(v)u.voice=v;
+    u.onend=sig;u.onerror=function(e){if(e&&(e.error==="interrupted"||e.error==="canceled"))return;fin()};
+    try{speechSynthesis.speak(u)}catch(e){fin()}
+  }
+  sig();
+}
+if(hayVoz){
+  try{speechSynthesis.getVoices();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",function(){})}catch(e){}
+  pantallas.forEach(function(p){
+    var n=document.createElement("div");n.className="narrar";n.setAttribute("role","group");n.setAttribute("aria-label","Narración de la pantalla");
+    n.innerHTML='<button class="btn sut" type="button" data-voz="play"></button><button class="btn sut" type="button" data-voz="stop" hidden>'+ico("i-parar")+"<span>Detener</span></button>";
+    var cab=$(".cab",p);if(cab)cab.appendChild(n);else{var h1=$("h1",p);if(h1)h1.parentNode.insertBefore(n,h1.nextSibling)}
+    $('[data-voz="play"]',n).addEventListener("click",function(){
+      if(voz.pantalla===p&&voz.estado==="hablando"){try{speechSynthesis.pause()}catch(e){}voz.estado="pausado";pintarVoz()}
+      else if(voz.pantalla===p&&voz.estado==="pausado"){try{speechSynthesis.resume()}catch(e){}voz.estado="hablando";pintarVoz()}
+      else hablar(p);
+    });
+    $('[data-voz="stop"]',n).addEventListener("click",function(){detenerVoz();$('[data-voz="play"]',n).focus()});
+  });
+  pintarVoz();
+  window.addEventListener("pagehide",function(){try{speechSynthesis.cancel()}catch(e){}});
+}
 
 /* ================= ARRANQUE ================= */
 pintarActs();
