@@ -1,4 +1,4 @@
-# Guía interactiva de autorregulación académica
+﻿# Guía interactiva de autorregulación académica
 
 Guía del equipo de Yulisa Muñoz Campo, Jhon Freeider Ordoñez Troyano y Jhoan Sebastian Ordoñez Campo para el curso Técnicas de Aprendizaje Autónomo (Ingeniería en Inteligencia Artificial y Ciencia de Datos, Universidad del Cauca).
 
@@ -37,7 +37,7 @@ Para juntar el avance en la reunión del domingo:
 ## Archivos
 
 - `index.html`: la guía.
-- `logo.svg`: logo de la guía en vector. `logo.png` (512 px) es la imagen que sale al compartir el enlace y `apple-touch-icon.png` (180 px) el ícono en celulares.
+- `logo.svg`: logo de la guía en vector (hoja con margen naranja y cuatro franjas de las fases). `logo.png` (512 px) es la imagen que sale al compartir el enlace y `apple-touch-icon.png` (180 px) el ícono en celulares.
 - `avatares/`: fotos del equipo que salen en los círculos de cada integrante (192 × 192 px). Las fotos en tamaño original están en `avatares/originales/`.
 - `index-antes.html`: copia de la versión anterior a las mejoras del 6 de diciembre de 2026. Se puede borrar cuando el equipo revise la nueva.
 - `index-antes-ia.html`: copia de antes de rehacer la pantalla «Uso crítico y responsable de la inteligencia artificial». También se puede borrar.
