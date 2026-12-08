@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Guía de autorregulación">
+  <rect width="100" height="100" rx="19" fill="#16233b"/>
+  <circle cx="12.6" cy="25.6" r="4.2" fill="#eef1ea"/>
+  <path d="M24.7 11V89" stroke="#eb6834" stroke-width="3.3" stroke-linecap="round"/>
+  <rect x="33.3" y="21.4" width="53.7" height="8.4" rx="4.2" fill="#F4AE8C"/>
+  <rect x="33.3" y="37.6" width="42.1" height="8.4" rx="4.2" fill="#9ED5C4"/>
+  <rect x="33.3" y="53.8" width="48.9" height="8.4" rx="4.2" fill="#A9C8F0"/>
+  <rect x="33.3" y="70" width="35.8" height="8.4" rx="4.2" fill="#EFA9A4"/>
+</svg>
