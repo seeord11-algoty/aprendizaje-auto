@@ -341,10 +341,13 @@ label.campo textarea{margin-top:.35rem;font-weight:400}
 .celda[aria-pressed="true"]{border-color:var(--m)}
 .celda .ini{--mt:#fff;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--m);color:var(--mt);font-size:.72rem;font-weight:800;display:grid;place-items:center}
 .avatar[style*="--yulisa"],.celda .ini[style*="--yulisa"]{--mt:#16233b}
-.avatar[style*="--yulisa"],.avatar[style*="--jhon"],.avatar[style*="--sebas"]{color:transparent;background:var(--m) center/cover no-repeat;box-shadow:0 0 0 2px var(--m);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.avatar[style*="--yulisa"]{background-image:url(avatares/yulisa.jpg)}
-.avatar[style*="--jhon"]{background-image:url(avatares/jhon.jpg)}
-.avatar[style*="--sebas"]{background-image:url(avatares/sebastian.jpg)}
+.avatar[style*="--yulisa"],.avatar[style*="--jhon"],.avatar[style*="--sebas"],.celda .ini{color:transparent;background:var(--m) center/cover no-repeat;box-shadow:0 0 0 2px var(--m);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.avatar[style*="--yulisa"],.celda .ini[style*="--yulisa"]{background-image:url(avatares/yulisa.jpg)}
+.avatar[style*="--jhon"],.celda .ini[style*="--jhon"]{background-image:url(avatares/jhon.jpg)}
+.avatar[style*="--sebas"],.celda .ini[style*="--sebas"]{background-image:url(avatares/sebastian.jpg)}
+.celda .ini{width:2rem;height:2rem;flex:none}
+.celda:has(.ini){gap:.4rem}
+@media (max-width:600px){.celda:has(.ini){flex-wrap:nowrap;gap:0}.celda .ini{width:1.45rem;height:1.45rem}.celda .ini+.ini{margin-left:-.35rem}}
 .celda.fija{background:var(--btn-bg);color:var(--btn-tx);border-color:var(--btn-bg);font-size:.78rem;font-weight:700;line-height:1.15;text-align:center;cursor:default}
 .conteo{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
 .conteo span{display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;font-weight:700;padding:.3rem .75rem;border-radius:99px}
