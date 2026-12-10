@@ -359,7 +359,7 @@ label.campo textarea{margin-top:.35rem;font-weight:400}
 .conteo .ok{background:var(--ok-s);color:var(--ok)}
 .conteo .no{background:var(--mal-s);color:var(--mal)}
 
-.linea-tiempo{list-style:none;padding:0;margin:1rem 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+.linea-tiempo{list-style:none;padding:0;margin:1rem 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;counter-reset:s}
 .linea-tiempo>li{counter-increment:s;padding:0 1rem 0 0;margin:0;position:relative;display:flex;flex-direction:column}
 .linea-tiempo>li::before{content:counter(s);display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--c);color:var(--sobre);font-weight:800;position:relative;z-index:1}
 .linea-tiempo>li::after{content:"";position:absolute;left:2.2rem;right:0;top:1.05rem;height:3px;background:var(--linea)}
@@ -453,7 +453,7 @@ label.campo textarea{margin-top:.35rem;font-weight:400}
 .q-final .nota-q{font-size:2.6rem;font-weight:900;font-stretch:75%;line-height:1}
 
 /* seguimiento */
-.semanas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;margin-bottom:1rem}
+.semanas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;margin-bottom:1rem}
 .semana-b{min-height:3.4rem;border:2px solid var(--linea);border-radius:10px;background:var(--hoja);padding:.35rem .5rem;text-align:left;display:flex;flex-direction:column;justify-content:center;line-height:1.2}
 .semana-b b{font-size:.92rem;display:flex;align-items:center;gap:.35rem}
 .semana-b small{font-size:.78rem;color:var(--grafito)}
@@ -894,8 +894,8 @@ dialog::backdrop{background:rgba(10,14,32,.55)}
     <div class="m-bloque" data-c="amarillo">
       <h3><span class="muestra" aria-hidden="true"></span>Tres objetivos SMART</h3>
       <ul class="m-lista">
-        <li><a class="m-tile" href="#/f1-objetivos"><span class="m-num" aria-hidden="true">1</span><span><b>Objetivo 1: tiempo</b><small>4 bloques de 45 minutos por semana cada uno, del 7 de diciembre al 3 de enero.</small></span></a></li>
-        <li><a class="m-tile" href="#/f1-objetivos"><span class="m-num" aria-hidden="true">2</span><span><b>Objetivo 2: lectura técnica</b><small>Dos artículos con la ruta completa y al menos 4 de 5 en el autoquiz, hasta el 3 de enero.</small></span></a></li>
+        <li><a class="m-tile" href="#/f1-objetivos"><span class="m-num" aria-hidden="true">1</span><span><b>Objetivo 1: tiempo</b><small>4 bloques de 45 minutos por semana cada uno, del 7 al 20 de diciembre.</small></span></a></li>
+        <li><a class="m-tile" href="#/f1-objetivos"><span class="m-num" aria-hidden="true">2</span><span><b>Objetivo 2: lectura técnica</b><small>Un artículo con la ruta completa y al menos 4 de 5 en el autoquiz, hasta el 20 de diciembre.</small></span></a></li>
         <li><a class="m-tile" href="#/f1-objetivos"><span class="m-num" aria-hidden="true">3</span><span><b>Objetivo 3: carga compartida</b><small>Un aporte técnico por semana cada uno, explicado el domingo.</small></span></a></li>
       </ul>
     </div>
@@ -1007,35 +1007,35 @@ dialog::backdrop{background:rgba(10,14,32,.55)}
   <p class="texto">Hoy se suele leer <button class="term" type="button" data-term="smart">SMART</button> como específico, medible, alcanzable, relevante y temporal. En la propuesta original de Doran (1981), la A era <i lang="en">assignable</i> (que tenga responsable) y la R, <i lang="en">realistic</i>. Usamos la versión actual y además le pusimos responsable a cada objetivo.</p>
   <div class="rejilla r3">
     <article class="objetivo" aria-labelledby="o1-t">
-      <p class="enun" id="o1-t"><small>Objetivo 1: tiempo</small>Cumplir 4 bloques de estudio de 45 minutos por semana cada integrante (12 entre los tres), registrados en la bitácora, del 7 de diciembre de 2026 al 3 de enero de 2027.</p>
+      <p class="enun" id="o1-t"><small>Objetivo 1: tiempo</small>Cumplir 4 bloques de estudio de 45 minutos por semana cada integrante (12 entre los tres), registrados en la bitácora, del 7 al 20 de diciembre de 2026.</p>
       <ul class="smart">
         <li><abbr title="Específico">S</abbr><span>Bloques sin interrupciones para las materias y el proyecto integrador.</span></li>
-        <li><abbr title="Medible">M</abbr><span>4 por persona cada semana, 48 al final, contados en el <a href="#/f2-seguimiento">seguimiento</a>.</span></li>
+        <li><abbr title="Medible">M</abbr><span>4 por persona cada semana, 24 al final, contados en el <a href="#/f2-seguimiento">seguimiento</a>.</span></li>
         <li><abbr title="Alcanzable">A</abbr><span>3 horas semanales por persona, ubicadas en el <a href="#/f1-horario">horario</a>.</span></li>
         <li><abbr title="Relevante">R</abbr><span>Ataca el poco tiempo de los tres y la procrastinación de Jhon.</span></li>
-        <li><abbr title="Temporal">T</abbr><span>Cuatro semanas, con revisión cada domingo.</span></li>
+        <li><abbr title="Temporal">T</abbr><span>Dos semanas, con revisión los domingos 13 y 20; el cierre es el miércoles 23 de diciembre.</span></li>
       </ul>
       <p class="resp"><b>Responsable:</b> cada uno de sus bloques; Jhon lleva el conteo del equipo.</p>
     </article>
     <article class="objetivo" aria-labelledby="o2-t">
-      <p class="enun" id="o2-t"><small>Objetivo 2: lectura técnica</small>Procesar con la ruta completa (lectura crítica, apuntes, paráfrasis y resumen) dos artículos sobre análisis de datos de estudiantes, y que cada integrante acierte al menos 4 de 5 preguntas del autoquiz de cada uno, a más tardar el 3 de enero de 2027.</p>
+      <p class="enun" id="o2-t"><small>Objetivo 2: lectura técnica</small>Procesar con la ruta completa (lectura crítica, apuntes, paráfrasis y resumen) un artículo sobre análisis de datos de estudiantes, y que cada integrante acierte al menos 4 de 5 preguntas de su autoquiz, a más tardar el 20 de diciembre de 2026.</p>
       <ul class="smart">
-        <li><abbr title="Específico">S</abbr><span>Dos artículos para el proyecto; el primero es <a href="#/f2-texto">Ayala Franco et al. (2021)</a>.</span></li>
-        <li><abbr title="Medible">M</abbr><span>Cuatro productos por artículo y mínimo 4 de 5 en el autoquiz.</span></li>
-        <li><abbr title="Alcanzable">A</abbr><span>Un artículo cada dos semanas, repartiendo secciones.</span></li>
+        <li><abbr title="Específico">S</abbr><span>Un artículo para el proyecto: <a href="#/f2-texto">Ayala Franco et al. (2021)</a>.</span></li>
+        <li><abbr title="Medible">M</abbr><span>Cuatro productos y mínimo 4 de 5 en el autoquiz.</span></li>
+        <li><abbr title="Alcanzable">A</abbr><span>Un artículo en dos semanas, repartiendo secciones.</span></li>
         <li><abbr title="Relevante">R</abbr><span>Ataca la distracción con la teoría y avanza el estado del arte del proyecto.</span></li>
-        <li><abbr title="Temporal">T</abbr><span>Artículo 1 hasta el 20 de diciembre; artículo 2 hasta el 3 de enero.</span></li>
+        <li><abbr title="Temporal">T</abbr><span>Hasta el domingo 20 de diciembre.</span></li>
       </ul>
       <p class="resp"><b>Responsable:</b> Yulisa coordina la lectura crítica; los tres leen.</p>
     </article>
     <article class="objetivo" aria-labelledby="o3-t">
-      <p class="enun" id="o3-t"><small>Objetivo 3: carga compartida</small>Que cada integrante haga un aporte técnico por semana al proyecto integrador (un cuaderno de Colab, un script o una consulta) y lo explique sin leer, en máximo cinco minutos, en la reunión del domingo, del 7 de diciembre al 3 de enero.</p>
+      <p class="enun" id="o3-t"><small>Objetivo 3: carga compartida</small>Que cada integrante haga un aporte técnico por semana al proyecto integrador (un cuaderno de Colab, un script o una consulta) y lo explique sin leer, en máximo cinco minutos, en la reunión del domingo, del 7 al 20 de diciembre.</p>
       <ul class="smart">
         <li><abbr title="Específico">S</abbr><span>Un aporte técnico propio y su explicación al equipo.</span></li>
-        <li><abbr title="Medible">M</abbr><span>4 aportes y 4 explicaciones por persona.</span></li>
+        <li><abbr title="Medible">M</abbr><span>2 aportes y 2 explicaciones por persona.</span></li>
         <li><abbr title="Alcanzable">A</abbr><span>Aportes pequeños; si alguien se traba, Sebastian lo acompaña sin hacerle la tarea.</span></li>
         <li><abbr title="Relevante">R</abbr><span>Reparte la parte técnica y le da a Jhon un espacio de confianza para preguntar y explicar.</span></li>
-        <li><abbr title="Temporal">T</abbr><span>Domingos 13, 20 y 27 de diciembre y 3 de enero.</span></li>
+        <li><abbr title="Temporal">T</abbr><span>Domingos 13 y 20 de diciembre.</span></li>
       </ul>
       <p class="resp"><b>Responsable:</b> cada uno de su aporte; Sebastian revisa que todos suban algo.</p>
     </article>
@@ -1152,12 +1152,11 @@ dialog::backdrop{background:rgba(10,14,32,.55)}
     <div class="conteo" id="h-conteo" aria-live="polite"></div>
     <div class="fila" style="margin-top:.9rem"><button class="btn sut" type="button" id="h-reset"><svg class="i" aria-hidden="true"><use href="#i-deshacer"/></svg>Volver a la propuesta inicial</button></div>
   </div>
-  <h3>Cronograma de cuatro semanas</h3>
+  <h3>Cronograma hasta el cierre del 23 de diciembre</h3>
   <ol class="linea-tiempo">
     <li data-c="amarillo" data-ini="2026-12-07" data-fin="2026-12-13"><p class="lt-sem">Semana 1</p><h4><time datetime="2026-12-07">7</time> al <time datetime="2026-12-13">13 dic. 2026</time></h4><ul><li>Artículo 1: lectura crítica y apuntes.</li><li>Primer aporte técnico de cada uno.</li></ul><p class="lt-dom"><time datetime="2026-12-13">Domingo 13 dic.</time> Bitácora y semáforo.</p></li>
-    <li data-c="verde" data-ini="2026-12-14" data-fin="2026-12-20"><p class="lt-sem">Semana 2</p><h4><time datetime="2026-12-14">14</time> al <time datetime="2026-12-20">20 dic. 2026</time></h4><ul><li>Artículo 1: paráfrasis, resumen y autoquiz.</li></ul><p class="lt-dom"><time datetime="2026-12-20">Domingo 20 dic.</time> Cierre del artículo 1 y revisión de metas.</p></li>
-    <li data-c="azul" data-ini="2026-12-21" data-fin="2026-12-27"><p class="lt-sem">Semana 3</p><h4><time datetime="2026-12-21">21</time> al <time datetime="2026-12-27">27 dic. 2026</time></h4><ul><li>Elegir y leer el artículo 2.</li><li>Semana de Navidad: si no salen los 4 bloques, el semáforo lo muestra y movemos carga.</li></ul><p class="lt-dom"><time datetime="2026-12-27">Domingo 27 dic.</time> Bitácora y semáforo.</p></li>
-    <li data-c="rosa" data-ini="2026-12-28" data-fin="2027-01-03"><p class="lt-sem">Semana 4</p><h4><time datetime="2026-12-28">28 dic.</time> al <time datetime="2027-01-03">3 ene. 2027</time></h4><ul><li>Artículo 2: paráfrasis, resumen y autoquiz.</li></ul><p class="lt-dom"><time datetime="2027-01-03">Domingo 3 ene.</time> <a href="#/f3-rubrica">Autoevaluación final</a>.</p></li>
+    <li data-c="verde" data-ini="2026-12-14" data-fin="2026-12-20"><p class="lt-sem">Semana 2</p><h4><time datetime="2026-12-14">14</time> al <time datetime="2026-12-20">20 dic. 2026</time></h4><ul><li>Artículo 1: paráfrasis, resumen y autoquiz.</li><li>Segundo aporte técnico de cada uno.</li></ul><p class="lt-dom"><time datetime="2026-12-20">Domingo 20 dic.</time> Cierre del artículo, bitácora, semáforo y revisión de metas.</p></li>
+    <li data-c="rosa" data-ini="2026-12-21" data-fin="2026-12-23"><p class="lt-sem">Cierre</p><h4><time datetime="2026-12-21">21</time> al <time datetime="2026-12-23">23 dic. 2026</time></h4><ul><li>Repasar los productos del artículo 1 y completar la bitácora.</li></ul><p class="lt-dom"><time datetime="2026-12-23">Miércoles 23 dic.</time> <a href="#/f3-rubrica">Autoevaluación final</a> y entrega.</p></li>
   </ol>
   <footer class="resumen-p"><b>Resumen</b><p>Cada uno tiene sus 4 bloques semanales en el horario y el domingo en la noche revisamos juntos.</p></footer>
 </section>
@@ -1523,7 +1522,7 @@ dialog::backdrop{background:rgba(10,14,32,.55)}
 <section class="pantalla" id="f3-ajustes" data-grupo="3" data-titulo="Ajustes" data-c="rosa" data-k="ajustes cambios próxima vuelta responsables" hidden>
   <header class="cab"><h2><span class="marcador">Ajustes para la siguiente vuelta</span></h2><p class="pregunta-p"><svg class="i" aria-hidden="true"><use href="#i-pregunta"/></svg>¿Qué cambiamos, quién lo hace y cuándo?</p></header>
   <ol class="ajustes">
-    <li><span>Glosario compartido de términos técnicos antes de cada lectura.</span><span class="quien-a">Yulisa, desde el artículo 2</span></li>
+    <li><span>Glosario compartido de términos técnicos antes de cada lectura.</span><span class="quien-a">Yulisa, desde la próxima lectura</span></li>
     <li><span>Revisión cruzada de paráfrasis y resúmenes antes de llevarlos al proyecto.</span><span class="quien-a">Los tres, cada domingo</span></li>
     <li><span>Bloques de 25 minutos para arrancar en días de poca energía; de 45 cuando la tarea lo pide.</span><span class="quien-a">Cada uno, desde ya</span></li>
     <li><span>Revisar las metas SMART a mitad de camino y ajustarlas según el semáforo.</span><span class="quien-a">Jhon, el 20 de diciembre</span></li>
@@ -1863,8 +1862,10 @@ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function ico(id){return '<svg class="i" aria-hidden="true"><use href="#'+id+'"/></svg>'}
 var MIEMBROS=[{k:"y",n:"Yulisa",c:"var(--yulisa)",i:"YM"},{k:"j",n:"Jhon",c:"var(--jhon)",i:"JO"},{k:"s",n:"Sebastian",c:"var(--sebas)",i:"SO"}];
 var INICIO=new Date(2026,11,7);
-function semanaActual(){var d=Math.floor((Date.now()-INICIO.getTime())/864e5);return d<0?-1:Math.min(3,Math.floor(d/7))}
-var SEMANAS=[{t:"Semana 1",f:"7 al 13 dic"},{t:"Semana 2",f:"14 al 20 dic"},{t:"Semana 3",f:"21 al 27 dic"},{t:"Semana 4",f:"28 dic al 3 ene"}];
+function semanaActual(){var d=Math.floor((Date.now()-INICIO.getTime())/864e5);return d<0?-1:Math.min(SEMANAS.length,Math.floor(d/7))}
+/* semana a la que se suman los bloques y la que se abre en el semáforo; en el cierre (21 al 23) queda la última */
+function semanaVigente(){return Math.min(SEMANAS.length-1,Math.max(0,semanaActual()))}
+var SEMANAS=[{t:"Semana 1",f:"7 al 13 dic"},{t:"Semana 2",f:"14 al 20 dic"}];
 
 /* ================= AVISOS (toasts) ================= */
 function avisar(msg,accion,fn){
@@ -2321,7 +2322,7 @@ $$("#pomo-quien button").forEach(function(b){
   b.addEventListener("click",function(){
     var m=b.dataset.m;$("#pomo-quien").hidden=true;
     if(!m)return;
-    var w=Math.max(0,semanaActual()),nom=MIEMBROS.filter(function(x){return x.k===m})[0].n;
+    var w=semanaVigente(),nom=MIEMBROS.filter(function(x){return x.k===m})[0].n;
     o1[w][m]=Math.min(7,o1[w][m]+1);guardar("o1",o1);pintarO1();
     avisar("Bloque sumado a "+nom+" en la semana "+(w+1),"Deshacer",function(){o1[w][m]=Math.max(0,o1[w][m]-1);guardar("o1",o1);pintarO1()});
   });
@@ -2483,7 +2484,7 @@ var o1=leer("o1",[0,1,2,3].map(function(){return{y:0,j:0,s:0}}));
 var o3=leer("o3",[0,1,2,3].map(function(){return{y:false,j:false,s:false}}));
 var O2_ITEMS=["Lectura crítica","Apuntes Cornell","Paráfrasis","Resumen","Autoquiz de 4 de 5 o más (los tres)"];
 var o2=leer("o2",{a1:[false,false,false,false,false],a2:[false,false,false,false,false]});
-var semSel={o1:Math.max(0,semanaActual()),o3:Math.max(0,semanaActual())};
+var semSel={o1:semanaVigente(),o3:semanaVigente()};
 /* Una semana solo se juzga cuando terminó; mientras está en curso se muestra el avance sin alarmas */
 function estadoLuz(p,w,hay){var sa=semanaActual();if(p>=.8)return"verde";if(sa<w)return hay?"curso":"pendiente";if(sa===w)return"curso";return p>=.5?"amarillo":"rojo"}
 function luzHTML(p,w,hay){
@@ -2502,16 +2503,16 @@ function pintarSemanas(obj){
 function teclasSemanas(obj,repintar){
   var cont=$('.semanas[data-obj="'+obj+'"]');
   cont.addEventListener("click",function(e){var b=e.target.closest(".semana-b");if(!b)return;semSel[obj]=+b.dataset.w;repintar();$('.semana-b[data-w="'+semSel[obj]+'"]',cont).focus()});
-  cont.addEventListener("keydown",function(e){var d=e.key==="ArrowRight"||e.key==="ArrowDown"?1:e.key==="ArrowLeft"||e.key==="ArrowUp"?-1:0;if(!d)return;e.preventDefault();e.stopPropagation();semSel[obj]=(semSel[obj]+d+4)%4;repintar();$('.semana-b[data-w="'+semSel[obj]+'"]',cont).focus()});
+  cont.addEventListener("keydown",function(e){var d=e.key==="ArrowRight"||e.key==="ArrowDown"?1:e.key==="ArrowLeft"||e.key==="ArrowUp"?-1:0;if(!d)return;e.preventDefault();e.stopPropagation();semSel[obj]=(semSel[obj]+d+SEMANAS.length)%SEMANAS.length;repintar();$('.semana-b[data-w="'+semSel[obj]+'"]',cont).focus()});
 }
 function pintarO1(){
   var w=semSel.o1;pintarSemanas("o1");
   $("#o1-filas").innerHTML=MIEMBROS.map(function(m){var v=o1[w][m.k];
     return'<div class="miembro-fila"><span class="quien-fila"><span class="avatar" style="--m:'+m.c+'" aria-hidden="true">'+m.i+"</span>"+m.n+'</span><span class="stepper"><button type="button" data-m="'+m.k+'" data-d="-1" aria-label="Quitar un bloque a '+m.n+'" '+(v<=0?"disabled":"")+'>−</button><output aria-live="polite">'+v+' <small>de 4</small></output><button type="button" data-m="'+m.k+'" data-d="1" aria-label="Sumar un bloque a '+m.n+'" '+(v>=7?"disabled":"")+">+</button></span></div>";
   }).join("");
-  var tot=o1[w].y+o1[w].j+o1[w].s,todo=o1.reduce(function(a,x){return a+x.y+x.j+x.s},0);
+  var tot=o1[w].y+o1[w].j+o1[w].s,todo=o1.slice(0,SEMANAS.length).reduce(function(a,x){return a+x.y+x.j+x.s},0);
   $("#o1-luz").innerHTML=luzHTML(Math.min(1,tot/12),w,tot>0);
-  $("#o1-total").textContent="Equipo: "+tot+" de 12 esta semana. Plan completo: "+todo+" de 48.";
+  $("#o1-total").textContent="Equipo: "+tot+" de 12 esta semana. Plan completo: "+todo+" de 24.";
 }
 $("#o1-filas").addEventListener("click",function(e){
   var b=e.target.closest("button[data-m]");if(!b||b.disabled)return;var w=semSel.o1,m=b.dataset.m,d=+b.dataset.d;
@@ -2523,9 +2524,9 @@ function pintarO2(){
   /* el ítem del autoquiz del artículo 1 se marca solo cuando los tres llegan a 4 de 5 */
   var pm=leer("quizM",{}),losTres=MIEMBROS.every(function(m){return pm[m.k]>=4});
   if(losTres&&!o2.a1[4]){o2.a1[4]=true;guardar("o2",o2)}
-  $("#o2-art").innerHTML=["a1","a2"].map(function(a,ai){
+  $("#o2-art").innerHTML=["a1"].map(function(a,ai){
     var n=o2[a].filter(Boolean).length;
-    return'<div><h4>Artículo '+(ai+1)+'</h4><p class="pequeno suave" style="margin:0">'+(ai?"Hasta el 3 de enero":"Hasta el 20 de diciembre")+'</p><ul class="checks">'+O2_ITEMS.map(function(it,k){return'<li><label><input type="checkbox" data-a="'+a+'" data-k="'+k+'" '+(o2[a][k]?"checked":"")+"><span>"+it+"</span></label></li>"}).join("")+"</ul>"+luzHTML(n/5,ai?3:1,n>0)+"</div>";
+    return'<div><h4>Artículo '+(ai+1)+'</h4><p class="pequeno suave" style="margin:0">'+"Hasta el 20 de diciembre"+'</p><ul class="checks">'+O2_ITEMS.map(function(it,k){return'<li><label><input type="checkbox" data-a="'+a+'" data-k="'+k+'" '+(o2[a][k]?"checked":"")+"><span>"+it+"</span></label></li>"}).join("")+"</ul>"+luzHTML(n/5,1,n>0)+"</div>";
   }).join("");
   var mejor=leer("quiz",0),hayM=MIEMBROS.some(function(m){return typeof pm[m.k]==="number"});
   $("#o2-quiz").innerHTML="Mejor puntaje del autoquiz del artículo 1 por integrante"+(losTres?", los tres cumplen la meta:":" (la meta es 4 de 5 para los tres):")+'<span class="o2-quien">'+MIEMBROS.map(function(m){
@@ -2581,11 +2582,11 @@ $$("#p-refl textarea").forEach(function(t){
 cargarRefl();
 $("#descargar").addEventListener("click",function(){
   var L=["BITÁCORA DE LA GUÍA DE AUTORREGULACIÓN","Generada el "+new Date().toLocaleString("es-CO"),"","OBJETIVO 1: BLOQUES DE ESTUDIO"];
-  o1.forEach(function(w,i){L.push(SEMANAS[i].t+" ("+SEMANAS[i].f+"): Yulisa "+w.y+", Jhon "+w.j+", Sebastian "+w.s+". Equipo "+(w.y+w.j+w.s)+" de 12.")});
-  L.push("","OBJETIVO 2: LECTURAS");["a1","a2"].forEach(function(a,ai){L.push("Artículo "+(ai+1)+": "+O2_ITEMS.map(function(it,k){return(o2[a][k]?"[x] ":"[ ] ")+it}).join("; "))});
+  o1.slice(0,SEMANAS.length).forEach(function(w,i){L.push(SEMANAS[i].t+" ("+SEMANAS[i].f+"): Yulisa "+w.y+", Jhon "+w.j+", Sebastian "+w.s+". Equipo "+(w.y+w.j+w.s)+" de 12.")});
+  L.push("","OBJETIVO 2: LECTURAS");["a1"].forEach(function(a,ai){L.push("Artículo "+(ai+1)+": "+O2_ITEMS.map(function(it,k){return(o2[a][k]?"[x] ":"[ ] ")+it}).join("; "))});
   var pmB=leer("quizM",{});
   L.push("Mejor autoquiz: "+leer("quiz",0)+" de 5","Autoquiz por integrante: "+MIEMBROS.map(function(m){return m.n+" "+(typeof pmB[m.k]==="number"?pmB[m.k]+" de 5":"sin intentos")}).join(", "),"","OBJETIVO 3: APORTES TÉCNICOS");
-  o3.forEach(function(w,i){L.push(SEMANAS[i].t+": "+MIEMBROS.map(function(m){return m.n+(w[m.k]?" sí":" no")}).join(", "))});
+  o3.slice(0,SEMANAS.length).forEach(function(w,i){L.push(SEMANAS[i].t+": "+MIEMBROS.map(function(m){return m.n+(w[m.k]?" sí":" no")}).join(", "))});
   L.push("","REFLEXIÓN INDIVIDUAL");
   MIEMBROS.forEach(function(m){var r=refl[m.k]||{};L.push(m.n,"  Me sirvió: "+(r.sirvio||""),"  Me costó: "+(r.costo||""),"  Voy a cambiar: "+(r.cambio||""),"")});
   if($("#rub-nota").textContent!=="–")L.push("AUTOEVALUACIÓN CON LA RÚBRICA: "+$("#rub-nota").textContent+" de 5");
