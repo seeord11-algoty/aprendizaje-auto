@@ -360,12 +360,17 @@ label.campo textarea{margin-top:.35rem;font-weight:400}
 .conteo .no{background:var(--mal-s);color:var(--mal)}
 
 .linea-tiempo{list-style:none;padding:0;margin:1rem 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
-.linea-tiempo>li{counter-increment:s;padding:0 1rem 0 0;margin:0;position:relative}
+.linea-tiempo>li{counter-increment:s;padding:0 1rem 0 0;margin:0;position:relative;display:flex;flex-direction:column}
 .linea-tiempo>li::before{content:counter(s);display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--c);color:var(--sobre);font-weight:800;position:relative;z-index:1}
 .linea-tiempo>li::after{content:"";position:absolute;left:2.2rem;right:0;top:1.05rem;height:3px;background:var(--linea)}
 .linea-tiempo>li:last-child::after{display:none}
-.linea-tiempo h4{margin:.6rem 0 .2rem;font-size:1rem}
-.linea-tiempo ul{font-size:.9rem;padding-left:1.05em;margin:0}
+.linea-tiempo h4{margin:0 0 .45rem;font-size:1.05rem;white-space:nowrap}
+.linea-tiempo ul{font-size:.9rem;padding-left:1.05em;margin:0 0 .8rem;flex:1}
+.lt-sem{margin:.6rem 0 .1rem;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c-t);display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.lt-ahora{font-size:.7rem;letter-spacing:.02em;text-transform:none;background:var(--btn-bg);color:var(--btn-tx);border-radius:99px;padding:.05rem .5rem}
+.linea-tiempo>li.ahora::before{box-shadow:0 0 0 4px var(--hoja),0 0 0 6px var(--c-t)}
+.lt-dom{margin:0;font-size:.85rem;line-height:1.4;background:var(--c-s);border-left:4px solid var(--c);border-radius:8px;padding:.5rem .65rem}
+.lt-dom time{display:block;font-weight:800;color:var(--c-t)}
 
 .ficha{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1.2rem;align-items:start}
 .ref-texto{background:var(--btn-bg);color:var(--btn-tx);border-radius:10px;padding:1.2rem 1.3rem}
@@ -1149,10 +1154,10 @@ dialog::backdrop{background:rgba(10,14,32,.55)}
   </div>
   <h3>Cronograma de cuatro semanas</h3>
   <ol class="linea-tiempo">
-    <li data-c="amarillo"><h4>7 al 13 de diciembre</h4><ul><li>Artículo 1: lectura crítica y apuntes.</li><li>Primer aporte técnico de cada uno.</li><li>Domingo 13: bitácora y semáforo.</li></ul></li>
-    <li data-c="verde"><h4>14 al 20 de diciembre</h4><ul><li>Artículo 1: paráfrasis, resumen y autoquiz.</li><li>Domingo 20: cierre del artículo y revisión de metas.</li></ul></li>
-    <li data-c="azul"><h4>21 al 27 de diciembre</h4><ul><li>Elegir y leer el artículo 2.</li><li>Semana de Navidad: si no salen los 4 bloques, el semáforo lo muestra y movemos carga.</li></ul></li>
-    <li data-c="rosa"><h4>28 de diciembre al 3 de enero</h4><ul><li>Artículo 2: paráfrasis, resumen y autoquiz.</li><li>Domingo 3: <a href="#/f3-rubrica">autoevaluación final</a>.</li></ul></li>
+    <li data-c="amarillo" data-ini="2026-12-07" data-fin="2026-12-13"><p class="lt-sem">Semana 1</p><h4><time datetime="2026-12-07">7</time> al <time datetime="2026-12-13">13 dic. 2026</time></h4><ul><li>Artículo 1: lectura crítica y apuntes.</li><li>Primer aporte técnico de cada uno.</li></ul><p class="lt-dom"><time datetime="2026-12-13">Domingo 13 dic.</time> Bitácora y semáforo.</p></li>
+    <li data-c="verde" data-ini="2026-12-14" data-fin="2026-12-20"><p class="lt-sem">Semana 2</p><h4><time datetime="2026-12-14">14</time> al <time datetime="2026-12-20">20 dic. 2026</time></h4><ul><li>Artículo 1: paráfrasis, resumen y autoquiz.</li></ul><p class="lt-dom"><time datetime="2026-12-20">Domingo 20 dic.</time> Cierre del artículo 1 y revisión de metas.</p></li>
+    <li data-c="azul" data-ini="2026-12-21" data-fin="2026-12-27"><p class="lt-sem">Semana 3</p><h4><time datetime="2026-12-21">21</time> al <time datetime="2026-12-27">27 dic. 2026</time></h4><ul><li>Elegir y leer el artículo 2.</li><li>Semana de Navidad: si no salen los 4 bloques, el semáforo lo muestra y movemos carga.</li></ul><p class="lt-dom"><time datetime="2026-12-27">Domingo 27 dic.</time> Bitácora y semáforo.</p></li>
+    <li data-c="rosa" data-ini="2026-12-28" data-fin="2027-01-03"><p class="lt-sem">Semana 4</p><h4><time datetime="2026-12-28">28 dic.</time> al <time datetime="2027-01-03">3 ene. 2027</time></h4><ul><li>Artículo 2: paráfrasis, resumen y autoquiz.</li></ul><p class="lt-dom"><time datetime="2027-01-03">Domingo 3 ene.</time> <a href="#/f3-rubrica">Autoevaluación final</a>.</p></li>
   </ol>
   <footer class="resumen-p"><b>Resumen</b><p>Cada uno tiene sus 4 bloques semanales en el horario y el domingo en la noche revisamos juntos.</p></footer>
 </section>
@@ -2657,6 +2662,9 @@ if(hayVoz){
 }
 
 /* ================= ARRANQUE ================= */
+/* marca en el cronograma la semana que va corriendo según la fecha del equipo */
+(function(){var d=new Date(),hoy=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+  $$(".linea-tiempo>li[data-ini]").forEach(function(li){if(hoy>=li.dataset.ini&&hoy<=li.dataset.fin){li.classList.add("ahora");li.setAttribute("aria-current","date");var s=$(".lt-sem",li);if(s)s.insertAdjacentHTML("beforeend",'<span class="lt-ahora">Esta semana</span>')}})})();
 pintarActs();
 mostrar(ruta(),{inicial:true});
 })();
